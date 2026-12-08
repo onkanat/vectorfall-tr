@@ -1,0 +1,99 @@
+[
+ {
+  "parti": 1,
+  "dosyalar": [
+   "forces-guide.js",
+   "home.js",
+   "callcopy.js",
+   "charts.js"
+  ],
+  "metin": 128,
+  "kr": 6185
+ },
+ {
+  "parti": 2,
+  "dosyalar": [
+   "sound.js",
+   "plan-check.js",
+   "core.js",
+   "console-assist.js",
+   "sound-dsp.js"
+  ],
+  "metin": 212,
+  "kr": 6146
+ },
+ {
+  "parti": 3,
+  "dosyalar": [
+   "reservoir.js",
+   "hub.js",
+   "particles-scenario.js",
+   "statediagram.js",
+   "fold.js"
+  ],
+  "metin": 205,
+  "kr": 6179
+ },
+ {
+  "parti": 4,
+  "dosyalar": [
+   "particles.js",
+   "plan.js",
+   "models.js",
+   "machine.js",
+   "learnflow.js"
+  ],
+  "metin": 199,
+  "kr": 6235
+ },
+ {
+  "parti": 5,
+  "dosyalar": [
+   "text.js",
+   "os.js",
+   "fractal-data.js",
+   "particles-futures.js",
+   "fractal-space.js"
+  ],
+  "metin": 214,
+  "kr": 6211
+ },
+ {
+  "parti": 6,
+  "dosyalar": [
+   "plan-guide.js",
+   "data.js",
+   "console.js",
+   "tplpanel.js",
+   "forecast.js"
+  ],
+  "metin": 202,
+  "kr": 6227
+ },
+ {
+  "parti": 7,
+  "dosyalar": [
+   "photo.js",
+   "particles-hand.js",
+   "fractal.js",
+   "simulate.js",
+   "life.js",
+   "guide.js"
+  ],
+  "metin": 221,
+  "kr": 6189
+ },
+ {
+  "parti": 8,
+  "dosyalar": [
+   "textlab.js",
+   "console-help.js",
+   "particles-guide.js",
+   "vlm.js",
+   "lineage.js",
+   "mic.js"
+  ],
+  "metin": 210,
+  "kr": 6231
+ }
+]
