@@ -1217,7 +1217,7 @@
  },
  {
   "desen": "Open\\ in\\ Data\\ Desk",
-  "yer": "Data Desk'te aç"
+  "yer": "Veri Masası'te aç"
  },
  {
   "desen": "Paste\\ these\\ settings\\ to",
@@ -1357,7 +1357,7 @@
  },
  {
   "desen": "examples\\ sent\\.\\ The\\ Reservoir\\ Lab\\ opens\\ now\\.",
-  "yer": "örnek gönderildi. Reservoir Lab şimdi açılıyor."
+  "yer": "örnek gönderildi. Rezervuar Lab şimdi açılıyor."
  },
  {
   "desen": "faster\\ than\\ the",
@@ -1457,7 +1457,7 @@
  },
  {
   "desen": "rows\\ to\\ the\\ Data\\ Desk\\ as\\ “",
-  "yer": "satırları Data Desk'e “"
+  "yer": "satırları Veri Masası'e “"
  },
  {
   "desen": "rows\\ ·\\ Data\\.Open",
@@ -1545,11 +1545,11 @@
  },
  {
   "desen": "”\\ in\\ the\\ Data\\ Desk",
-  "yer": "” Data Desk içinde"
+  "yer": "” Veri Masası içinde"
  },
  {
   "desen": "”\\ is\\ not\\ a\\ column\\ now\\.\\ The\\ Planner\\ uses",
-  "yer": "” artık bir sütun değil. Planner kullanıyor"
+  "yer": "” artık bir sütun değil. Planlayıcı kullanıyor"
  },
  {
   "desen": "”\\ is\\ not\\ a\\ number\\.\\ The\\ run\\ fails\\ until\\ you\\ correct\\ it\\.",
