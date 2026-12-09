@@ -102,3 +102,26 @@ Türkçe kelime sayısının düşük olması beklenir (eklemeli dil); içerik k
 **Kalan 3 İngilizce:** `LINPACK on the card` (kanvas etiketi — karar A gereği kapsam dışı) · `a dog on a beach`, `it was the` (modele giren örnek istem metni, çevrilmez).
 
 **Ek düzeltmeler:** `Card memory · ${a} of ${b} MB` şablonu için `ui-yamala.py` içine kalıp kuralı eklendi (`Kart belleği · ${a} / ${b} MB`). `Kod:` önekli 404 uydurma kayıt birleştirici tarafından elendi. Kırılan dosyalarda anahtar seti ikili bölünerek suçlu ayıklandı; 3 anahtar atlandı, 235 çeviri korundu.
+
+---
+
+# P4/P5 kabul kaydı — arayüz çevirisi (yenilendi: 10.12.2026 00:17 +03)
+
+**Komut (tekrarlanabilir):** `python3 bin/p4-denetim.py` · `python3 bin/kanvas-denetim.py --md`
+
+| ölçüm | değer | nasıl |
+|---|---|---|
+| :8092 upstream / :8093 proxy | 200 / 200 | `curl` |
+| `<html lang>` | `tr` | proxy `<html lang="en">` değişimi |
+| model künyesi | 266 / 266 başlık | `bin/p4-denetim.py` |
+| yamalı JS | 44 / 44 dosya (42 metin değişti, 2 aynen kopya) | `ls TR/ui-dist/js/*.js \| wc -l` |
+| `node --check` | kırık 0 | 44 dosya |
+| 14 panelde çevrilmemiş arayüz dizesi | **0** | DOM metni + `title`/`aria-label`/`alt`/`placeholder` |
+| veri olarak İngilizce kalan | 49 dize | fotoğraf başlıkları, kod yorumları, korpus, URL |
+| kanvas (`fillText`) | 33 çağrı · 23 literal (22 çevrildi, 1 `JPEG`) · 8 şablon | `TR/KANVAS.md` |
+| kural stoğu | UI 169 · sunucu 56 | `TR/ui-kurallar.json`, `TR/sunucu-kurallar.json` |
+
+**Ölçüm tuzağı (kayda geçti):** ilk tarama yalnız metin düğümlerini saydı ve ipuçlarını
+(`title=`) görmedi → "0 kalan" yanlış pozitifti (gerçek 133). Ayrıca host reboot sonrası
+paneller 3 KB'lık boş kabuk döndü; **sayfa boyutu (≥35 KB) kontrol edilmeden** tarama sonucu
+raporlanmaz.

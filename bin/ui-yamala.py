@@ -260,7 +260,12 @@ def main():
         n += kn
         toplam += n
         atlanan_toplam += len(atlanan)
+        # n == 0 olsa da dosya yazılır: eksik dosya proxy'de upstream'e düşer ve o modül
+        # İngilizce kalır (charts.js, fractal-map.js böyle kaçmıştı).
         if n == 0:
+            if not kuru:
+                (hedef_js / p.name).write_text(metin, encoding="utf-8")
+                yazilan.add(p.name)
             continue
         yazilan.add(p.name)
         if kuru:

@@ -11,16 +11,18 @@ of your unchanged container.
 
 | measured | value |
 |---|---|
-| translated strings | **3,283** unique (3,373 slot fills across 22 batches) |
-| patched JS files | **42 of 44** (`ui/js/*.js`) |
-| DOM text nodes in Turkish | **96.1 %** (73 Turkish / 3 English on the landing view) |
+| translated strings | **3,420** UI + **204** server-side unique (**3,624**) |
+| template/pattern rules | **169** UI + **56** server (`$\{...\}` templates, counts, hints) |
+| patched JS files | **44 of 44** (`ui/js/*.js`; 42 carry replaced text, 2 copied unchanged) |
+| UI strings still English across the 14 panes | **0** (DOM text nodes **and** `title`/`aria-label`/`alt`/`placeholder`) |
 | syntax gate | `node --check` on every patched file: **0 broken** |
 | model cards | 266 / 266 titles translated |
-| canvas labels left English | 90 (`fillText` axis and scene text — see *Limits*) |
+| canvas (`fillText`) literals | 23 — **22 translated**, 1 format name (`JPEG`); 8 template args by design |
 
-The three text nodes that stay English are deliberate: one canvas label (`LINPACK on the card`) and two
-sample prompts that are sent to the model (`a dog on a beach`, `it was the`). Translating a prompt
-changes what the demo asks the model, so it is left alone.
+"0 English" means *interface* text. **49 strings stay English on purpose** and are data, not chrome:
+19 photo titles, 10 console code comments, corpus sample prompts (`a dog on a beach`, `it was the`),
+table row labels typed by the user, and two URLs. Translating a prompt changes what the demo asks the
+model, so it is left alone.
 
 ## How it works
 
@@ -62,10 +64,14 @@ RTX 4060 Ti host. Screenshot: `TR/ekran-8093-final.png`.
 
 ## Limits
 
-* **Canvas text stays English.** 90 `fillText` calls draw axis labels, scales and 3D scene text inside
-  `<canvas>`; the DOM/JS string layer never sees them. Covering them needs code changes (an i18n layer
-  with `t()` and a `tr.json`), which is the only path to a *supported* translation. See
-  [`TR/KABUL.md`](TR/KABUL.md).
+* **Canvas text is measured, not guessed.** 33 `fillText` calls sit in the JS layer and are reachable;
+  23 plain literals are translated (22) or are format names (`JPEG`); 8 args are templates whose value
+  only exists at runtime (`${n}%`, `${am.name}, ${am.year}`). Inventory: [`TR/KANVAS.md`](TR/KANVAS.md),
+  produced by `bin/kanvas-denetim.py --md`.
+* **Canvas coverage depends on the file being present.** A module with no replaced string used to be
+  skipped, and the proxy then served the upstream file in English — that is how `charts.js` and
+  `fractal-map.js` stayed English for a while. `bin/ui-yamala.py` now writes every file, translated or
+  not, so `TR/ui-dist/js` is always a complete 44-file set.
 * Template strings with variables (`Card memory · ${a} of ${b} MB`) cannot be dictionary keys; they are
   handled as pattern rules in `bin/ui-yamala.py` (`SABLON`).
 * A few dozen UI strings are produced by JavaScript at runtime from fragments; they are translated where
@@ -109,7 +115,7 @@ Term glossary, method notes and the acceptance table are in [`TR/SOZLUK.md`](TR/
 # Türkçe özet
 
 VectorFall arayüzünün **resmî olmayan** Türkçe yerelleştirmesi. Konteynere, imaja ve HTTP API'ye
-dokunulmaz; yamalı JS katmanı küçük bir proxy'den servis edilir. Ölçüm: **3.283 dize**, **42/44 JS
-dosyası**, DOM'da **%96,1** Türkçe, `node --check` kırık 0. Kanvas etiketleri (90 `fillText`) kapsam
-dışında — onlar için kod katmanı gerekir. Lisans: PolyForm Noncommercial 1.0.0; ticari kullanım için
+dokunulmaz; yamalı JS katmanı küçük bir proxy'den servis edilir. Ölçüm: **3.420 UI + 204 sunucu dizesi** (3.624), **225 şablon kuralı**, **44/44 JS dosyası**,
+14 panelde çevrilmemiş arayüz dizesi **0**, `node --check` kırık 0. Kanvas: 33 `fillText`, 23 düz
+literal (22 çevrildi, 1 biçim adı), 8 şablon argümanı — kayıt `TR/KANVAS.md`. Lisans: PolyForm Noncommercial 1.0.0; ticari kullanım için
 yukarı akıştan ticari lisans gerekir. Bu depo ticari değildir ve hiçbir onay iddiası taşımaz.

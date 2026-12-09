@@ -642,5 +642,37 @@
  {
   "desen": "Copy all",
   "yer": "Tümünü kopyala"
+ },
+ {
+  "desen": "\"history\", f\\.X\\(",
+  "yer": "\"geçmiş\", f.X("
+ },
+ {
+  "desen": "\"projection\", f\\.X\\(",
+  "yer": "\"projeksiyon\", f.X("
+ },
+ {
+  "desen": "fillText\\(\"START\", ",
+  "yer": "fillText(\"BAŞLA\", "
+ },
+ {
+  "desen": "fillText\\(\"TOP500 LISTS →\", ",
+  "yer": "fillText(\"TOP500 LİSTELERİ →\", "
+ },
+ {
+  "desen": "fillText\\(\"← DONGARRA\\'S LINPACK REPORT\", ",
+  "yer": "fillText(\"← DONGARRA'NIN LINPACK RAPORU\", "
+ },
+ {
+  "desen": "g\\.fillText\\(\"history\", X\\(x0\\) \\+ 4, P\\.t \\+ 10\\)",
+  "yer": "g.fillText(\"geçmiş\", X(x0) + 4, P.t + 10)"
+ },
+ {
+  "desen": "g\\.fillText\\(\"futures\", ",
+  "yer": "g.fillText(\"vadeli\", "
+ },
+ {
+  "desen": "g\\.fillText\\(\"score\", ",
+  "yer": "g.fillText(\"puan\", "
  }
 ]
