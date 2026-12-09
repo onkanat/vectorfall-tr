@@ -136,7 +136,7 @@ Arayüz çevirisini "bitti" saymak için üç ayrı katman ölçülür; ilk ikis
 |---|---|---|---|
 | 1. düz literal (JS'te tırnak içinde, `$Ellipsis` yok) | sabit metinler | `ui-sozluk-cikar.py` sözlüğü + yamalı/upstream farkı | **çevrilmemiş 4** — hepsi teknik ad (`cuBLAS SGEMM`, `Burning Ship`, `.dw-cols input`, `" are months"`) |
 | 2. kanvas (`fillText`) | grafik yazıları | `bin/kanvas-denetim.py --md` | 23 literal · **22 çevrildi** · 1 biçim adı (`JPEG`) |
-| 3. şablon içi parçalar (`$Ellipsis` arası düz metin) | cümle kırıntıları, `title=` ipuçları, birim ekleri | `bin/sablon-denetim.py` | **401 aday** (URL/kod süzülmüş) — AÇIK |
+| 3. şablon içi parçalar (`$Ellipsis` arası düz metin) | cümle kırıntıları, `title=` ipuçları, birim ekleri | `bin/sablon-denetim.py` | **401 ham aday → 131 kapsam içi** (URL, kod, seçici, sınıf adı dışlandı) — AÇIK |
 
 **3. katman neden önemli:** `Add a table`, `Card reset — `, `% of one core`, `. Use 07:00, 7 or 7pm.` gibi metinler
 şablon literal'inin içinde durur; `$Ellipsis` taşıdıkları için sözlük çıkarıcısı onları hiç görmez. DOM taraması da
@@ -145,3 +145,18 @@ görmez, çünkü o metinler ancak belirli bir durumda (boş panel, hata, ipucu)
 **Ölçüm dersi (bu dosyaya yazıldı):** aynı arayüz için üç kez "0 kalan" dedim, üçü de yanlıştı — sırasıyla
 dar filtre (ipuçları), ölü host (3 KB boş sayfa) ve şablon körlüğü. Doğru yöntem: **upstream ile fark** +
 katman ayrımı; "gördüğüm ekran" değil.
+
+### Kapsam düzeltmesi (10.12.2026 00:27 +03)
+
+"401" rakamı ham sayımdı; **kapsam dışı** kalemleri de içeriyordu. Kullanıcının gördüğü arayüz metni
+ölçütü uygulanınca gerçek sayı **131**:
+
+- **Kapsam dışı (çevrilmez):** konsol kod örnekleri (`cp.float32`, `# GPU: …`), yardım metnindeki Python
+  parçaları, URL/parametre (`&before=8000`, `/api/photos/`), CSS seçici ve sınıf adları (`.dw-cols input`),
+  `title=`/`loading=` gibi teknik nitelik parçaları, `=>`, `join("")` gibi JS kırıntıları.
+- **Kapsam içi (131):** düğme/sekme etiketleri, ipuçları (`title="…"`), boş-hata bildirimleri, toast'lar.
+
+**Teknik sınır:** bu 131 metin, cümlenin `$Ellipsis` ile bölünmüş **parçası**. Parça bazlı çeviri bozuk cümle
+üretir (`Each body keeps 40 %'ini başlangıçta korur.` gibi). Doğru yol, template literal'in **tamamını**
+yer tutucuları koruyarak yeniden yazmak — yani panel panel, cümle cümle. Bu yüzden kalem tek oturumda
+kapanmıyor; sıra: `text.js` (59) → `particles*.js` (54) → `plan-check.js` (34) → `reservoir.js` (29) → `photo.js` (24).
