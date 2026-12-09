@@ -138,5 +138,89 @@
  {
   "desen": "9 of 29 · TOP500 #1",
   "yer": "29 üzerinden 9 · TOP500 1 numara"
+ },
+ {
+  "desen": "needs (-?[\\d.]+) dB; the peak limit stops it short of the target\\. Click to add a Loudness step to the rack",
+  "yer": "\\1 dB gerekiyor; tepe sınırı hedefe ulaşmasını engelliyor. Rafa bir Ses Yüksekliği adımı eklemek için tıkla"
+ },
+ {
+  "desen": "needs (-?[\\d.]+) dB\\. Click to add a Loudness step to the rack",
+  "yer": "\\1 dB gerekiyor. Rafa bir Ses Yüksekliği adımı eklemek için tıkla"
+ },
+ {
+  "desen": "Error of the rules ÷ error of “nothing changes” = ([\\d.]+) \\(below 1 is better\\)\\.",
+  "yer": "Kural hatası ÷ “hiçbir şey değişmez” hatası = \\1 (1'in altı iyi)."
+ },
+ {
+  "desen": "across = size at the start · up = share gained · disc = share",
+  "yer": "yatay = başlangıçtaki büyüklük · yukarı = kazanılan pay · daire = pay"
+ },
+ {
+  "desen": "\\bAll regions\\b",
+  "yer": "Tüm bölgeler"
+ },
+ {
+  "desen": "11 h rest \\+ one shift a day → (\\d+) seat pairs that one person cannot both work · an open seat costs (\\d+), a broken rule (\\d+)",
+  "yer": "11 saat dinlenme + günde tek vardiya → bir kişinin ikisini birden yapamayacağı \\1 ikili · açık yuva \\2, bozuk kural \\3"
+ },
+ {
+  "desen": "Lesson (\\d+) of (\\d+)",
+  "yer": "Ders \\1 / \\2"
+ },
+ {
+  "desen": "(\\d[\\d.]*) examples: ready to train",
+  "yer": "\\1 örnek: eğitime hazır"
+ },
+ {
+  "desen": "Drop audio files here \\(up to ([\\d,]+)\\), or click to choose",
+  "yer": "Ses dosyalarını buraya bırak (en fazla \\1) veya seçmek için tıkla"
+ },
+ {
+  "desen": "(\\d+) of (\\d+) SMs · (\\d+) CUDA cores",
+  "yer": "\\2 SM'nin \\1'i · \\3 CUDA çekirdeği"
+ },
+ {
+  "desen": "(\\d[\\d,\\.]*)% of peak",
+  "yer": "tepe değerin %\\1'i"
+ },
+ {
+  "desen": "n = ([\\d,]+) · ([\\d.]+) s · ([\\d.]+)% of peak",
+  "yer": "n = \\1 · \\2 sn · tepe değerin %\\3'ü"
+ },
+ {
+  "desen": "FP64 ([\\d.]+) GFLOP/s ÷ ([\\d.]+) MFLOP/s LINPACK each · one mark = (\\d+) machines",
+  "yer": "FP64 \\1 GFLOP/s ÷ \\2 MFLOP/s LINPACK · bir işaret = \\3 makine"
+ },
+ {
+  "desen": "step (\\d+) of (\\d+)",
+  "yer": "adım \\1 / \\2"
+ },
+ {
+  "desen": "^reservoir: ring the series$",
+  "yer": "rezervuar: seriyi çal"
+ },
+ {
+  "desen": "^reservoir: fit the forecaster$",
+  "yer": "rezervuar: tahminciyi eğit"
+ },
+ {
+  "desen": "^Drop audio files here \\(up to ([\\d,]+)\\), or click to choose$",
+  "yer": "Ses dosyalarını buraya bırak (en fazla \\1) veya seçmek için tıkla"
+ },
+ {
+  "desen": "^11 h rest \\+ one shift a day → (\\d+) seat pairs that one person cannot both work · an open seat costs (\\d+), a broken rule (\\d+)$",
+  "yer": "11 saat dinlenme + günde tek vardiya → bir kişinin ikisini birden yapamayacağı \\1 ikili · açık yuva \\2, bozuk kural \\3"
+ },
+ {
+  "desen": "^9 of 29 · TOP500 #1$",
+  "yer": "29 üzerinden 9 · TOP500 1 numara"
+ },
+ {
+  "desen": "^CLIP: examine the photos$",
+  "yer": "CLIP: fotoğrafları incele"
+ },
+ {
+  "desen": "^CLIP: ([\\w ]+)$",
+  "yer": "CLIP: \\1"
  }
 ]

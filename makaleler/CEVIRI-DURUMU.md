@@ -1,5 +1,28 @@
 # Çeviri durumu — 10.12.2026 00:20 (+03)
 
+## Son durum (10.12 00:5x) — geniş ölçümle 14 panelde **0** gerçek kalem
+
+Ölçüm: `--dump-dom` metin düğümleri **+ `title=`/`aria-label=`/`alt=`/`placeholder=`** nitelikleri; 2+ sözcüklü ve en az bir İngilizce işlev sözcüğü içeren satırlar. Veri dizeleri (fotoğraf başlıkları, korpus örnekleri, konsol kod yorumları, tablo kalem adları, URL'ler) kapsam dışı — **49 dize bilinçli İngilizce**.
+
+| Tur | Gerçek kalan |
+|---|---|
+| Geniş tarama başlangıcı | 133 |
+| Sözlük + ilk kurallar | 66 |
+| Şablon kuralları (JS `${...}`) | 14 |
+| Son (iş etiketi + fotoğraf ipuçları) | **0** |
+
+### Neden bu kadar turladı — üç ölçüm hatası
+
+1. **Dar filtre**: ilk tarama `title`/`aria-label` ipuçlarını hiç görmedi → "0" yanlış pozitifti.
+2. **Ölü host**: `.107` reboot yiyince sayfalar boş kabuk (3 KB) döndü; tarama "0 kalan" sandı. Ders: ölçümden önce **sayfa boyutu** kontrol edilir (≥30 KB değilse panel yüklenmemiştir).
+3. **Şablon körlüğü**: metinlerin bir kısmı JS'te `$\{...\}` ile kuruluyor (`${pct}% of peak`, `Lesson ${i} of ${n}`, `Drop ${k==="audio"?"audio":"image"} files here`). Sözlük tam eşleşmesi bunları tutmaz; kural motoru (regex, `${}` korunarak) gerekir.
+
+### Kural yazma dersleri
+
+- Kural yerine **kaçış karakteri (`"`) yazmak JS'i bozar** → `node --check` her turda koşulur (bir kez `reservoir.js` kırıldı, yakalandı).
+- `^...$` çapalı sunucu kuralı, değer uzun bir metnin parçasıysa tutmaz → çapasız yaz.
+- Kural, **kaynak JS'i** hedeflemeli (render edilmiş metni değil): `% of peak` → `% (tepe)` gibi ifade içi değişimler rakam eşleştirmesiyle değil, şablon parçasıyla yapılır.
+
 ## Ölçüm düzeltmesi (10.12 01:10) — önceki "0" eksik ölçümdü
 
 İlk tarama yalnız **görünen metin düğümlerini** ve dar bir işlev-sözcüğü listesini sayıyordu. `title=` / `aria-label=` / `alt=` **ipuçları** ve tek işlev sözcüklü başlıklar kaçtı. Geniş tarama 133 metin buldu; **123'ü .107 ile çevrildi** (6 grup, 28 s), 10'u veri (fotoğraf/korpus adları, `cp.*` kod satırları) bilinçli atlandı.

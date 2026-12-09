@@ -154,5 +154,493 @@
  {
   "desen": "Run Monte Carlo",
   "yer": "Monte Carlo'yu koştur"
+ },
+ {
+  "desen": "Error\\ of\\ the\\ rules\\ ÷\\ error\\ of\\ “nothing\\ changes”\\ =\\ 0\\.82\\ \\(below\\ 1\\ is\\ better\\)\\.",
+  "yer": "Kural hatası ÷ “hiçbir şey değişmez” hatası = 0.82 (1'in altı iyi)."
+ },
+ {
+  "desen": "FP64\\ 127\\.9\\ GFLOP/s\\ ÷\\ 110\\ MFLOP/s\\ LINPACK\\ each\\ ·\\ one\\ mark\\ =\\ 10\\ machines",
+  "yer": "FP64 127.9 GFLOP/s ÷ başına 110 MFLOP/s LINPACK · bir işaret = 10 makine"
+ },
+ {
+  "desen": "FP64\\ ·\\ you\\ are\\ here",
+  "yer": "FP64 · buradasın"
+ },
+ {
+  "desen": "Fade\\ in/out:\\ rafa\\ ekle",
+  "yer": "Yumuşak giriş/çıkış: rafa ekle"
+ },
+ {
+  "desen": "GPU\\ work\\ 34\\.7\\ ms,\\ JPEG\\ encode\\ 5\\.3\\ ms,\\ request\\ to\\ decoded\\ picture\\ 20\\ ms",
+  "yer": "GPU işlemi 34.7 ms, JPEG kodlama 5.3 ms, istek-çözülmüş görüntü 20 ms"
+ },
+ {
+  "desen": "Game\\ of\\ Life",
+  "yer": "Yaşam Oyunu"
+ },
+ {
+  "desen": "GeForce\\ RTX\\ 3050\\ ·\\ 1\\ of\\ 18\\ SMs\\ ·\\ 128\\ CUDA\\ cores",
+  "yer": "GeForce RTX 3050 · 18 SM'den 1'i · 128 CUDA çekirdek"
+ },
+ {
+  "desen": "Gray–Scott:\\ two\\ chemicals\\ diffuse\\ and\\ react\\ into\\ coral,\\ spots\\ and\\ mazes\\.\\ A\\ local\\ stencil\\ iterated\\ thousands\\ of\\ times,\\ fully\\ on\\-card\\.",
+  "yer": "Gray–Scott: iki kimyasal madde coral, nokta ve labirent oluşturmak için yayılıp tepkimeye girer. Yerel bir şablon binlerce kez yinelemeli olarak tamamen kart üzerinde çalışır."
+ },
+ {
+  "desen": "Green\\ gained\\ share,\\ red\\ lost\\ share,\\ grey\\ changed\\ little\\.\\ Full\\ colour\\ =\\ a\\ change\\ of\\ ±9%\\ or\\ more\\.",
+  "yer": "Yeşil pay kazandı, kırmızı pay kaybetti, gri az değişti. Tam renk = ±9% veya daha fazla değişim."
+ },
+ {
+  "desen": "Infer\\ on\\ new\\ inputs",
+  "yer": "Yeni girdilerde çıkarım yap"
+ },
+ {
+  "desen": "LINPACK\\ on\\ the\\ card",
+  "yer": "Kartta LINPACK"
+ },
+ {
+  "desen": "Learn\\ the\\ forces\\ \\(sunucu\\)",
+  "yer": "Kuvvetleri öğren (sunucu)"
+ },
+ {
+  "desen": "Lesson\\ 1\\ of\\ 13",
+  "yer": "Ders 1 / 13"
+ },
+ {
+  "desen": "Lesson\\ 1\\ of\\ 8",
+  "yer": "Ders 1 / 8"
+ },
+ {
+  "desen": "Next:\\ learn\\ the\\ forces",
+  "yer": "Sonraki: kuvvetleri öğren"
+ },
+ {
+  "desen": "Pin\\ this\\ place",
+  "yer": "Bu yeri sabitle"
+ },
+ {
+  "desen": "Places\\ like\\ this",
+  "yer": "Buna benzer yerler"
+ },
+ {
+  "desen": "Project\\ the\\ future\\ \\(sunucu\\)",
+  "yer": "Geleceği tahmin et (sunucu)"
+ },
+ {
+  "desen": "Put\\ a\\ corpus\\ on\\ the\\ card\\ \\(sunucu\\)",
+  "yer": "Karta korpus yükle (sunucu)"
+ },
+ {
+  "desen": "Risk:\\ rework\\ after\\ audit,\\ 5000,\\ 15000,\\ 40000,\\ 20%",
+  "yer": "Risk: denetim sonrası yeniden iş, 5000, 15000, 40000, %20"
+ },
+ {
+  "desen": "Run\\ the\\ batch",
+  "yer": "Toplu işlemi çalıştır"
+ },
+ {
+  "desen": "Solve\\ on\\ the\\ card",
+  "yer": "Kartta çöz"
+ },
+ {
+  "desen": "Start\\ from\\ a\\ template",
+  "yer": "Şablondan başla"
+ },
+ {
+  "desen": "Test\\ on\\ unseen\\ years\\ \\(sunucu\\)",
+  "yer": "Görülmemiş yıllarda test et (sunucu)"
+ },
+ {
+  "desen": "The\\ birthday\\ surprise\\ \\(sunucu\\)",
+  "yer": "Doğum günü sürprizi (sunucu)"
+ },
+ {
+  "desen": "The\\ result\\.\\ Hold\\ the\\ mouse\\ on\\ the\\ photo,\\ or\\ press\\ \\\\,\\ to\\ see\\ the\\ original",
+  "yer": "Sonuç. Fotoğrafın üzerine fareyi getir veya \\ tuşuna bas, orijinali gör"
+ },
+ {
+  "desen": "Throw\\ millions\\ of\\ random\\ darts\\ per\\ tick\\ \\(cuRAND\\)\\ and\\ estimate\\ π\\ from\\ how\\ many\\ land\\ in\\ the\\ circle\\.\\ Compute\\-bound,\\ bus\\-light\\.",
+  "yer": "Her tikte milyonlarca rastgele dart at (cuRAND), daireye düşenlerin oranından π tahmin et. Hesaplama sınırlı, veri yolu boşta."
+ },
+ {
+  "desen": "Your\\ group…",
+  "yer": "Grubun…"
+ },
+ {
+  "desen": "Your\\ places",
+  "yer": "Sıraların"
+ },
+ {
+  "desen": "Your\\ problem…",
+  "yer": "Sorunun…"
+ },
+ {
+  "desen": "across\\ =\\ size\\ at\\ the\\ start\\ ·\\ up\\ =\\ share\\ gained\\ ·\\ disc\\ =\\ share",
+  "yer": "genişlik = başlangıç boyutu · yukarı = kazanılan pay · disk = pay"
+ },
+ {
+  "desen": "card\\ 34\\.7\\ ms\\ ·\\ on\\ screen\\ 20\\.0\\ ms",
+  "yer": "kart 34.7 ms · ekranda 20.0 ms"
+ },
+ {
+  "desen": "float32\\ is\\ the\\ card's\\ native\\ speed",
+  "yer": "float32 kartın doğal hızıdır"
+ },
+ {
+  "desen": "n\\ =\\ 18,048\\ ·\\ 30\\.7\\ s\\ ·\\ 119%\\ of\\ peak",
+  "yer": "n = 18,048 · 30.7 s · tepe değerinin %119'u"
+ },
+ {
+  "desen": "n\\ =\\ 30,400\\ ·\\ 32\\.7\\ s\\ ·\\ 8%\\ of\\ peak",
+  "yer": "n = 30,400 · 32.7 s · tepe değerinin %8'i"
+ },
+ {
+  "desen": "needs\\ \\-1\\.06\\ dB;\\ the\\ peak\\ limit\\ stops\\ it\\ short\\ of\\ the\\ target\\.\\ Click\\ to\\ add\\ a\\ Loudness\\ step\\ to\\ the\\ rack",
+  "yer": "-1.06 dB gerekli; tepe sınırı hedefin altında tutuyor. Raf'a Ses Yüksekliği adımı eklemek için tıkla"
+ },
+ {
+  "desen": "needs\\ \\-1\\.63\\ dB\\.\\ Click\\ to\\ add\\ a\\ Loudness\\ step\\ to\\ the\\ rack",
+  "yer": "-1.63 dB gerekli. Raf'a Ses Yüksekliği adımı eklemek için tıkla"
+ },
+ {
+  "desen": "needs\\ \\-8\\.63\\ dB\\.\\ Click\\ to\\ add\\ a\\ Loudness\\ step\\ to\\ the\\ rack",
+  "yer": "-8.63 dB gerekli. Raf'a Ses Yüksekliği adımı eklemek için tıkla"
+ },
+ {
+  "desen": "null\\ W\\ \\(no\\ sensor\\)",
+  "yer": "null W (algılayıcı yok)"
+ },
+ {
+  "desen": "run\\ on\\ each\\ new\\ input",
+  "yer": "her yeni girdide çalıştır"
+ },
+ {
+  "desen": "—\\ drop\\ or\\ click",
+  "yer": "— bırak veya tıkla"
+ },
+ {
+  "desen": "•\\ another\\ program\\ ·\\ None\\ MB\\\n•\\ another\\ program\\ ·\\ None\\ MB\\\n\\\nOther\\ programs\\ on\\ this\\ card\\ \\(outside\\ VectorFall\\):\\\n•\\ another\\ program\\ ·\\ None\\ MB\\ \\(host\\ process\\ 682\\)\\\n•\\ another\\ program\\ ·\\ None\\ MB\\ \\(host\\ process\\ 682\\)",
+  "yer": "• başka bir program · None MB\n• başka bir program · None MB\n\nBu karttaki diğer programlar (VectorFall dışında):\n• başka bir program · None MB (ana bilgisayar süreci 682)\n• başka bir program · None MB (ana bilgisayar süreci 682)"
+ },
+ {
+  "desen": "\"sorted\\ 10\\ million\\ numbers\\ in\"",
+  "yer": "\"10 milyon sayıyı şu sürede sıraladı\""
+ },
+ {
+  "desen": "11\\ h\\ rest\\ \\+\\ one\\ shift\\ a\\ day\\ →\\ 118\\ seat\\ pairs\\ that\\ one\\ person\\ cannot\\ both\\ work\\ ·\\ an\\ open\\ seat\\ costs\\ 150,\\ a\\ broken\\ rule\\ 300",
+  "yer": "11 saat 1 dinlenme + günde bir vardiya → 118 koltuk çifti, tek kişi ikisini birden çalışamaz · boş koltuk cezası 150, kural ihlali 300"
+ },
+ {
+  "desen": "19%\\ of\\ peak",
+  "yer": "tepenin %19'u"
+ },
+ {
+  "desen": "2,304\\ in\\ 18\\ SM",
+  "yer": "18 SM üzerinde 2.304"
+ },
+ {
+  "desen": "2024\\ ·\\ step\\ 4\\ of\\ 5",
+  "yer": "2024 · adım 4 / 5"
+ },
+ {
+  "desen": "21\\.7%\\ of\\ a\\ core",
+  "yer": "bir çekirdeğin %21,7'si"
+ },
+ {
+  "desen": "240\\ examples:\\ ready\\ to\\ train",
+  "yer": "240 örnek: eğitime hazır"
+ },
+ {
+  "desen": "3\\ details\\ not\\ confirmed\\ by\\ a\\ source",
+  "yer": "kaynakla doğrulanmayan 3 detay"
+ },
+ {
+  "desen": "55%\\ of\\ peak",
+  "yer": "tepenin %55'i"
+ },
+ {
+  "desen": "9\\ of\\ 29\\ ·\\ TOP500\\ \\#1",
+  "yer": "29'da 9 · TOP500 #1"
+ },
+ {
+  "desen": "A\\ 2\\-D\\ lattice\\ of\\ spins\\ that\\ flip\\ by\\ the\\ Metropolis\\ rule\\ on\\ a\\ checkerboard\\ —\\ statistical\\ physics,\\ perfectly\\ parallel\\.",
+  "yer": "Damat karelerinde Metropolis kuralıyla çevrilen spinlerden oluşan 2B örgü — istatistiksel fizik, kusursuz paralel."
+ },
+ {
+  "desen": "A\\ million\\ Brownian\\ walkers\\ that\\ move\\ at\\ the\\ same\\ time\\ —\\ each\\ tick\\ every\\ walker\\ takes\\ thousands\\ of\\ random\\ steps,\\ and\\ their\\ footprints\\ pile\\ up\\ into\\ a\\ diffusion\\ cloud\\.\\ Embarrassingly\\ parallel\\ cuRAND\\.",
+  "yer": "Aynı anda hareket eden bir milyon Brownian yürüyücüsü — her tikte her yürüyücü binlerce rastgele adım atar, izleri bir difüzyon bulutuna dönüşür. Col cuRAND."
+ },
+ {
+  "desen": "All\\ regions",
+  "yer": "Tüm bölgeler"
+ },
+ {
+  "desen": "Apply\\ an\\ effect\\ chain\\ \\(sunucu\\)",
+  "yer": "Etki zinciri uygula (sunucu)"
+ },
+ {
+  "desen": "Conway's\\ cellular\\ automaton\\ —\\ one\\ thread\\ per\\ cell,\\ a\\ neighbourhood\\ sum\\ and\\ a\\ rule,\\ millions\\ of\\ cells\\ a\\ second\\.",
+  "yer": "Conway'in hücresel otomatı — hücre başına bir iş parçacığı, komşu toplamı ve bir kural, saniyede milyonlarca hücre."
+ },
+ {
+  "desen": "Distance\\ from\\ the\\ centre\\ =\\ size\\ rank;\\ the\\ circle\\ is\\ the\\ edge\\ of\\ the\\ S\\&P\\ 500",
+  "yer": "Merkezden uzaklık = boyut sırası; çember S&P 500'ün sınırını gösterir"
+ },
+ {
+  "desen": "Double\\-click:\\ reset\\ the\\ colour\\ sliders",
+  "yer": "Çift tıkla: renk kaydırıcılarını sıfırla"
+ },
+ {
+  "desen": "Double\\-click:\\ reset\\ the\\ detail\\ sliders",
+  "yer": "Çift tıkla: detay kaydırıcılarını sıfırla"
+ },
+ {
+  "desen": "Double\\-click:\\ reset\\ the\\ etkiler\\ sliders",
+  "yer": "Çift tıkla: efekt kaydırıcılarını sıfırla"
+ },
+ {
+  "desen": "Double\\-click:\\ reset\\ the\\ light\\ sliders",
+  "yer": "Çift tıkla: ışık kaydırıcılarını sıfırla"
+ },
+ {
+  "desen": "Drop\\ audio\\ files\\ here\\ \\(up\\ to\\ 5,000\\),\\ or\\ click\\ to\\ choose",
+  "yer": "Ses dosyalarını buraya bırak (5.000'e kadar) veya seçmek için tıkla"
+ },
+ {
+  "desen": "Endless\\ zoom\\ into\\ the\\ Mandelbrot\\ set\\.\\ Past\\ the\\ limit\\ of\\ the\\ card's\\ floats\\ it\\ switches\\ to\\ perturbation\\ —\\ a\\ high\\-precision\\ reference\\ orbit\\ on\\ the\\ CPU,\\ tiny\\ deltas\\ per\\ pixel\\ on\\ the\\ GPU\\ —\\ so\\ the\\ detail\\ never\\ runs\\ out\\.",
+  "yer": "Mandelbrot kümesine sonsuz yakınlaşma. Kartın float sınırını aştığında pertürbasyona geçer — CPU'da yüksek hassasiyetli referans yörünge, GPU'da piksel başına küçük farklar — böylece detay hiç tükenmez."
+ },
+ {
+  "desen": "Double\\-click:\\ reset\\ the\\ effects\\ sliders",
+  "yer": "Çift tıkla: efekt kaydırıcılarını sıfırla"
+ },
+ {
+  "desen": "needs (-?[\\d.]+) dB; the peak limit stops it short of the target\\. Click to add a Loudness step to the rack",
+  "yer": "\\1 dB gerekiyor; tepe sınırı hedefe ulaşmasını engelliyor. Rafa bir Ses Yüksekliği adımı eklemek için tıkla"
+ },
+ {
+  "desen": "needs (-?[\\d.]+) dB\\. Click to add a Loudness step to the rack",
+  "yer": "\\1 dB gerekiyor. Rafa bir Ses Yüksekliği adımı eklemek için tıkla"
+ },
+ {
+  "desen": "Error of the rules ÷ error of “nothing changes” = ([\\d.]+) \\(below 1 is better\\)\\.",
+  "yer": "Kural hatası ÷ “hiçbir şey değişmez” hatası = \\1 (1'in altı iyi)."
+ },
+ {
+  "desen": "across = size at the start · up = share gained · disc = share",
+  "yer": "yatay = başlangıçtaki büyüklük · yukarı = kazanılan pay · daire = pay"
+ },
+ {
+  "desen": "\\bAll regions\\b",
+  "yer": "Tüm bölgeler"
+ },
+ {
+  "desen": "11 h rest \\+ one shift a day → (\\d+) seat pairs that one person cannot both work · an open seat costs (\\d+), a broken rule (\\d+)",
+  "yer": "11 saat dinlenme + günde tek vardiya → bir kişinin ikisini birden yapamayacağı \\1 ikili · açık yuva \\2, bozuk kural \\3"
+ },
+ {
+  "desen": "(\\d[\\d.]*) examples: ready to train",
+  "yer": "\\1 örnek: eğitime hazır"
+ },
+ {
+  "desen": "(\\d+) of (\\d+) SMs · (\\d+) CUDA cores",
+  "yer": "\\2 SM'nin \\1'i · \\3 CUDA çekirdeği"
+ },
+ {
+  "desen": "(\\d[\\d,\\.]*)% of peak",
+  "yer": "tepe değerin %\\1'i"
+ },
+ {
+  "desen": "n = ([\\d,]+) · ([\\d.]+) s · ([\\d.]+)% of peak",
+  "yer": "n = \\1 · \\2 sn · tepe değerin %\\3'ü"
+ },
+ {
+  "desen": "FP64 ([\\d.]+) GFLOP/s ÷ ([\\d.]+) MFLOP/s LINPACK each · one mark = (\\d+) machines",
+  "yer": "FP64 \\1 GFLOP/s ÷ \\2 MFLOP/s LINPACK · bir işaret = \\3 makine"
+ },
+ {
+  "desen": "% of peak",
+  "yer": "% (tepe)"
+ },
+ {
+  "desen": "\"1 of \" \\+ c\\.smx \\+ \" SMs\"",
+  "yer": "\"1 / \" + c.smx + \" SM\""
+ },
+ {
+  "desen": "CUDA cores",
+  "yer": "CUDA çekirdeği"
+ },
+ {
+  "desen": "toFixed\\(1\\)\\} s · ",
+  "yer": "toFixed(1)} sn · "
+ },
+ {
+  "desen": "one mark = \\$\\{fmt\\.n\\(unit\\)\\} machines",
+  "yer": "bir işaret = ${fmt.n(unit)} makine"
+ },
+ {
+  "desen": "\\$\\{n\\} examples: ready to train",
+  "yer": "${n} örnek: eğitime hazır"
+ },
+ {
+  "desen": "Error of the rules ÷ error of “nothing changes” = \\$\\{num\\(ratio, 2\\)\\} \\(below 1 is better\\)\\.",
+  "yer": "Kural hatası ÷ “hiçbir şey değişmez” hatası = ${num(ratio, 2)} (1'in altı iyi)."
+ },
+ {
+  "desen": "across = size at the start · up = share gained",
+  "yer": "yatay = başlangıçtaki büyüklük · yukarı = kazanılan pay"
+ },
+ {
+  "desen": "· step \\$\\{Fr\\.i\\} of \\$\\{r\\.frames\\.length - 1\\}",
+  "yer": "· adım ${Fr.i} / ${r.frames.length - 1}"
+ },
+ {
+  "desen": "Lesson \\$\\{at \\+ 1\\} of \\$\\{lessons\\.length\\}",
+  "yer": "Ders ${at + 1} / ${lessons.length}"
+ },
+ {
+  "desen": "Lesson \\$\\{lesson \\+ 1\\} of \\$\\{GUIDE\\.length\\}",
+  "yer": "Ders ${lesson + 1} / ${GUIDE.length}"
+ },
+ {
+  "desen": "; the peak limit stops it short of the target",
+  "yer": "; tepe sınırı hedefe ulaşmasını engelliyor"
+ },
+ {
+  "desen": "\\. Click to add a Loudness step to the rack",
+  "yer": ". Rafa bir Ses Yüksekliği adımı eklemek için tıkla"
+ },
+ {
+  "desen": "All \\$\\{F\\.world === \\\"countries\\\" \\? \\\"regions\\\" : \\\"sectors\\\"\\}",
+  "yer": "${F.world === \"countries\" ? \"Tüm bölgeler\" : \"Tüm sektörler\"}"
+ },
+ {
+  "desen": "each country at its capital",
+  "yer": "her ülke kendi başkentinde"
+ },
+ {
+  "desen": "\\$\\{H\\.vectorfall_cpu\\}% of a core",
+  "yer": "${H.vectorfall_cpu}% (çekirdek)"
+ },
+ {
+  "desen": "\\$\\{c\\.tdp_w\\} W \\(no sensor\\)",
+  "yer": "${c.tdp_w} W (sensör yok)"
+ },
+ {
+  "desen": "\\$\\{fmt\\.n\\(c\\.cores\\)\\} in \\$\\{c\\.smx\\} \\$\\{c\\.sm_word \\|\\| \\\"SM\\\"\\}",
+  "yer": "${fmt.n(c.cores)} / ${c.smx} ${c.sm_word || \"SM\"}"
+ },
+ {
+  "desen": "\\$\\{m\\.uncertain\\.length\\} detail\\$\\{m\\.uncertain\\.length > 1 \\? \\\"s\\\" : \\\"\\\"\\} not confirmed by a source",
+  "yer": "${m.uncertain.length} ayrıntı kaynakla doğrulanmadı"
+ },
+ {
+  "desen": "Green gained share, red lost share, grey changed little\\. Full colour = a change of ±",
+  "yer": "Yeşil pay kazandı, kırmızı pay kaybetti, gri az değişti. Tam renk = ±"
+ },
+ {
+  "desen": "\\}% or more\\.",
+  "yer": "}% veya daha fazla."
+ },
+ {
+  "desen": "\\$\\{c\\.warp_size\\} threads · ",
+  "yer": "${c.warp_size} iş parçacığı · "
+ },
+ {
+  "desen": "\\$\\{S\\.prec\\.toUpperCase\\(\\)\\} · you are here",
+  "yer": "${S.prec.toUpperCase()} · buradasın"
+ },
+ {
+  "desen": "Distance from the centre = size rank; the circle is the edge of the S&amp;P 500",
+  "yer": "Merkezden uzaklık = büyüklük sırası; çember S&amp;P 500'ün sınırı"
+ },
+ {
+  "desen": "card \\$\\{fmt\\.ms\\(m\\.ms\\)\\} · on screen \\$\\{fmt\\.ms\\(rt\\)\\}",
+  "yer": "kart ${fmt.ms(m.ms)} · ekranda ${fmt.ms(rt)}"
+ },
+ {
+  "desen": "GPU work \\$\\{m\\.ms\\} ms, JPEG encode \\$\\{m\\.encode_ms\\} ms, request to decoded picture \\$\\{Math\\.round\\(rt\\)\\} ms",
+  "yer": "GPU işi ${m.ms} ms, JPEG kodlama ${m.encode_ms} ms, istekten çözülmüş görüntüye ${Math.round(rt)} ms"
+ },
+ {
+  "desen": "The result\\. Hold the mouse on the photo, or press \\\\\\\\, to see the original",
+  "yer": "Sonuç. Orijinali görmek için imleci fotoğrafın üstünde tut ya da \\ tuşuna bas"
+ },
+ {
+  "desen": "Double-click: reset the light sliders",
+  "yer": "Çift tıkla: ışık kaydırıcılarını sıfırla"
+ },
+ {
+  "desen": "Double-click: reset the colour sliders",
+  "yer": "Çift tıkla: renk kaydırıcılarını sıfırla"
+ },
+ {
+  "desen": "Double-click: reset the detail sliders",
+  "yer": "Çift tıkla: ayrıntı kaydırıcılarını sıfırla"
+ },
+ {
+  "desen": "Double-click: reset the etkiler sliders",
+  "yer": "Çift tıkla: efekt kaydırıcılarını sıfırla"
+ },
+ {
+  "desen": "\\[\"light\", \"Light\",",
+  "yer": "[\"light\", \"Işık\","
+ },
+ {
+  "desen": "\\[\"colour\", \"Colour\",",
+  "yer": "[\"colour\", \"Renk\","
+ },
+ {
+  "desen": "\\[\"detail\", \"Detail\",",
+  "yer": "[\"detail\", \"Ayrıntı\","
+ },
+ {
+  "desen": "\\[\"effects\", \"Effects\",",
+  "yer": "[\"effects\", \"Efektler\","
+ },
+ {
+  "desen": "Double-click: reset the \\$\\{grp\\.toLowerCase\\(\\)\\} sliders",
+  "yer": "Çift tıkla: ${grp} kaydırıcılarını sıfırla"
+ },
+ {
+  "desen": "h rest\\$\\{rules\\.one_a_day \\? \\\" \\+ one shift a day\\\" : \\\"\\\"\\} → ",
+  "yer": "saat dinlenme${rules.one_a_day ? \" + günde tek vardiya\" : \"\"} → "
+ },
+ {
+  "desen": "seat pairs that one person cannot both work",
+  "yer": "ikili, bir kişi ikisini birden yapamaz"
+ },
+ {
+  "desen": "· an open seat costs ",
+  "yer": "· açık yuva "
+ },
+ {
+  "desen": ", a broken rule \\$\\{",
+  "yer": ", bozuk kural ${"
+ },
+ {
+  "desen": "\\$\\{i \\+ 1\\} of \\$\\{list\\.length\\} · \\$\\{m\\.kind === \\\"pre1993\\\" \\? \\\"before the TOP500\\\" : \\\"TOP500 #1\\\"\\}",
+  "yer": "${i + 1} / ${list.length} · ${m.kind === \"pre1993\" ? \"TOP500 öncesi\" : \"TOP500 1 numara\"}"
+ },
+ {
+  "desen": "Drop files here, or click to choose",
+  "yer": "Dosyaları buraya bırak veya seçmek için tıkla"
+ },
+ {
+  "desen": " files here \\(up to ([\\d,]+)\\), or click to choose",
+  "yer": " dosyalarını buraya bırak (en fazla \\1) veya seçmek için tıkla"
+ },
+ {
+  "desen": "Drop \\$\\{k === \"audio\" \\? \"audio\" : \"image\"\\}",
+  "yer": "${k === \"audio\" ? \"Ses\" : \"Görüntü\"}"
+ },
+ {
+  "desen": "t: \"Projection\"",
+  "yer": "t: \"Projeksiyon\""
+ },
+ {
+  "desen": "Copy all",
+  "yer": "Tümünü kopyala"
  }
 ]
