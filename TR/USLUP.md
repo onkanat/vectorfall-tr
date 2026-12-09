@@ -54,6 +54,7 @@ Bu yüzden `Reset card` → "Kartı sıfırla" (kelime kelime "Sıfırla kart" d
 | `Empty corpus. Drop files, paste text or fetch a URL to fill it.` | **Korpus boş. Dosya bırak, metin yapıştır ya da doldurmak için bir URL getir.** | K2 cümle; K3 URL korunur |
 | `Loading the corpus onto the card…` | **Korpus karta yükleniyor…** | K2; üç nokta süreklilik |
 | `Temp` | **Sıcaklık** | K2; birim (°C) korunur |
+| `Run` / `Run …` | **Çalıştır** (`Başlat`/`koştur` yasak) | K1; MS `Run`=Çalıştır — 10.12.2026'da düzeltildi |
 
 ## Kapı (her turda ölçülür)
 

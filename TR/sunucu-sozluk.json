@@ -36,7 +36,7 @@
  "Drag across the track to work on a part": "Bir bölümde çalışmak için parça üzerinde sürükle",
  "The documents in this corpus do not answer that clearly. The closest passages are below.": "Bu korpustaki belgeler bunu açıkça yanıtlamıyor. En yakın pasajlar aşağıda.",
  "Give it a series of numbers. It learns the moves from step to step as a Markov chain over bins, and projects thousands of futures.": "Bir sayı dizisi ver. Adım adım geçişleri kutulara ayrılmış Markov zinciri olarak öğrenir, binlerce gelecek üretir.",
- "Define labelled states and the chance to move between them. Then run a Monte Carlo simulation of the chain.": "Etiketli durumları ve aralarındaki geçiş olasılıklarını tanımla. Sonra zincirin Monte Carlo benzetimini koştur.",
+ "Define labelled states and the chance to move between them. Then run a Monte Carlo simulation of the chain.": "Etiketli durumları ve aralarındaki geçiş olasılıklarını tanımla. Sonra zincirin Monte Carlo benzetimini çalıştır.",
  "Project a price with empirical Monte Carlo: a cone of outcomes, Value-at-Risk, drawdowns and the chance of a target.": "Fiyatı görgül Monte Carlo ile öngör: sonuç konisi, riske maruz değer (VaR), düşüşler ve hedefe ulaşma olasılığı.",
  "Encode a problem as variables and constraints; thousands of GPU walkers random-walk them until every constraint holds.": "Problemi değişken ve kısıt olarak yaz; binlerce GPU yürüyücüsü kısıtlar tutana kadar rastgele yürüsün.",
  "Line items with low / likely / high costs (and risks with a chance) — the chance that the total is more than the budget, the budget to set, and what causes it.": "Kalemleri düşük / olası / yüksek maliyetle (ve olasılıklı risklerle) gir; toplamın bütçeyi aşma olasılığını gör.",
