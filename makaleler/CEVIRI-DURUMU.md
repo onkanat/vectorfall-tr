@@ -1,6 +1,14 @@
 # Çeviri durumu — 10.12.2026 00:20 (+03)
 
-## Sonuç: 14 panelde arayüz İngilizcesi **0**
+## Ölçüm düzeltmesi (10.12 01:10) — önceki "0" eksik ölçümdü
+
+İlk tarama yalnız **görünen metin düğümlerini** ve dar bir işlev-sözcüğü listesini sayıyordu. `title=` / `aria-label=` / `alt=` **ipuçları** ve tek işlev sözcüklü başlıklar kaçtı. Geniş tarama 133 metin buldu; **123'ü .107 ile çevrildi** (6 grup, 28 s), 10'u veri (fotoğraf/korpus adları, `cp.*` kod satırları) bilinçli atlandı.
+
+Doğrulama **yarıda kaldı**: 192.168.1.107 (VectorFall konteyneri) 01:00'da ağdan düştü (`ping` %100 kayıp, SSH zaman aşımı). Bu yüzden son tarama boş sayfa gördü ve "0" sonucu geçersizdir. Statik doğrulama yapıldı: 111/123 metin sözlükte, 6 ipucu yamalı JS'te Türkçe (`Öğren ve bul`, `Ne bulduğunu gör`, `İmleç konumunda`, `Bu klipte çalıştır`, `rafa ekle`), İngilizce karşılıkları 0.
+
+Host dönünce tek iş: 14 paneli yeniden taramak (komut `CEVIRI-DURUMU.md` §Yöntem) ve ekran görüntülerini yenilemek.
+
+## Sonuç (ilk tur, dar ölçüm): 14 panelde görünen metin İngilizcesi 0
 
 Ölçüm: her panel `--dump-dom` ile alındı, metin düğümleri çıkarıldı, 2+ İngilizce işlev sözcüğü içeren satırlar sayıldı. Kalan tek İngilizce **Konsol'daki kod yorumları** (3 satır) — kod çevrilmiyor, bilinçli.
 

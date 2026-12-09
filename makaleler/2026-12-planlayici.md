@@ -74,7 +74,7 @@ curl -s -X POST http://127.0.0.1:8092/v1/models/plan.route \
  "model":"# Route: 16 stops, round trip from the first one …\nN = 15\nD = [[0.0,15.712,12.958,…]]"}}
 ```
 
-### Vardiya çizelgesi (karma, 1,05 s)
+### Vardiya çizelgesi (karma, 1,0–1,5 s)
 
 ```bash
 curl -s -X POST http://127.0.0.1:8092/v1/models/plan.roster \
@@ -119,7 +119,7 @@ print(r["kind"], r["model"].splitlines()[0])
 | Örnek veri | `plan.examples` | 0,02 s | 10 kişi · 21 vardiya · 35 yuva |
 | Adil takım | `plan.teams` | 0,51 s | 24 kişi → 4 takım × 6 |
 | Rota | `plan.route` | 0,45 s | 16 durak, gidiş-dönüş, km matrisi |
-| Vardiya | `plan.roster` | 1,05 s | 10 kişi · 35 yuva · açık yuva cezası 150 |
+| Vardiya | `plan.roster` | 1,0–1,5 s | 10 kişi · 35 yuva · açık yuva cezası 150 |
 | Şablondan çözüm | `problem.solve` | 0,79 s | `hospital-shifts` → aynı çizelge |
 | Şablon listesi | `problem.templates` | 0,01 s | 15 şablon |
 
@@ -127,7 +127,7 @@ print(r["kind"], r["model"].splitlines()[0])
 
 - **Çıktı tablo değil, model metni.** Doğrudan Excel'e yapıştırılacak bir şey bekleme; `plan.save` ya da arayüz adımı gerekir.
 - **Girdi tablo ister.** `plan.check` boş/yanlış sütunda çözümü başlatmaz; elle deneme-yanılma yerine önce doğrulama koşar.
-- **Süre problem büyüklüğüyle artar.** 35 yuvalık örnek 1,05 s; yüzlerce yuva ve çoklu kısıtta süre uzar (bu makalede büyük örnek ölçülmedi).
+- **Süre problem büyüklüğüyle artar.** 35 yuvalık örnek 1,0–1,5 s; yüzlerce yuva ve çoklu kısıtta süre uzar (bu makalede büyük örnek ölçülmedi).
 
 ## Bilinen eksikler
 

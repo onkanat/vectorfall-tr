@@ -86,5 +86,69 @@
  {
   "desen": "</b> faster \\(\\$\\{S\\.prec\\.toUpperCase\\(\\)\\}\\)",
   "yer": "</b> kat daha hızlı (${S.prec.toUpperCase()})"
+ },
+ {
+  "desen": "(\\d[\\d,\\.]*) % of peak",
+  "yer": "\\1 % tepe"
+ },
+ {
+  "desen": "\\b(\\d[\\d,\\.]*)% of peak",
+  "yer": "tepe değerin %\\1'i"
+ },
+ {
+  "desen": "(\\d[\\d,\\.]*)% of a core",
+  "yer": "bir çekirdeğin %\\1'i"
+ },
+ {
+  "desen": "(\\d[\\d,\\.]*) in (\\d+) SM",
+  "yer": "\\2 SM'de \\1"
+ },
+ {
+  "desen": "· 1 of (\\d+) SMs ·",
+  "yer": "· \\1 SM'nin 1'i ·"
+ },
+ {
+  "desen": "step (\\d+) of (\\d+)",
+  "yer": "adım \\1 / \\2"
+ },
+ {
+  "desen": "Lesson (\\d+) of (\\d+)",
+  "yer": "Ders \\1 / \\2"
+ },
+ {
+  "desen": "n = ([\\d,]+) · ([\\d\\.]+) s · ([\\d\\.]+)% of peak",
+  "yer": "n = \\1 · \\2 sn · tepe değerin %\\3'ü"
+ },
+ {
+  "desen": "Learn and find",
+  "yer": "Öğren ve bul"
+ },
+ {
+  "desen": "See what it found",
+  "yer": "Ne bulduğunu gör"
+ },
+ {
+  "desen": "At the playhead",
+  "yer": "İmleç konumunda"
+ },
+ {
+  "desen": "Run on that clip",
+  "yer": "Bu klipte çalıştır"
+ },
+ {
+  "desen": "Failed to fetch",
+  "yer": "Getirme başarısız"
+ },
+ {
+  "desen": "detail view unavailable: ",
+  "yer": "ayrıntı görünümü yok: "
+ },
+ {
+  "desen": "Add a marker at the playhead \\(M\\); label the selection \\(Ctrl\\+B\\)",
+  "yer": "İmleç konumuna işaret ekle (M); seçimi etiketle (Ctrl+B)"
+ },
+ {
+  "desen": "add to the rack",
+  "yer": "rafa ekle"
  }
 ]

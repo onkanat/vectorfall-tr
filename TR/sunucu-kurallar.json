@@ -118,5 +118,25 @@
  {
   "desen": "^The Numerical Wind Tunnel was (.+)$",
   "yer": "Numerical Wind Tunnel şuydu: \\1"
+ },
+ {
+  "desen": "needs (-?[\\d\\.]+) dB",
+  "yer": "\\1 dB gerekiyor"
+ },
+ {
+  "desen": "([\\d\\.]+) examples: ready to train",
+  "yer": "\\1 örnek: eğitime hazır"
+ },
+ {
+  "desen": "(\\d[\\d,\\.]*) details not confirmed by a source",
+  "yer": "\\1 ayrıntı kaynakla doğrulanmadı"
+ },
+ {
+  "desen": "card ([\\d\\.]+) ms · on screen ([\\d\\.]+) ms",
+  "yer": "kart \\1 msn · ekranda \\2 msn"
+ },
+ {
+  "desen": "9 of 29 · TOP500 #1",
+  "yer": "29 üzerinden 9 · TOP500 1 numara"
  }
 ]
