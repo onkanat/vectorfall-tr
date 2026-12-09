@@ -14,7 +14,8 @@ of your unchanged container.
 | translated strings | **3,420** UI + **204** server-side unique (**3,624**) |
 | template/pattern rules | **169** UI + **56** server (`$\{...\}` templates, counts, hints) |
 | patched JS files | **44 of 44** (`ui/js/*.js`; 42 carry replaced text, 2 copied unchanged) |
-| UI strings still English across the 14 panes | **0** (DOM text nodes **and** `title`/`aria-label`/`alt`/`placeholder`) |
+| plain JS literals not translated | **4** — all technical names (`cuBLAS SGEMM`, `Burning Ship`, `.dw-cols input`, `" are months"`) |
+| template-internal English fragments (`${...}` chunks) | **~400 outstanding** — counted by `bin/sablon-denetim.py`, see *Limits* |
 | syntax gate | `node --check` on every patched file: **0 broken** |
 | model cards | 266 / 266 titles translated |
 | canvas (`fillText`) literals | 23 — **22 translated**, 1 format name (`JPEG`); 8 template args by design |
@@ -73,7 +74,12 @@ RTX 4060 Ti host. Screenshot: `TR/ekran-8093-final.png`.
   `fractal-map.js` stayed English for a while. `bin/ui-yamala.py` now writes every file, translated or
   not, so `TR/ui-dist/js` is always a complete 44-file set.
 * Template strings with variables (`Card memory · ${a} of ${b} MB`) cannot be dictionary keys; they are
-  handled as pattern rules in `bin/ui-yamala.py` (`SABLON`).
+  handled as pattern rules in `TR/ui-kurallar.json` (278 rules).
+* **What is still English:** text that lives *inside* a template literal between `${...}` chunks —
+  `Add a table`, `Card reset — `, `% of one core`, `. Use 07:00, 7 or 7pm.`, `title="Delete this mask"`.
+  The dictionary extractor skips any literal containing `${`, so these never became entries, and a DOM
+  scan only sees them when that empty/error/hint state is on screen. `bin/sablon-denetim.py` counts them:
+  **401 candidates**, ~a third of which are URL/code noise. This is the remaining work, per pane.
 * A few dozen UI strings are produced by JavaScript at runtime from fragments; they are translated where
   the fragment is a stable string and left alone where it is assembled from data.
 

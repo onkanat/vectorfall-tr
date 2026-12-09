@@ -125,3 +125,23 @@ Türkçe kelime sayısının düşük olması beklenir (eklemeli dil); içerik k
 (`title=`) görmedi → "0 kalan" yanlış pozitifti (gerçek 133). Ayrıca host reboot sonrası
 paneller 3 KB'lık boş kabuk döndü; **sayfa boyutu (≥35 KB) kontrol edilmeden** tarama sonucu
 raporlanmaz.
+
+---
+
+## Ek: kapsam ölçümü — üç katman (10.12.2026 00:23 +03)
+
+Arayüz çevirisini "bitti" saymak için üç ayrı katman ölçülür; ilk ikisi kapalı, üçüncüsü açık.
+
+| katman | ne ölçer | betik | sonuç |
+|---|---|---|---|
+| 1. düz literal (JS'te tırnak içinde, `$Ellipsis` yok) | sabit metinler | `ui-sozluk-cikar.py` sözlüğü + yamalı/upstream farkı | **çevrilmemiş 4** — hepsi teknik ad (`cuBLAS SGEMM`, `Burning Ship`, `.dw-cols input`, `" are months"`) |
+| 2. kanvas (`fillText`) | grafik yazıları | `bin/kanvas-denetim.py --md` | 23 literal · **22 çevrildi** · 1 biçim adı (`JPEG`) |
+| 3. şablon içi parçalar (`$Ellipsis` arası düz metin) | cümle kırıntıları, `title=` ipuçları, birim ekleri | `bin/sablon-denetim.py` | **401 aday** (URL/kod süzülmüş) — AÇIK |
+
+**3. katman neden önemli:** `Add a table`, `Card reset — `, `% of one core`, `. Use 07:00, 7 or 7pm.` gibi metinler
+şablon literal'inin içinde durur; `$Ellipsis` taşıdıkları için sözlük çıkarıcısı onları hiç görmez. DOM taraması da
+görmez, çünkü o metinler ancak belirli bir durumda (boş panel, hata, ipucu) ekrana gelir.
+
+**Ölçüm dersi (bu dosyaya yazıldı):** aynı arayüz için üç kez "0 kalan" dedim, üçü de yanlıştı — sırasıyla
+dar filtre (ipuçları), ölü host (3 KB boş sayfa) ve şablon körlüğü. Doğru yöntem: **upstream ile fark** +
+katman ayrımı; "gördüğüm ekran" değil.

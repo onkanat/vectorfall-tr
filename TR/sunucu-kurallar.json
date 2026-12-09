@@ -222,5 +222,13 @@
  {
   "desen": "^CLIP: ([\\w ]+)$",
   "yer": "CLIP: \\1"
+ },
+ {
+  "desen": "^CLIP: reading words$",
+  "yer": "CLIP: sözcükleri okuyor"
+ },
+ {
+  "desen": "^CLIP: examining the photos$",
+  "yer": "CLIP: fotoğrafları inceliyor"
  }
 ]

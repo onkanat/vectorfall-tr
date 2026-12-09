@@ -674,5 +674,441 @@
  {
   "desen": "g\\.fillText\\(\"score\", ",
   "yer": "g.fillText(\"puan\", "
+ },
+ {
+  "desen": ">Stage</div>",
+  "yer": ">Aşama</div>"
+ },
+ {
+  "desen": "title=\"Rejected\">X</span>",
+  "yer": "title=\"Reddedildi\">X</span>"
+ },
+ {
+  "desen": ">Fit</button>",
+  "yer": ">Sığdır</button>"
+ },
+ {
+  "desen": ">Picks</button>",
+  "yer": ">Seçilenler</button>"
+ },
+ {
+  "desen": ">Wipe</button>",
+  "yer": ">Sil</button>"
+ },
+ {
+  "desen": "\\ ·\\ <b\\ class=\"pl\\-none\">probably\\ none\\ of\\ your\\ photos\\ shows\\ this</b>\\ \\(no\\ photo\\ beats\\ a\\ caption\\ that\\ says\\ nothing\\)",
+  "yer": " · <b class=\"pl-none\">muhtemelen fotoğraflarının hiçbiri bunu göstermiyor</b> (hiçbir fotoğraf, hiçbir şey söylemeyen bir başlıktan iyi değil)"
+ },
+ {
+  "desen": ">Duplicates</div>",
+  "yer": ">Kopyalar</div>"
+ },
+ {
+  "desen": ">Paint</button>",
+  "yer": ">Boya</button>"
+ },
+ {
+  "desen": "<div\\ class=\"hint\">No\\ masks\\.\\ A\\ mask\\ changes\\ part\\ of\\ the\\ photo:\\ a\\ gradient\\ for\\ the\\ sky,\\ an\\ ellipse\\ for\\ a\\ face,\\ or\\ a\\ brush\\.</div>",
+  "yer": "<div class=\"hint\">Maske yok. Maske fotoğrafın bir bölümünü değiştirir: gökyüzü için degrade, yüz için elips ya da fırça.</div>"
+ },
+ {
+  "desen": ">Library</div>",
+  "yer": ">Kitaplık</div>"
+ },
+ {
+  "desen": "title=\"Pick\">P</span>",
+  "yer": "title=\"Seç\">P</span>"
+ },
+ {
+  "desen": "<span>the\\ card\\ checks\\ the\\ model\\ against\\ the\\ example\\ that\\ OpenAI\\ published…</span>",
+  "yer": "<span>kart, modeli OpenAI’ın yayımladığı örnekle karşılaştırıyor…</span>"
+ },
+ {
+  "desen": ">Result</button>",
+  "yer": ">Sonuç</button>"
+ },
+ {
+  "desen": ">Pick</button>",
+  "yer": ">Seç</button>"
+ },
+ {
+  "desen": ">Edited</button>",
+  "yer": ">Düzenlenen</button>"
+ },
+ {
+  "desen": "<span>Search\\ by\\ what\\ is\\ in\\ the\\ photos\\ needs\\ the\\ CLIP\\ model\\ \\(605\\ MB,\\ once\\)\\.</span>",
+  "yer": "<span>Fotoğrafların içeriğine göre arama CLIP modelini gerektirir (605 MB, bir kez).</span>"
+ },
+ {
+  "desen": ">Get\\ the\\ model</button>",
+  "yer": ">Modeli indir</button>"
+ },
+ {
+  "desen": "<span>No\\ selection\\ ·\\ edits\\ apply\\ to\\ the\\ whole\\ clip</span>",
+  "yer": "<span>Seçim yok · düzenlemeler tüm klibe uygulanır</span>"
+ },
+ {
+  "desen": "<div\\ class=\"empty\">Nothing\\ found\\ yet\\.\\ Mark\\ examples\\ in\\ step\\ 1\\ and\\ press\\ Learn\\ and\\ find\\.</div>",
+  "yer": "<div class=\"empty\">Henüz bir şey bulunmadı. 1. adımda örnekleri işaretle ve Öğren ve bul’a bas.</div>"
+ },
+ {
+  "desen": "<div\\ class=\"hint\\ snd\\-lmh\">Measuring\\ the\\ loudness…</div>",
+  "yer": "<div class=\"hint snd-lmh\">Ses yüksekliği ölçülüyor…</div>"
+ },
+ {
+  "desen": "<div\\ class=\"empty\">No\\ clips\\ yet\\.</div>",
+  "yer": "<div class=\"empty\">Henüz klip yok.</div>"
+ },
+ {
+  "desen": ">Find\\ sounds</button>",
+  "yer": ">Ses bul</button>"
+ },
+ {
+  "desen": ">Loudness</div>",
+  "yer": ">Ses yüksekliği</div>"
+ },
+ {
+  "desen": "detail\\ view\\ unavailable:\\ ",
+  "yer": "ayrıntı görünümü yok: "
+ },
+ {
+  "desen": ">History</div>",
+  "yer": ">Geçmiş</div>"
+ },
+ {
+  "desen": ">Markers</button>",
+  "yer": ">İşaretler</button>"
+ },
+ {
+  "desen": "<div\\ class=\"empty\">No\\ clip\\ loaded\\.</div>",
+  "yer": "<div class=\"empty\">Klip yüklenmedi.</div>"
+ },
+ {
+  "desen": "<div\\ class=\"hint\\ snd\\-lmh\">Load\\ a\\ clip\\ to\\ measure\\ it\\.</div>",
+  "yer": "<div class=\"hint snd-lmh\">Ölçmek için bir klip yükle.</div>"
+ },
+ {
+  "desen": ">Clips</div>",
+  "yer": ">Klipler</div>"
+ },
+ {
+  "desen": "\\.\\ Click\\ to\\ add\\ a\\ Loudness\\ step\\ to\\ the\\ rack",
+  "yer": ". Rafa bir Ses Yüksekliği adımı eklemek için tıkla"
+ },
+ {
+  "desen": "<div\\ class=\"hint\">Click\\ anywhere\\ to\\ close\\.</div>",
+  "yer": "<div class=\"hint\">Kapatmak için herhangi bir yere tıkla.</div>"
+ },
+ {
+  "desen": "<div\\ class=\"empty\\ sf\\-empty\">No\\ marks\\ on\\ this\\ clip\\ yet\\.</div>",
+  "yer": "<div class=\"empty sf-empty\">Bu klipte henüz işaret yok.</div>"
+ },
+ {
+  "desen": ">Stereo</div>",
+  "yer": ">Stereo</div>"
+ },
+ {
+  "desen": ">Effects</button>",
+  "yer": ">Efektler</button>"
+ },
+ {
+  "desen": ">Time</button>",
+  "yer": ">Zaman</button>"
+ },
+ {
+  "desen": "<div\\ class=\"hint\">nothing\\ passes\\ the\\ filter</div>",
+  "yer": "<div class=\"hint\">filtreden hiçbir şey geçmiyor</div>"
+ },
+ {
+  "desen": "<div\\ class=\"hint\">No\\ exact\\ phrase\\.\\ The\\ closest\\ passages:</div>",
+  "yer": "<div class=\"hint\">Tam ifade yok. En yakın pasajlar:</div>"
+ },
+ {
+  "desen": ">Topics</div>",
+  "yer": ">Konular</div>"
+ },
+ {
+  "desen": "to\\ read\\ aloud",
+  "yer": "sesli okunacak"
+ },
+ {
+  "desen": "<div\\ class=\"hint\">No\\ options\\ —\\ applies\\ to\\ the\\ whole\\ text\\.</div>",
+  "yer": "<div class=\"hint\">Seçenek yok — tüm metne uygulanır.</div>"
+ },
+ {
+  "desen": ">Inspector</div>",
+  "yer": ">İnceleyici</div>"
+ },
+ {
+  "desen": ">end\\ of\\ the\\ document</div>",
+  "yer": ">belgenin sonu</div>"
+ },
+ {
+  "desen": ">Vocabulary</div>",
+  "yer": ">Sözcük dağarcığı</div>"
+ },
+ {
+  "desen": "\\ —\\ the\\ same\\ as\\ the\\ top\\ answer,\\ so\\ the\\ relation\\ added\\ little",
+  "yer": " — en iyi yanıtla aynı, yani ilişki az şey ekledi"
+ },
+ {
+  "desen": ">Mentions</th>",
+  "yer": ">Anmalar</th>"
+ },
+ {
+  "desen": ">Transforms</div>",
+  "yer": ">Dönüşümler</div>"
+ },
+ {
+  "desen": ">Show\\ more</button>",
+  "yer": ">Daha fazla göster</button>"
+ },
+ {
+  "desen": ">each\\ makes\\ a\\ new,\\ undoable\\ version</div>",
+  "yer": ">her biri geri alınabilir yeni bir sürüm üretir</div>"
+ },
+ {
+  "desen": ">Base</th>",
+  "yer": ">Taban</th>"
+ },
+ {
+  "desen": "<div\\ class=\"hint\">opening\\ the\\ document…</div>",
+  "yer": "<div class=\"hint\">belge açılıyor…</div>"
+ },
+ {
+  "desen": ">Exact\\ sources</div>",
+  "yer": ">Tam kaynaklar</div>"
+ },
+ {
+  "desen": "<label>Drop\\ lines\\ with</label>",
+  "yer": "<label>Şu satırları at</label>"
+ },
+ {
+  "desen": ">Right</th>",
+  "yer": ">Sağ</th>"
+ },
+ {
+  "desen": ">How\\ far\\ to\\ trust\\ it</div>",
+  "yer": ">Ne kadar güvenilir</div>"
+ },
+ {
+  "desen": ">Press\\ <b>Build</b>\\ \\(seconds\\),\\ then\\ <b>Train</b>\\ \\(a\\ few\\ minutes\\)\\.\\ Or\\ click\\ Generate:\\ it\\ builds\\ the\\ model\\ the\\ first\\ time\\.",
+  "yer": ">Önce <b>Kur</b> (saniyeler), sonra <b>Eğit</b> (birkaç dakika). Ya da Üret’e bas: modeli ilk seferde kurar."
+ },
+ {
+  "desen": ">Relations</div>",
+  "yer": ">İlişkiler</div>"
+ },
+ {
+  "desen": ">New\\ corpus</button>",
+  "yer": ">Yeni korpus</button>"
+ },
+ {
+  "desen": ">Per\\ million</th>",
+  "yer": ">Milyon başına</th>"
+ },
+ {
+  "desen": ">click\\ a\\ word\\ to\\ cross\\ it\\ out</div>",
+  "yer": ">bir sözcüğü üstünü çizmek için tıkla</div>"
+ },
+ {
+  "desen": ">click\\ a\\ pair\\ to\\ inspect</div>",
+  "yer": ">incelemek için bir çifte tıkla</div>"
+ },
+ {
+  "desen": "<label>Keep\\ lines\\ with</label>",
+  "yer": "<label>Şu satırları tut</label>"
+ },
+ {
+  "desen": ">Match\\ case</label>",
+  "yer": ">Büyük/küçük harf duyarlı</label>"
+ },
+ {
+  "desen": ">Where\\ it\\ comes\\ from</div>",
+  "yer": ">Nereden geliyor</div>"
+ },
+ {
+  "desen": ">Strongest\\ pairs</div>",
+  "yer": ">En güçlü çiftler</div>"
+ },
+ {
+  "desen": ">Word\\ transitions</div>",
+  "yer": ">Sözcük geçişleri</div>"
+ },
+ {
+  "desen": ">Vocabulary\\ filter</div>",
+  "yer": ">Sözcük filtresi</div>"
+ },
+ {
+  "desen": ">Path\\ through\\ the\\ embedding\\ space</div>",
+  "yer": ">Gömme uzayında izlenen yol</div>"
+ },
+ {
+  "desen": ">Embedding\\ space</div>",
+  "yer": ">Gömme uzayı</div>"
+ },
+ {
+  "desen": ">Rank</th>",
+  "yer": ">Sıra</th>"
+ },
+ {
+  "desen": "combined\\ share\\ of\\ the\\ S\\&P\\ 500's\\ value",
+  "yer": "S&P 500 değerinin toplam payı"
+ },
+ {
+  "desen": "share\\ of\\ the\\ S\\&P\\ 500's\\ total\\ value",
+  "yer": "S&P 500 toplam değerindeki pay"
+ },
+ {
+  "desen": "Could\\ still\\ be\\ luck:\\ add\\ examples\\.",
+  "yer": "Hâlâ şans olabilir: örnek ekle."
+ },
+ {
+  "desen": "Far\\ beyond\\ what\\ luck\\ would\\ give\\.",
+  "yer": "Şansın verebileceğinin çok ötesinde."
+ },
+ {
+  "desen": "Set\\ your\\ numbers\\ and\\ press\\ Run\\.",
+  "yer": "Sayılarını gir ve Çalıştır’a bas."
+ },
+ {
+  "desen": "The\\ project\\ uses\\ CLIP\\ features\\.",
+  "yer": "Proje CLIP özniteliklerini kullanır."
+ },
+ {
+  "desen": "exists\\ —\\ overwrite\\ it\\?",
+  "yer": "var — üzerine yazılsın mı?"
+ },
+ {
+  "desen": "lists\\ every\\ parameter\\.",
+  "yer": "her parametreyi listeler."
+ },
+ {
+  "desen": "already\\ exists",
+  "yer": "zaten var"
+ },
+ {
+  "desen": "min\\ ago",
+  "yer": "dk önce"
+ },
+ {
+  "desen": "to\\ run",
+  "yer": "çalıştırmak için"
+ },
+ {
+  "desen": "Copy\\ this\\ address:\\ ",
+  "yer": "Bu adresi kopyala: "
+ },
+ {
+  "desen": "Could\\ not\\ pin\\ it:\\ ",
+  "yer": "Sabitlenemedi: "
+ },
+ {
+  "desen": "Couldn't\\ list\\ tables",
+  "yer": "Tablolar listelenemedi"
+ },
+ {
+  "desen": "Couldn't\\ read\\ this\\ table",
+  "yer": "Bu tablo okunamadı"
+ },
+ {
+  "desen": "India's\\ reforms\\ add\\ a\\ point",
+  "yer": "Hindistan’ın reformları bir puan ekliyor"
+ },
+ {
+  "desen": "No\\ body\\ named\\ ",
+  "yer": "Şu adla gövde yok: "
+ },
+ {
+  "desen": "PCIe\\ test\\ failed:\\ ",
+  "yer": "PCIe testi başarısız: "
+ },
+ {
+  "desen": "Playback\\ failed:\\ ",
+  "yer": "Oynatma başarısız: "
+ },
+ {
+  "desen": "Renamed\\ to\\ ",
+  "yer": "Yeni adı: "
+ },
+ {
+  "desen": "Server\\ started",
+  "yer": "Sunucu başladı"
+ },
+ {
+  "desen": "That\\ \\.kfr\\ could\\ not\\ be\\ read:\\ ",
+  "yer": "Bu .kfr okunamadı: "
+ },
+ {
+  "desen": "The\\ image\\ failed:\\ ",
+  "yer": "Görüntü başarısız: "
+ },
+ {
+  "desen": "The\\ response\\ body\\ is\\ the\\ ",
+  "yer": "Yanıt gövdesi şu: "
+ },
+ {
+  "desen": "The\\ sample\\ failed:\\ ",
+  "yer": "Örnek başarısız: "
+ },
+ {
+  "desen": "True\\ peak",
+  "yer": "Gerçek tepe"
+ },
+ {
+  "desen": "benchmark\\ failed:\\ ",
+  "yer": "kıyaslama başarısız: "
+ },
+ {
+  "desen": "every\\ unit's\\ activity\\ over\\ time",
+  "yer": "her birimin zaman içindeki etkinliği"
+ },
+ {
+  "desen": "matches\\ for\\ 'the'",
+  "yer": "'the' için eşleşmeler"
+ },
+ {
+  "desen": "other\\ program:\\ ",
+  "yer": "diğer program: "
+ },
+ {
+  "desen": "render\\ failed\\ —\\ ",
+  "yer": "çizim başarısız — "
+ },
+ {
+  "desen": "\"\\ are\\ months\"",
+  "yer": "\" ay cinsinden\""
+ },
+ {
+  "desen": ">Add\\ a\\ table</b>",
+  "yer": ">Tablo ekle</b>"
+ },
+ {
+  "desen": "\\}\\ Audio\\ files…</button>",
+  "yer": "} Ses dosyaları…</button>"
+ },
+ {
+  "desen": "Card\\ reset\\ —\\ \\$\\{esc\\(",
+  "yer": "Kart sıfırlandı — ${esc("
+ },
+ {
+  "desen": "\"GPU\\ idle\"",
+  "yer": "\"GPU boşta\""
+ },
+ {
+  "desen": "\"GPU\\ busy\"",
+  "yer": "\"GPU meşgul\""
+ },
+ {
+  "desen": "\"stuck:\\ \"\\ \\+\\ first\\.label",
+  "yer": "\"takıldı: \" + first.label"
+ },
+ {
+  "desen": "\"other\\ program:\\ \"\\ \\+\\ first\\.label",
+  "yer": "\"diğer program: \" + first.label"
+ },
+ {
+  "desen": "tabs\\ =\\ \\[\"Tables\",\\ ",
+  "yer": "tabs = [\"Tablolar\", "
  }
 ]
