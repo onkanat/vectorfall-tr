@@ -1,4 +1,4 @@
-# Benzetim: yedi deney, tek kural — kartta hesapla, PNG döndür
+# Desenler: yedi deney, tek kural — kartta hesapla, PNG döndür
 
 **09.12.2026 · makale taslağı (yayın öncesi)**
 
