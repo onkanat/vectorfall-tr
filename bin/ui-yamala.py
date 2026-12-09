@@ -48,10 +48,13 @@ TPL = re.compile(r"`((?:\\.|[^`\\])*)`", re.S)
 
 
 def kod_mu(blok: str) -> bool:
-    """Saf kod bloğu mu (HTML yok, kod izi var)?"""
-    if "<" in blok:
+    """Saf ÖRNEK KOD bloğu mu? (Python/CUDA örneği)
+
+    JS şablonu (${...}) veya HTML içeren blok örnek kod sayılmaz — bunlar arayüz metnidir.
+    """
+    if "${" in blok or "<" in blok:
         return False
-    return bool(IC_KOD.search(blok))
+    return bool(re.search(r'"""|^\s*(import|from|print|def|for|while|if|return|with|class|#)\b|print\(|\bnp\.|\bcp\.|\bvf\.', blok, re.M))
 
 
 def satir_kod_mu(s: str) -> bool:

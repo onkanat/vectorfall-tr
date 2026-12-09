@@ -1110,5 +1110,29 @@
  {
   "desen": "tabs\\ =\\ \\[\"Tables\",\\ ",
   "yer": "tabs = [\"Tablolar\", "
+ },
+ {
+  "desen": "Edit\\ this\\ text\\ with\\ Edit\\ above\\.\\ The\\ server\\ keeps\\ it\\.",
+  "yer": "Bu metni yukarıdaki Düzenle ile düzenle. Sunucu bunu saklar."
+ },
+ {
+  "desen": "TOP500\\ \\#1,\\ 1976\\ to\\ now",
+  "yer": "TOP500 #1, 1976'dan bugüne"
+ },
+ {
+  "desen": "VectorFall\\.Tool\\ —\\ click\\ any\\ Module\\.Command\\ to\\ run\\ it\\.",
+  "yer": "VectorFall.Tool — çalıştırmak için herhangi bir Module.Command'a tıkla."
+ },
+ {
+  "desen": "\\^\\ stands\\ for\\ the\\ text\\ you\\ last\\ selected,\\ anywhere\\ in\\ VectorFall\\.",
+  "yer": "^, VectorFall'da en son seçtiğin metni temsil eder."
+ },
+ {
+  "desen": "not\\ run\\ yet",
+  "yer": "henüz çalıştırılmadı"
+ },
+ {
+  "desen": "timed\\ on\\ the\\ card\\ ·\\ sized\\ to\\ the\\ free\\ memory",
+  "yer": "kartta ölçüldü · boş belleğe göre boyutlandırıldı"
  }
 ]
