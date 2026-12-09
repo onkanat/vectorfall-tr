@@ -1,0 +1,16 @@
+{
+ "starting: samples and the last corpus": "başlatılıyor: örnekler ve son korpus",
+ "working": "çalışıyor",
+ "Untitled corpus": "Adsız korpus",
+ "Load the demo corpus": "Demo korpusu yükle",
+ "upload corpus": "korpus yükle",
+ "Upload corpus": "Korpus yükle",
+ "done": "bitti",
+ "interrupted by a VectorFall restart; retry is required": "VectorFall yeniden başladığı için kesildi; yeniden denemek gerekir",
+ "queued": "sırada",
+ "running": "çalışıyor",
+ "failed": "başarısız",
+ "cancelled": "iptal edildi",
+ "ready": "hazır",
+ "waiting": "bekliyor"
+}

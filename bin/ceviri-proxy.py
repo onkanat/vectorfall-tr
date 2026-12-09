@@ -18,6 +18,12 @@ KOK = pathlib.Path(__file__).resolve().parents[1]
 DIST = KOK / "TR" / "ui-dist"
 KUNYE = KOK / "TR" / "model-kunye.json"
 LOG = KOK / "TR" / "ceviri-proxy-log.jsonl"
+SUNUCU_SOZLUK = KOK / "TR" / "sunucu-sozluk.json"
+SUNUCU_KURALLAR = KOK / "TR" / "sunucu-kurallar.json"
+SUNUCU_GORULMEYEN = KOK / "TR" / "sunucu-gorulmeyen.log"
+# içeriği kod/örnek olan anahtarlar çevrilmez
+CEVIRME_ANAHTAR = {"code", "script", "source", "stdout", "stderr", "html", "svg", "css", "js",
+                   "python", "snippet", "content", "body", "program", "examples"}
 
 ATLA_BASLIK = {"connection", "keep-alive", "transfer-encoding", "content-length", "content-encoding", "host"}
 
@@ -57,6 +63,46 @@ def kunye_yukle(port: int, gunluk=print):
     return kunye, False
 
 
+def sunucu_sozluk_yukle(gunluk=print):
+    """(tam_eşleme, [(derli_desen, yer)], baslik_ters) döner."""
+    tam, kural = {}, []
+    try:
+        tam = json.loads(SUNUCU_SOZLUK.read_text(encoding="utf-8")) if SUNUCU_SOZLUK.exists() else {}
+    except json.JSONDecodeError:
+        gunluk("sunucu sözlüğü: JSON bozuk — yalnız kurallar")
+    try:
+        kural = [(re.compile(k["desen"]), k["yer"]) for k in
+                 (json.loads(SUNUCU_KURALLAR.read_text(encoding="utf-8")) if SUNUCU_KURALLAR.exists() else [])]
+    except (json.JSONDecodeError, KeyError, re.error) as e:
+        gunluk(f"sunucu kuralları: {e} — atlandı")
+    return tam, kural
+
+
+def gorulmeyen_yaz(metin: str):
+    """Eşleşmeyen İngilizce sunucu metnini bir kez kaydeder (kullandıkça öğrenme)."""
+    try:
+        var = SUNUCU_GORULMEYEN.read_text(encoding="utf-8").splitlines() if SUNUCU_GORULMEYEN.exists() else []
+        if metin not in var and len(var) < 4000:
+            with SUNUCU_GORULMEYEN.open("a", encoding="utf-8") as f:
+                f.write(metin.replace("\n", " ") + "\n")
+    except OSError:
+        pass
+
+
+def ingilizce_mi(m: str) -> bool:
+    """Çeviri adayı ölçütü: işlev sözcüğü içeren kısa İngilizce metin.
+
+    Veri adları (kitap/albüm/cihaz adı: 'Moby Dick', 'GeForce RTX 3050') işlev sözcüğü
+    içermediği için elenir — günlük yalnız gerçek arayüz metinlerini biriktirir.
+    """
+    if not (3 <= len(m) <= 160):
+        return False
+    if any(c in m for c in "çğıöşüÇĞİÖŞÜ"):
+        return False
+    return bool(re.search(r"\b(the|and|of|to|with|from|your|this|that|is|are|on|for|in|an|it|not|"
+                          r"loading|starting|running|ready|failed|waiting|done)\b", m, re.I))
+
+
 class Sunucu(socketserver.ThreadingTCPServer):
     """allow_reuse_address SUNUCU sınıfında olmalı (handler'da yok sayılır) —
     yeniden başlatmada TIME_WAIT yüzünden 'Address already in use' alınmasın."""
@@ -70,6 +116,9 @@ class Proxy(http.server.BaseHTTPRequestHandler):
     upstream_port = 8092
     kunye: dict = {}
     kunye_uyumlu: bool = False
+    sunucu_tam: dict = {}
+    sunucu_kural: list = []
+    baslik_ters: dict = {}
     ayrinti = False
 
     # ---------- yardımcılar ----------
@@ -99,6 +148,52 @@ class Proxy(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(veri)
+
+    # ---------- sunucu metinleri (P4d) ----------
+    def metin_cevir(self, m: str) -> str | None:
+        """Tek bir sunucu metnini çevirir; eşleşme yoksa None."""
+        if not isinstance(m, str) or not m.strip():
+            return None
+        t = self.sunucu_tam.get(m) or self.baslik_ters.get(m)
+        if t:
+            return t
+        # iş etiketi: "Kuvvetleri öğren (rest)" — başlık çevrilir, kaynak Türkçeleşir
+        km = re.match(r"^(.+) \((rest|ui|api|mcp)\)$", m)
+        if km:
+            kaynak = {"rest": "sunucu", "ui": "arayüz", "api": "API", "mcp": "MCP"}[km.group(2)]
+            bas = self.baslik_ters.get(km.group(1)) or self.sunucu_tam.get(km.group(1)) or km.group(1)
+            return f"{bas} ({kaynak})"
+        for desen, yer in self.sunucu_kural:
+            yeni, n = desen.subn(yer, m)
+            if n and yeni != m:
+                return yeni
+        return None
+
+    def json_gez(self, d, anahtar: str = "") -> tuple[object, int]:
+        """JSON içindeki metin değerlerini çevirir (kod/örnek alanları hariç)."""
+        n = 0
+        if isinstance(d, dict):
+            for k, v in d.items():
+                if k.lower() in CEVIRME_ANAHTAR:
+                    continue
+                d[k], m = self.json_gez(v, k)
+                n += m
+            return d, n
+        if isinstance(d, list):
+            for i, v in enumerate(d):
+                d[i], m = self.json_gez(v, anahtar)
+                n += m
+            return d, n
+        if isinstance(d, str):
+            t = self.metin_cevir(d)
+            if t is not None and t != d:
+                return t, 1
+            # günlük yalnız arayüz alanlarından: kitap/albüm/cihaz adları gürültü yapmasın
+            if anahtar.lower() in {"message", "label", "status", "state", "detail", "hint", "caption"} \
+                    and ingilizce_mi(d):
+                gorulmeyen_yaz(d)
+            return d, 0
+        return d, 0
 
     # ---------- model künyesi ----------
     def json_cevir(self, veri: bytes) -> tuple[bytes, int]:
@@ -156,6 +251,18 @@ class Proxy(http.server.BaseHTTPRequestHandler):
                 veri = yeni
                 degisti += 1
 
+        # 3a) sunucu metinleri — her JSON yanıtı
+        if "application/json" in ct and veri and (self.sunucu_tam or self.sunucu_kural):
+            try:
+                d = json.loads(veri)
+                d, n = self.json_gez(d)
+                if n:
+                    veri = json.dumps(d, ensure_ascii=False).encode("utf-8")
+                    degisti += n
+                    basliklar = {k: v for k, v in basliklar.items() if k.lower() != "content-length"}
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                pass
+
         # 3) model künyesi
         if "application/json" in ct and dosya_yolu.startswith("/v1/models") and veri:
             veri, n = self.json_cevir(veri)
@@ -180,6 +287,19 @@ def main():
     Proxy.upstream_port = a.upstream
     Proxy.ayrinti = a.ayrinti
     Proxy.kunye, Proxy.kunye_uyumlu = kunye_yukle(a.upstream)
+    Proxy.sunucu_tam, Proxy.sunucu_kural = sunucu_sozluk_yukle()
+    # İngilizce başlık/özet → Türkçe (iş etiketleri model başlığıyla gelir)
+    try:
+        d = json.loads(cek("/v1/models", a.upstream)[2])
+        for m in (d.get("models") if isinstance(d, dict) else d):
+            t = Proxy.kunye.get(m.get("name"), {})
+            for alan in ("title", "summary"):
+                if m.get(alan) and t.get(alan):
+                    Proxy.baslik_ters[m[alan]] = t[alan]
+        print(f"sunucu metni: {len(Proxy.sunucu_tam)} tam · {len(Proxy.sunucu_kural)} kural · "
+              f"{len(Proxy.baslik_ters)} başlık eşlemesi")
+    except Exception as e:  # noqa: BLE001
+        print(f"sunucu metni: başlık eşlemesi kurulamadı ({e})")
     print(f"yamalı dosya: {len(list((DIST / 'js').glob('*.js'))) if (DIST / 'js').exists() else 0}")
 
     with Sunucu(("127.0.0.1", a.port), Proxy) as srv:

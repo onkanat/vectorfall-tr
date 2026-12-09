@@ -1,0 +1,50 @@
+[
+ {
+  "desen": "^loading (.+)$",
+  "yer": "yükleniyor: \\1"
+ },
+ {
+  "desen": "^add (\\d+) file\\(s\\)$",
+  "yer": "\\1 dosya eklendi"
+ },
+ {
+  "desen": "^Reservoir Lab: train (.+)$",
+  "yer": "Rezervuar Laboratuvarı: eğit \\1"
+ },
+ {
+  "desen": "^Reservoir Lab: classify (\\d+) inputs$",
+  "yer": "Rezervuar Laboratuvarı: \\1 girdiyi sınıflandır"
+ },
+ {
+  "desen": "^Reservoir Lab: load a demo dataset$",
+  "yer": "Rezervuar Laboratuvarı: demo veri kümesini yükle"
+ },
+ {
+  "desen": "^(.+) \\((\\w+)\\)$",
+  "yer": "\\1 (\\2)"
+ },
+ {
+  "desen": "^Step (\\d+) of (\\d+)$",
+  "yer": "Adım \\1 / \\2"
+ },
+ {
+  "desen": "^([\\d,]+) s elapsed$",
+  "yer": "\\1 sn geçti"
+ },
+ {
+  "desen": "^corpus (\\d+)$",
+  "yer": "\\1 korpus"
+ },
+ {
+  "desen": "^loading (.+) onto the card$",
+  "yer": "\\1 karta yükleniyor"
+ },
+ {
+  "desen": "^Loading (.+) onto the card$",
+  "yer": "\\1 karta yükleniyor"
+ },
+ {
+  "desen": "^last (\\d+) min$",
+  "yer": "son \\1 dk"
+ }
+]
