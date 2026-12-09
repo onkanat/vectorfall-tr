@@ -1,117 +1,81 @@
-# Çeviri durumu — 10.12.2026 00:20 (+03)
+# Çeviri durumu — 10.12.2026
 
-## Son durum (10.12 00:5x) — geniş ölçümle 14 panelde **0** gerçek kalem
+**Hüküm:** 15 panelin geniş taramasında **gerçek arayüz İngilizcesi 0**. Uygulama kodu ve çalıştırılabilir örnekler dokunulmadı (ölçüldü). Kalan 15 şablon parçası yalnız nadir durumlarda (boş panel, hata) görünür.
 
-Ölçüm: `--dump-dom` metin düğümleri **+ `title=`/`aria-label=`/`alt=`/`placeholder=`** nitelikleri; 2+ sözcüklü ve en az bir İngilizce işlev sözcüğü içeren satırlar. Veri dizeleri (fotoğraf başlıkları, korpus örnekleri, konsol kod yorumları, tablo kalem adları, URL'ler) kapsam dışı — **49 dize bilinçli İngilizce**.
+Bu dosya **durum**tur, günlük değil. Eski tur günlüğü: `TR/CEVIRI-DURUMU-ARSIV-20261209.md`. Geri dönüş noktası: `TR/CEVIRI-CHECKPOINT.md`. Sapma kaydı: `TR/SAPMA-RAPORU.md`.
 
-| Tur | Gerçek kalan |
+## 1. Ölçüm — geniş tarama (15 panel)
+
+`--dump-dom` metin düğümleri **+ `title=` / `aria-label=` / `alt=` / `placeholder=`** nitelikleri, 15 rota, render kapısı yeşil (53–210 KB, 2.982–6.937 etiket).
+
+| ölçüm | sayı |
 |---|---|
-| Geniş tarama başlangıcı | 133 |
-| Sözlük + ilk kurallar | 66 |
-| Şablon kuralları (JS `${...}`) | 14 |
-| Son (iş etiketi + fotoğraf ipuçları) | **0** |
+| ham İngilizce satır | 61 |
+| veri (fotoğraf adları, örnek CSV, korpus sözcükleri, müze URL'si) | 38 |
+| kod / şablon artığı | 19 |
+| kalan 6 satır | yine **veri** (`Arabian horse…`, `Retro computer…`, `Risk: rework after audit, 5000…`, `the, of, and…`, `museum.ipsj.or.jp…`, konsol çıktısı) |
+| **gerçek UI kalemi** | **0** |
 
-### Neden bu kadar turladı — üç ölçüm hatası
+Sınıflandırma kuralı: veri ve kod satırları çevrilmez; "ham sayı" hüküm değildir, hüküm **gerçek UI** sayısıdır.
 
-1. **Dar filtre**: ilk tarama `title`/`aria-label` ipuçlarını hiç görmedi → "0" yanlış pozitifti.
-2. **Ölü host**: `.107` reboot yiyince sayfalar boş kabuk (3 KB) döndü; tarama "0 kalan" sandı. Ders: ölçümden önce **sayfa boyutu** kontrol edilir (≥30 KB değilse panel yüklenmemiştir).
-3. **Şablon körlüğü**: metinlerin bir kısmı JS'te `$\{...\}` ile kuruluyor (`${pct}% of peak`, `Lesson ${i} of ${n}`, `Drop ${k==="audio"?"audio":"image"} files here`). Sözlük tam eşleşmesi bunları tutmaz; kural motoru (regex, `${}` korunarak) gerekir.
+## 2. Panel bazında bilinen kalanlar
 
-### Kural yazma dersleri
+Bunlar bilinçli bırakıldı: sunucu verisi veya teknik ad.
 
-- Kural yerine **kaçış karakteri (`"`) yazmak JS'i bozar** → `node --check` her turda koşulur (bir kez `reservoir.js` kırıldı, yakalandı).
-- `^...$` çapalı sunucu kuralı, değer uzun bir metnin parçasıysa tutmaz → çapasız yaz.
-- Kural, **kaynak JS'i** hedeflemeli (render edilmiş metni değil): `% of peak` → `% (tepe)` gibi ifade içi değişimler rakam eşleştirmesiyle değil, şablon parçasıyla yapılır.
-
-## Ölçüm düzeltmesi (10.12 01:10) — önceki "0" eksik ölçümdü
-
-İlk tarama yalnız **görünen metin düğümlerini** ve dar bir işlev-sözcüğü listesini sayıyordu. `title=` / `aria-label=` / `alt=` **ipuçları** ve tek işlev sözcüklü başlıklar kaçtı. Geniş tarama 133 metin buldu; **123'ü .107 ile çevrildi** (6 grup, 28 s), 10'u veri (fotoğraf/korpus adları, `cp.*` kod satırları) bilinçli atlandı.
-
-Doğrulama **yarıda kaldı**: 192.168.1.107 (VectorFall konteyneri) 01:00'da ağdan düştü (`ping` %100 kayıp, SSH zaman aşımı). Bu yüzden son tarama boş sayfa gördü ve "0" sonucu geçersizdir. Statik doğrulama yapıldı: 111/123 metin sözlükte, 6 ipucu yamalı JS'te Türkçe (`Öğren ve bul`, `Ne bulduğunu gör`, `İmleç konumunda`, `Bu klipte çalıştır`, `rafa ekle`), İngilizce karşılıkları 0.
-
-Host dönünce tek iş: 14 paneli yeniden taramak (komut `CEVIRI-DURUMU.md` §Yöntem) ve ekran görüntülerini yenilemek.
-
-## Sonuç (ilk tur, dar ölçüm): 14 panelde görünen metin İngilizcesi 0
-
-Ölçüm: her panel `--dump-dom` ile alındı, metin düğümleri çıkarıldı, 2+ İngilizce işlev sözcüğü içeren satırlar sayıldı. Kalan tek İngilizce **Konsol'daki kod yorumları** (3 satır) — kod çevrilmiyor, bilinçli.
-
-| Aşama | Kalan metin |
+| panel | kalan |
 |---|---|
-| İlk tarama | 39 |
-| `/api/simulate` sözlüğü sonrası | 32 |
-| Sunucu sözlüğü + kurallar sonrası | 19 |
-| UI sözlüğü + şablon kuralları sonrası | 4 |
-| **Son** | **0** (kod hariç) |
+| Planlayıcı | `Route`, `Roster`, `Reference`, `Copy as...`, `Save as table` |
+| Ses Lab | `Tempo`, `Karaoke` (efekt adı) · `18 effects`, `Version`, `Length`, `original`, `added … ago` |
+| Konsol | 5 örnek başlığı: `Hello, card`, `CPU vs GPU race`, `Make art: a Julia set`, `A million random walks`, `Edge-detect a photo` |
+| Benzetim | `+ 2 other programs` |
 
-## Bu turda eklenenler
+## 3. Altyapı (ölçülen)
 
-- `TR/sunucu-sozluk.json` 118 → **151** tam eşleme · `TR/sunucu-kurallar.json` 13 → **30** kural (TOP500 "#1" cümlesi, kuvvet tahmini, bütçe sonucu, **ay adları**, "kW each…").
-- `TR/ui/parca-40.json` 10 yeni dize · `TR/ui-kurallar.json` **22 kural** (JS şablonlarında `${...}` taşıyan cümleler). `bin/ui-yamala.py` artık bu dosyayı da uygular.
-
-## Motor düzeltmeleri
-
-1. **Kurallar sırayla birikiyor** (önce ilk eşleşen dönüyordu; ay adları ikinci geçiş ister).
-2. **Sözlük birleştirme**: `ui-sozluk-birlestir.py` yalnız `parca-1..22` okuyordu → artık `parca-*.json`.
-3. **Kimlik girdileri** (`s → s`, 19 adet) "çevrildi" sayılıp metni İngilizce bırakıyordu; silindi.
-4. **Parça tuzağı**: `"of world real GDP (constant US$)"` cümle ortasına giriyordu → `"dünya reel GSYİH payı (sabit ABD$)"` + komşu şablon kuralı.
-
-## Yerel model kullanımı
-
-- `.107` (`qwen4-35b-a3b-q4km`): 16 uzun metin **7,8 s** — varsayılan çevirmen.
-- `.105` (`qwen3.8-flash-next-iq3_s`, anahtarlı): aynı 16 metin **84,4 s** — ikinci görüş; 4 cümlede daha iyi ifade seçildi ("rezervuarda", "tek çalışmada", imperatif kipler).
-
-## Eski notlar (09.12)
-
-## Biten
-
-- 14 makale yazıldı (`makaleler/`), README sırayı tutuyor, 266 model doğrulandı.
-- `#simulate` paneli: `/api/simulate` içindeki **69/71** metin Türkçe (2'si bilinçli: `Model`, `Problem`).
-- 14 ekran görüntüsü `TR/ekran/` altında yenilendi; `desenler-ana.png` ayrıldı (Desenler ≠ Benzetim).
-
-## Ölçüm dersi (makalelere işlendi)
-
-Tek koşu yayınlanmaz. Aynı model, kartın `P8` boşta durumundan kalkışına göre iki katına kadar farklı sonuç veriyor:
-
-| Model | İlk koşu | Isınmış |
+| katman | sözlük | kural |
 |---|---|---|
-| `machine.benchmark` (sgemm) | 356 · 538 GFLOP/s | **691,5–696,7** (medyan 694,1) |
-| `machine.pcie` (H2D) | 1,63 GB/s | **6,32–6,33 GB/s** |
-| `lineage.linpack` | 62,8 s | 37–38,5 s (FP64 hep 124–128 GFLOP/s) |
-| `reservoir.demo` | 17,2 s | 5,8–7,7 s (GPU payı hep 398–430 ms) |
+| arayüz (`ui`) | 3.420 | **399** |
+| sunucu (`sunucu`) | 204 | 58 |
 
-Kural `makaleler/README.md` madde 0'a yazıldı.
+Yamalı dosya: **44/44** JS + `index.html`. Çeviri reposu: `~/Git/vectorfall-tr` · kaynak: `~/Git/vectorfall` (upstream klonu temiz, `TR/` ve `bin/` git dışı → `git pull` etkilenmez).
 
-## Kalan iş: ekranlarda İngilizce
+## 4. Kapılar (her turda koşulur)
 
-DOM taraması (14 panel, `--dump-dom`) — kod/örnek/roman alıntısı hariç kalan gerçek arayüz metinleri:
+| kapı | sonuç |
+|---|---|
+| `node --check` (44 dosya) | **0 kırık** |
+| kod dokunulmazlığı (örnek kod bloğu farkı) | **0** — `bin/ui-yamala.py` içindeki `kod_koru` yamadan sonra upstream'den geri koyar |
+| `id` / `class` kümesi | upstream ile birebir (1.072 `id`); `class`/`id` değerlerinde Türkçe karakter **0** |
+| proxy | `:8093` → `:8092`, ikisi de 200; upstream A/B için açık |
 
-| Panel | Kalan metin | Örnek |
-|---|---|---|
-| `plan` | ~9 | "Start from a template", 15 problem şablonu açıklaması |
-| `simulate` | ~8 | 15 şablon açıklaması + sonuç cümlesi ("There is a 22% chance…") |
-| `reservoir` | ~6 | "Drop audio files here (up to 5,000), or click to choose" |
-| `lineage` | ~6 | "#1 on every TOP500 list from June 1993…", NWT/Cray künyeleri |
-| `particles` | ~8 | "The map uses real GDP growth (constant US$), so it shows…" |
-| `vlm` | ~3 | "Continue with the LM", BM25 açıklaması |
-| `photo` | ~2 | "Near-identical photos (bursts, re-saves, crops) grouped by…" |
-| `sound` | ~2 | "Run on that clip" |
-| `text` | ~2 | "Answers come from the documents in …" |
+## 5. Kanvas (kapsam dışı, sayıyla)
 
-Toplam ≈ **40 uzun paragraf**. Çoğu JS'te **parça parça** (concatenation) duruyor: bir cümle birden çok literal'e bölünmüş.
+`TR/KANVAS.md` — `fillText` 33/33, literal 23, çevrilen 22, bilinçli bırakılan 1 (`JPEG`). Grafik yazıları DOM'da görünmez, ayrı ölçülür; kapsam dışı olduğu raporda sayıyla belirtilir.
 
-## Bilinen tuzak: parça çevirisi dilbilgisi bozuyor
+## 6. Açık işler
 
-`TR/ui/parca-4.json` içinde `"of world real GDP (constant US$)" → "dünya reel GSYİH'sinden (sabit ABD$)"` girdisi var. Cümle iki literal'e bölündüğü için sonuç:
+1. **15 şablon parçası** sözcük sırası gerektiriyor (`% of one core` → "çekirdeğin %22'si"); yakalama grubuna dayalı kural yazılmalı. Yalnız nadir durumlarda görünür.
+2. Sunucu katmanı kalemleri (konsol örnek başlıkları, plan `Route/Roster`) — `sunucu-sozluk.json` / `sunucu-kurallar.json` işi.
+3. `TR/ekran/ses-lab-efekt.png` ve `text-engine-inceleme.png` makalelerde referans edilmiyor; yenilenmedi.
 
-> "…which countries will gain share **dünya reel GSYİH'sinden (sabit ABD$)**?"
+## 7. Yöntem (tek blok)
 
-Yani parçayı çevirmek yetmiyor: **komşu literal de çevrilmeli**, yoksa cümle yarı İngilizce kalıyor. Kural: bir literal'i çevirirken cümleyi `TR/ui-dist/js` içinde `grep` ile bul, parçaları birlikte çevir.
+```sh
+cd ~/Git/vectorfall && python3 bin/ui-yamala.py | tail -1
+for f in TR/ui-dist/js/*.js; do node --check "$f" || echo "BOZUK $f"; done
+pkill -f 'ceviri-proxy.py --port 8093'; sleep 1
+python3 bin/ceviri-proxy.py --port 8093 --upstream 8092 &
+sleep 2; curl -s -o /dev/null -w 'proxy %{http_code}\n' http://127.0.0.1:8093/
+python3 ~/.hermes/skills/software-development/arayuz-ve-belge-lokalizasyonu/scripts/genis-tarama.py \
+  http://127.0.0.1:8093 home simulate life text sound particles data plan photo reservoir fractal vlm machine console lineage
+```
 
-Çakışma taraması: 3.355 sözlük girdisinden 223'ü başka bir literal'in içinde geçiyor; çoğu zararsız (HTML/şablon kalıntısı), ama yukarıdaki gibi cümle ortası parçalar tek tek gözden geçirilmeli.
+Kurallar proxy açılışında okunur: kural ekledikten sonra **proxy yeniden başlatılmazsa** eski liste servis edilir ve "kural işlemedi" diye yanlış teşhis çıkar.
 
-## Sıradaki tur
+## 8. Yerel uçlar (bulut tokenı harcanmaz)
 
-1. `plan` + `simulate` şablon açıklamaları (23 metin) — kullanıcı onayına sunulacak.
-2. `reservoir`, `lineage`, `particles`, `vlm`, `photo`, `sound`, `text` (~17 metin).
-3. Parça çevirisi kuralına göre komşu literal taraması; yarı İngilizce cümle avı (`grep` ile "gain share", "so it shows" gibi kalıplar).
-4. Yeniden ekran görüntüsü + DOM taraması: hedef **0** İngilizce arayüz metni.
+| uç | model | anahtar | ölçülen hız |
+|---|---|---|---|
+| `.107:8080` | `qwen4-35b-a3b-q4km` | yok | 25 metin **19–27 s** — birincil çevirmen |
+| `.105:8080` | `qwen3.8-flash-next-iq3_s` | `strata_api_key` ortam değişkeni (dosyaya yazılmaz) | aynı 25 metin **57–173 s** — ikinci görüş (262K bağlam) |
+
+131 şablon parçası bu iki uçla çevrildi: 130 çeviri, 0 sayı/yer tutucu hatası, 43 metinde iki uç aynı fikirde, 115 güvenli kural uygulandı.
