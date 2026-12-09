@@ -2,7 +2,7 @@
 
 **09.12.2026 · makale taslağı (yayın öncesi)**
 
-![Benzetim ana ekran](../TR/ekran/benzetim-ana.png)
+![Desenler ana ekran](../TR/ekran/desenler-ana.png)
 
 Benzetim (life), VectorFall'ın deney uygulaması: Gray-Scott tepkime-difüzyon, Hayat Oyunu, N cisim çekimi, Mandelbrot yakınlaştırma, Ising mıknatısı, Monte Carlo π, rastgele yürüyüşler. **8 model** — 7'si GPU, 1'i CPU.
 

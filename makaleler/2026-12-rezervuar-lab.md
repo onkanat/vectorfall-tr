@@ -22,7 +22,7 @@ Girdi akışını yüksek boyutlu, rastgele ama sabit bir nöron kümesine verir
 | CPU | **10** | `reservoir.list`, `.get`, `.create`, `.update`, `.delete`, `.example.delete`, `.example.relabel`, `.from_photos`, `.series.get`, `.series.set` |
 | GPU+CPU | **4** | `reservoir.demo`, `.example.add`, `.classify`, `.updown` |
 
-Durum vektörü hesabı (matris çarpımı + snapshot) kartta; proje/örnek yönetimi işlemcide. Ölçüldü: 240 örneklik demo yüklemesi **17,17 s** (240 GPU koşumu, toplam GPU süresi 429,7 ms), eğitim **0,49 s** (390,9 ms) — yani örnek başına durum hesabı ~1,8 ms, karar 0,4 s.
+Durum vektörü hesabı (matris çarpımı + snapshot) kartta; proje/örnek yönetimi işlemcide. Ölçüldü: 240 örneklik demo yüklemesi **5,8–17,2 s** (240 GPU koşumu, toplam GPU süresi 429,7 ms), eğitim **0,49 s** (390,9 ms) — yani örnek başına durum hesabı ~1,8 ms, karar 0,4 s.
 
 ## VectorFall içinde nasıl kullanılır
 
@@ -36,7 +36,7 @@ Durum vektörü hesabı (matris çarpımı + snapshot) kartta; proje/örnek yön
 
 Üç çağrı **bu kartta koşturuldu**; JSON'lar kısaltıldı.
 
-### Demo veri kümesini yükle (karma, 17,17 s)
+### Demo veri kümesini yükle (karma, 5,8–17,2 s)
 
 ```bash
 curl -s -X POST http://127.0.0.1:8092/v1/models/reservoir.demo \
@@ -78,7 +78,7 @@ curl -s -X POST http://127.0.0.1:8092/v1/models/reservoir.train \
 
 ## Ölçülen örnek: konuşulan rakamlar
 
-Demo küme "Spoken digits (FSDD)": **240 örnek**, 0–9 arası her rakamdan 24, hepsi wav. Yükleme 17,17 s; eğitim 0,49 s; **2.592 özellik**.
+Demo küme "Spoken digits (FSDD)": **240 örnek**, 0–9 arası her rakamdan 24, hepsi wav. Yükleme 5,8–17,2 s (ilk koşu en yavaş); GPU payı sabit **398–430 ms / 240 koşum**; eğitim 0,49 s; **2.592 özellik**.
 
 | Ölçüt | Değer |
 |---|---|

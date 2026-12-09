@@ -25,10 +25,11 @@ Toplam: **14 uygulama · 266 model** (`home` ve `models` uygulaması kendi model
 
 ## Yayın öncesi ortak kontrol
 
+0. **Tek koşu yayınlanmaz.** Süre ve hız sayıları koşudan koşuya değişiyor (kartın boşta `P8`'den kalkması, çekirdek önbelleği). Kural: en az 3 koşu → ilki ısınma → **aralık** yazılır. Ölçülen örnekler: `machine.benchmark` 356–697 GFLOP/s · `machine.pcie` H2D 1,63–6,33 GB/s · `lineage.linpack` 37–63 s · `reservoir.demo` 5,8–17,2 s.
 1. Ekran görüntüleri `TR/ekran/` altında; yayına giderken WebP'ye çevrilir.
 2. Her makaledeki `curl` örneği yeniden koşturulur (sürüm değiştiyse sayılar güncellenir).
 3. "Bilinen eksikler" bölümü ya kapatılır ya da yayın metninde açıkça bırakılır.
-4. Ekranda kalan İngilizce varsa önce sözlüğe/kurala eklenir (`bin/ui-yamala.py` + `TR/ui/parca-*.json`), görüntü sonra yenilenir.
+4. Ekranda kalan İngilizce varsa önce sözlüğe/kurala eklenir (şu an yalnız `#simulate` panelinde 15 şablon açıklaması + birkaç grafik alt yazısı kaldı) (`bin/ui-yamala.py` + `TR/ui/parca-*.json`), görüntü sonra yenilenir.
 
 ## Ölçüm defteri
 

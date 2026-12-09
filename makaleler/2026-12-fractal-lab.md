@@ -13,7 +13,7 @@ Dört ayrı iş tek çatı altında:
 - **Görüntü**: `fractal.render` ve `fractal.wallpaper` (palet seçimi: `rosso`, `inferno`, `ocean`, `electric`).
 - **Ölçüm**: `fractal.dimension` — bir fotoğrafın kenar yapısının fraktal boyutu, rastgele kontrolüyle birlikte.
 - **Metin**: `fractal.cgr` (kaos oyunu), `fractal.lz` (LZ77), `fractal.twins` (sıkıştırma ikizleri).
-- **Arşiv**: `fractal.places` / `place.add` / `place.edit` — "bu nerede?" diye kaydedilen yerler, `fractal.region` ve `fractal.visit` ile.
+- **Arşiv**: `fractal.places` / `fractal.place.add` / `fractal.place.edit` — "bu nerede?" diye kaydedilen yerler, `fractal.region` ve `fractal.visit` ile.
 
 ## Fraktal boyut ne ölçer, kontrolü neden var
 
@@ -33,9 +33,9 @@ Kontrol değeri **daha yüksek** çıktı. Yani bu ölçüm, "gerçek karmaşık
 | Sınıf | Sayı | Modeller |
 |---|---|---|
 | GPU | **7** | `fractal.render`, `fractal.wallpaper`, `fractal.compress`, `fractal.guided`, `fractal.place.add`, `fractal.search`, `fractal.similar` |
-| CPU | **13** | `fractal.places`, `place.edit`, `place.delete`, `palettes`, `dimension`, `cgr`, `lz`, `twins`, `kfr`, `kfr.read`, `region`, `visit`, `visits` |
+| CPU | **13** | `fractal.places`, `fractal.place.edit`, `fractal.place.delete`, `fractal.palettes`, `fractal.dimension`, `fractal.cgr`, `fractal.lz`, `fractal.twins`, `fractal.kfr`, `fractal.kfr.read`, `fractal.region`, `fractal.visit`, `fractal.visits` |
 
-Piksel başına iş kartta; metin, palet ve arşiv işlemcide. Ölçüldü: `render` 0,06 s (800×600) → 0,13 s (varsayılan), `wallpaper` 4K **0,38 s**, `cgr` 6 MB metinde 1,07 s, `lz` 0,12 s, `dimension` 0,10 s.
+Piksel başına iş kartta; metin, palet ve arşiv işlemcide. Ölçüldü: `fractal.render` 0,06 s (800×600) → 0,13 s (varsayılan), `fractal.wallpaper` 4K **0,38 s**, `fractal.cgr` 6 MB metinde 1,07 s, `fractal.lz` 0,12 s, `fractal.dimension` 0,10 s.
 
 ## VectorFall içinde nasıl kullanılır
 

@@ -44,7 +44,7 @@ curl -s -X POST http://127.0.0.1:8092/v1/models/lineage.history \
            "n1_rmax_gflops":59.7,"n1_rpeak_gflops":131.0,"n1_cores":1024}]}}
 ```
 
-### LINPACK (GPU, 37,02 s)
+### LINPACK (GPU, 37–63 s)
 
 ```bash
 curl -s -X POST http://127.0.0.1:8092/v1/models/lineage.linpack \
@@ -56,7 +56,7 @@ curl -s -X POST http://127.0.0.1:8092/v1/models/lineage.linpack \
  "fp64":{"gflops":124.24,"ranks":[{"date":"1993-06","rank":1},{"date":"1994-06","rank":1},{"date":"1995-06","rank":2}]}}}
 ```
 
-FP64 sonucu **124,24 GFLOP/s** — kart künyesindeki 107,4 GFLOP/s tepe değerinin **üzerinde**. Sebep saat artışı (boost): künye taban saati, ölçüm gerçek koşu saati. 37 saniyelik LINPACK koşusu bunu açıkça gösteriyor.
+FP64 sonucu dört koşuda **124,24 / 125,67 / 127,87 GFLOP/s** — kart künyesindeki 107,4 GFLOP/s tepe değerinin **üzerinde**. Sebep saat artışı (boost): künye taban saati, ölçüm gerçek koşu saati. 37 saniyelik LINPACK koşusu bunu açıkça gösteriyor.
 
 ### Karşılaştırma (CPU, 0,02 s)
 
@@ -76,7 +76,7 @@ curl -s -X POST http://127.0.0.1:8092/v1/models/lineage.compare \
 | İş | Model | Süre | Sonuç |
 |---|---|---|---|
 | TOP500 tarihi | `lineage.history` | 0,01 s | 68 liste · 29 makine |
-| LINPACK (FP64) | `lineage.linpack` | **37,02 s** | **124,24 GFLOP/s** |
+| LINPACK (FP64) | `lineage.linpack` | **37–63 s** (dört koşu) | **124,2–127,9 GFLOP/s** |
 | Karşılaştırma | `lineage.compare` | 0,02 s | FP64: 1994-11'e kadar #1 · FP32: 1995-06'da #1 |
 | Sayfa durumu | `lineage.state` | 0,02 s | kart künyesi + hazırlık |
 
