@@ -1134,5 +1134,465 @@
  {
   "desen": "timed\\ on\\ the\\ card\\ ·\\ sized\\ to\\ the\\ free\\ memory",
   "yer": "kartta ölçüldü · boş belleğe göre boyutlandırıldı"
+ },
+ {
+  "desen": "\\?\\ Each\\ gets\\ a\\ “Pasted”\\ history\\ step,\\ so\\ Undo\\ on\\ that\\ photo\\ brings\\ back\\ its\\ own\\ edit\\.",
+  "yer": "? Her biri “Yapıştırıldı” geçmiş adımı alır, böylece o fotoğrafta Geri Al yapınca kendi düzenlemesi geri gelir."
+ },
+ {
+  "desen": "A\\ “together”\\ group\\ of",
+  "yer": "Bir “birlikte” grubu"
+ },
+ {
+  "desen": "Apply\\ to\\ all",
+  "yer": "Tümüne uygula"
+ },
+ {
+  "desen": "Back\\ to\\ the\\ example\\ numbers",
+  "yer": "Örnek sayılara geri dön"
+ },
+ {
+  "desen": "Bands\\ are\\ scaled\\ ×",
+  "yer": "Bantlar × ile ölçeklenir"
+ },
+ {
+  "desen": "Close\\ \\(Esc\\)",
+  "yer": "Kapat (Esc)"
+ },
+ {
+  "desen": "Correlations\\ need\\ at\\ least\\ two\\ number\\ columns\\ whose\\ values\\ vary\\.\\ This\\ table\\ has",
+  "yer": "Korelasyonlar için değerleri değişen en az iki sayı sütunu gerekir. Bu tabloda"
+ },
+ {
+  "desen": "Ctrl\\+Enter",
+  "yer": "Ctrl+Enter"
+ },
+ {
+  "desen": "Delete\\ your\\ look\\ “",
+  "yer": "Görünümünüzü sil “"
+ },
+ {
+  "desen": "Each\\ dot\\ is\\ one",
+  "yer": "Her nokta bir"
+ },
+ {
+  "desen": "Forget\\ the\\ selection",
+  "yer": "Seçimi unut"
+ },
+ {
+  "desen": "Full\\ width\\ for",
+  "yer": "Şu için tam genişlik"
+ },
+ {
+  "desen": "Jumped\\ to\\ step",
+  "yer": "Şu adıma atlandı"
+ },
+ {
+  "desen": "Must\\ be\\ together\\ and\\ apart\\ at\\ once:",
+  "yer": "Aynı anda birlikte ve ayrı olmalı:"
+ },
+ {
+  "desen": "Name\\ for\\ the\\ new",
+  "yer": "Yeni için ad"
+ },
+ {
+  "desen": "No\\ address\\ for",
+  "yer": "Şunun için adres yok"
+ },
+ {
+  "desen": "No\\ path\\ from",
+  "yer": "Şundan yol yok"
+ },
+ {
+  "desen": "No\\ table\\ matches\\ “",
+  "yer": "Şuna uyan tablo yok “"
+ },
+ {
+  "desen": "Nobody\\ has\\ the\\ skill",
+  "yer": "Kimsede bu beceri yok"
+ },
+ {
+  "desen": "Not\\ sufficient\\ people\\ for\\ these\\ shifts:",
+  "yer": "Bu vardiyalar için yeterli kişi yok:"
+ },
+ {
+  "desen": "Open\\ in\\ Data\\ Desk",
+  "yer": "Data Desk'te aç"
+ },
+ {
+  "desen": "Paste\\ these\\ settings\\ to",
+  "yer": "Bu ayarları şuraya yapıştır"
+ },
+ {
+  "desen": "Run\\ the\\ projection",
+  "yer": "Projeksiyonu Çalıştır"
+ },
+ {
+  "desen": "SD\\ above\\ the\\ library",
+  "yer": "Kütüphanenin üstündeki SD"
+ },
+ {
+  "desen": "Saved\\.\\ Agents\\ and\\ the\\ Console\\ can\\ now\\ run\\ it:\\ text\\.pipeline\\.run\\ \\-\\-pipeline\\ \"",
+  "yer": "Kaydedildi. Ajanlar ve Konsol artık bunu çalıştırabilir: text.pipeline.run --pipeline \""
+ },
+ {
+  "desen": "THE\\ FASTEST\\ COMPUTER\\ IN",
+  "yer": "EN HIZLI BİLGİSAYAR"
+ },
+ {
+  "desen": "The\\ Planner\\ cannot\\ place",
+  "yer": "Planlayıcı yerleştiremiyor"
+ },
+ {
+  "desen": "The\\ Planner\\ cannot\\ read",
+  "yer": "Planlayıcı okuyamıyor"
+ },
+ {
+  "desen": "The\\ browser\\ gives\\ only\\ silence\\ from\\ “",
+  "yer": "Tarayıcı “ şundan yalnızca sessizlik veriyor"
+ },
+ {
+  "desen": "The\\ browser\\ muted\\ “",
+  "yer": "Tarayıcı “ susturdu"
+ },
+ {
+  "desen": "The\\ card\\ makes\\ a",
+  "yer": "Kart bir"
+ },
+ {
+  "desen": "The\\ card\\ renders",
+  "yer": "Kart oluşturuyor"
+ },
+ {
+  "desen": "The\\ chances\\ from",
+  "yer": "Şundan gelen şanslar"
+ },
+ {
+  "desen": "The\\ colour\\ is\\ the",
+  "yer": "Renk"
+ },
+ {
+  "desen": "The\\ forecast\\ here\\ is",
+  "yer": "Buradaki tahmin"
+ },
+ {
+  "desen": "The\\ map\\ shows\\ the\\ average\\ of\\ the\\ futures\\.\\ The\\ shaded\\ bands\\ show\\ p10\\ to\\ p90\\.",
+  "yer": "Harita geleceklerin ortalamasını gösterir. Gölgeli bantlar p10 ile p90 arasını gösterir."
+ },
+ {
+  "desen": "The\\ reservoir\\ adds",
+  "yer": "Rezervuar ekler"
+ },
+ {
+  "desen": "The\\ same\\ name\\ shows\\ two\\ times:",
+  "yer": "Aynı ad iki kez görünüyor:"
+ },
+ {
+  "desen": "The\\ server\\ did\\ not\\ answer\\ in",
+  "yer": "Sunucu ... içinde yanıt vermedi"
+ },
+ {
+  "desen": "The\\ simulation\\ cannot\\ read\\ line",
+  "yer": "Simülasyon ... satırını okuyamıyor"
+ },
+ {
+  "desen": "This\\ run\\ has",
+  "yer": "Bu çalıştırmada ... var"
+ },
+ {
+  "desen": "To\\ group,\\ you\\ need\\ a\\ text\\ column\\ with\\ 2\\ to\\ 200\\ different\\ values\\.",
+  "yer": "Gruplamak için 2 ile 200 arasında farklı değeri olan bir metin sütunu gerekir."
+ },
+ {
+  "desen": "What\\ the\\ rules\\ expect\\ from",
+  "yer": "Kuralların ...'dan beklediği"
+ },
+ {
+  "desen": "and\\ does\\ not\\ use\\ it",
+  "yer": "ve onu kullanmaz"
+ },
+ {
+  "desen": "at\\ full\\ resolution\\ and\\ download\\ a\\ zip\\?",
+  "yer": "tam çözünürlükte ve bir zip indir?"
+ },
+ {
+  "desen": "at\\ the\\ start\\.",
+  "yer": "başlangıçta."
+ },
+ {
+  "desen": "at\\ this\\ stretch\"",
+  "yer": "bu kesitte\""
+ },
+ {
+  "desen": "calls\\ on\\ the\\ test\\ span",
+  "yer": "test aralığındaki çağrılar"
+ },
+ {
+  "desen": "changes\\ stored\\ data\\.\\ Run\\ it\\?",
+  "yer": "saklanan verileri değiştirir. Çalıştırılsın mı?"
+ },
+ {
+  "desen": "clash\\ pairs\\ of\\ seats\\ are\\ too\\ many\\ for\\ one\\ model\\.\\ Plan\\ one\\ or\\ two\\ weeks\\ at\\ a\\ time\\.",
+  "yer": "koltukların çakışan çiftleri bir model için çok fazla. Bir seferde bir veya iki hafta planla."
+ },
+ {
+  "desen": "click\\ to\\ screen",
+  "yer": "ekrana tıkla"
+ },
+ {
+  "desen": "column\\ —\\ shifts\\ need\\ day,\\ start\\ and\\ end\\.\\ Pick\\ one\\ in\\ the\\ roles\\ above\\.",
+  "yer": "sütunu — vardiyaların gün, başlangıç ve bitişe ihtiyacı var. Yukarıdaki rollerden birini seç."
+ },
+ {
+  "desen": "copies,\\ the\\ rest",
+  "yer": "kopyası, gerisi"
+ },
+ {
+  "desen": "days\\ in\\ this\\ order:",
+  "yer": "gün şu sırayla:"
+ },
+ {
+  "desen": "different\\ machines\\ were\\ \\#1\\.\\ The\\ \\#1\\ speed\\ went\\ from",
+  "yer": "farklı makineler #1 oldu. #1 hız ...'dan"
+ },
+ {
+  "desen": "examples\\ sent\\.\\ The\\ Reservoir\\ Lab\\ opens\\ now\\.",
+  "yer": "örnek gönderildi. Reservoir Lab şimdi açılıyor."
+ },
+ {
+  "desen": "faster\\ than\\ the",
+  "yer": "...'dan daha hızlı"
+ },
+ {
+  "desen": "futures\\ from\\ its\\ own\\ past\\ and",
+  "yer": "geleceklerini kendi geçmişinden ve"
+ },
+ {
+  "desen": "goes\\ only\\ back\\ to\\ itself,\\ so\\ it\\ is\\ absorbing\\.",
+  "yer": "yalnızca kendisine geri döner, bu yüzden soğurucudur."
+ },
+ {
+  "desen": "goes\\ onto\\ the\\ card…",
+  "yer": "karta geçiyor…"
+ },
+ {
+  "desen": "has\\ no\\ way\\ out,\\ so\\ it\\ is\\ absorbing:\\ a\\ path\\ that\\ gets\\ there\\ stays\\ there\\.",
+  "yer": "çıkışı yoktur, bu yüzden yutucudur: oraya varan bir yol orada kalır."
+ },
+ {
+  "desen": "independent\\ tests\\.\\ The\\ chance\\ of\\ this\\ score\\ by\\ luck\\ is",
+  "yer": "bağımsız testler. Bu puanın şansla tutma olasılığı"
+ },
+ {
+  "desen": "inputs\\ with\\ the\\ template\\ “",
+  "yer": "şablonuyla girdiler “"
+ },
+ {
+  "desen": "labels\\ —\\ add\\ these\\ to\\ it",
+  "yer": "etiketler — bunları ona ekleyin"
+ },
+ {
+  "desen": "like\\ it;\\ then\\ try\\ more\\ volatility\\ or\\ stability,\\ and\\ compare\\ with\\ the",
+  "yer": "beğeniyorsanız; sonra daha fazla oynaklık veya kararlılık deneyin ve ile karşılaştırın"
+ },
+ {
+  "desen": "lines\\ ·\\ kept\\ on\\ the\\ server:",
+  "yer": "satırlar · sunucuda tutulan:"
+ },
+ {
+  "desen": "million\\ times\\.\\ The\\ \\#500\\ speed\\ grew",
+  "yer": "milyon kez. #500 hızı arttı"
+ },
+ {
+  "desen": "near\\ each\\ other",
+  "yer": "birbirine yakın"
+ },
+ {
+  "desen": "needed\\ is\\ not\\ a\\ number\\ for",
+  "yer": "gerekli olan bir sayı değil"
+ },
+ {
+  "desen": "of\\ the\\ generated\\ words\\ are\\ on\\ the\\ map",
+  "yer": "üretilen kelimelerin haritada"
+ },
+ {
+  "desen": "on\\ the\\ GPU\\ in",
+  "yer": "GPU'da"
+ },
+ {
+  "desen": "on\\ the\\ card\\.",
+  "yer": "kartta."
+ },
+ {
+  "desen": "on\\ the\\ card…",
+  "yer": "kartta…"
+ },
+ {
+  "desen": "one\\ way\\ from",
+  "yer": "tek yönlü"
+ },
+ {
+  "desen": "or\\ use\\ Hold\\ to\\ record\\.",
+  "yer": "veya kaydetmek için Hold'u kullanın."
+ },
+ {
+  "desen": "or\\ “day\\ shift”:",
+  "yer": "veya “gündüz vardiyası”:"
+ },
+ {
+  "desen": "periods\\ that\\ are\\ next\\ to\\ each\\ other\\ overlap\\.\\ Thus\\ there\\ are\\ really\\ about",
+  "yer": "yan yana gelen dönemler örtüşür. Böylece gerçekte yaklaşık"
+ },
+ {
+  "desen": "points\\ to\\ the\\ result\\ from\\ the\\ raw\\ input\\.",
+  "yer": "ham girdiden sonuca işaret eder."
+ },
+ {
+  "desen": "points\\.\\ Try\\ a\\ different\\ leak,\\ echo\\ or\\ snapshots,\\ or\\ add\\ more\\ examples\\.",
+  "yer": "puan. Farklı bir sızıntı, yankı veya anlık görüntü deneyin ya da daha çok örnek ekleyin."
+ },
+ {
+  "desen": "round\\ trip:\\ back\\ to",
+  "yer": "gidiş dönüş: geri"
+ },
+ {
+  "desen": "rows\\ to\\ the\\ Data\\ Desk\\ as\\ “",
+  "yer": "satırları Data Desk'e “"
+ },
+ {
+  "desen": "rows\\ ·\\ Data\\.Open",
+  "yer": "satırlar · Data.Open"
+ },
+ {
+  "desen": "s\\ the\\ first\\ time,\\ instant\\ once\\ cached\\ ·\\ start:",
+  "yer": "s ilk seferde, önbelleğe alındıktan sonra anında · başlat:"
+ },
+ {
+  "desen": "s\\ ·\\ click\\ a\\ window\\ to\\ load\\ it",
+  "yer": "s · yüklemek için bir pencereye tıklayın"
+ },
+ {
+  "desen": "s\\.\\ It\\ can\\ be\\ busy\\ with\\ other\\ work:\\ try\\ again\\.",
+  "yer": "s. Başka işlerle meşgul olabilir: tekrar dene."
+ },
+ {
+  "desen": "sits\\ at\\ its\\ capital\\.\\ Discs\\ are\\ moved\\ apart\\ a\\ little\\ so\\ that\\ none\\ covers\\ another\\.",
+  "yer": "başkentinde bulunur. Diskler, biri diğerini kapatmayacak kadar biraz ayrılır."
+ },
+ {
+  "desen": "size\\ =\\ share\\ of",
+  "yer": "boyut = payı"
+ },
+ {
+  "desen": "teams\\ of\\ two\\ or\\ more\\.",
+  "yer": "iki veya daha fazla kişilik takımlar."
+ },
+ {
+  "desen": "the\\ card\\ exports",
+  "yer": "kart dışa aktarır"
+ },
+ {
+  "desen": "the\\ card\\ simulates…",
+  "yer": "kart simüle eder…"
+ },
+ {
+  "desen": "this\\ cell\\ was\\ blank\\ and\\ filled\\ from\\ the\\ previous\\ row",
+  "yer": "bu hücre boştu ve önceki satırdan dolduruldu"
+ },
+ {
+  "desen": "ticked\\ for\\ batch",
+  "yer": "toplu işlem için işaretlendi"
+ },
+ {
+  "desen": "to\\ look\\ up\\ on\\ OpenStreetMap\\ ·\\ about",
+  "yer": "OpenStreetMap'te ara · hakkında"
+ },
+ {
+  "desen": "values\\.\\ The\\ server\\ will\\ not\\ use\\ it\\.",
+  "yer": "değerler. Sunucu bunu kullanmayacak."
+ },
+ {
+  "desen": "vs\\ the\\ best\\ simple\\ rule",
+  "yer": "en iyi basit kurala karşı"
+ },
+ {
+  "desen": "word\\ vocabulary\\.\\ Baseline:\\ the\\ nearest\\ word\\ to\\ c\\.\\ Chance:",
+  "yer": "kelime dağarcığı. Temel çizgi: c'ye en yakın kelime. Şans:"
+ },
+ {
+  "desen": "words\\ had\\ no\\ alternative\\.\\ Shorten\\ “Longest\\ context”\\ or\\ increase\\ Wildness\\ to\\ mix\\ the\\ sources\\.",
+  "yer": "kelimelerin alternatifi yoktu. “Longest context”i kısaltın veya Wildness'ı artırın, böylece kaynaklar karışır."
+ },
+ {
+  "desen": "words\\ had\\ only\\ one\\ possible\\ continuation;\\ the\\ longest\\ forced\\ run\\ is",
+  "yer": "kelimelerin yalnızca tek bir olası devamı vardı; en uzun zorunlu dizi"
+ },
+ {
+  "desen": "words\\ in\\ a\\ row\\ had\\ only\\ one\\ possible\\ continuation\\ —\\ that\\ part\\ is\\ a\\ quotation",
+  "yer": "ardışık kelimelerin yalnızca tek bir olası devamı vardı — o bölüm bir alıntı"
+ },
+ {
+  "desen": "words\\ of\\ context",
+  "yer": "kelime bağlamı"
+ },
+ {
+  "desen": "words,\\ so\\ this\\ blends\\ several\\ sources\\.",
+  "yer": "kelime, bu yüzden bu birkaç kaynağı karıştırır."
+ },
+ {
+  "desen": "“grows\\ at\\ the\\ average\\ rate”",
+  "yer": "“ortalama hızda büyür”"
+ },
+ {
+  "desen": "”\\ in\\ the\\ Data\\ Desk",
+  "yer": "” Data Desk içinde"
+ },
+ {
+  "desen": "”\\ is\\ not\\ a\\ column\\ now\\.\\ The\\ Planner\\ uses",
+  "yer": "” artık bir sütun değil. Planner kullanıyor"
+ },
+ {
+  "desen": "”\\ is\\ not\\ a\\ number\\.\\ The\\ run\\ fails\\ until\\ you\\ correct\\ it\\.",
+  "yer": "” bir sayı değil. Düzeltene kadar çalıştırma başarısız olur."
+ },
+ {
+  "desen": "”\\ is\\ not\\ a\\ state,\\ so\\ the\\ paths\\ start\\ in\\ “",
+  "yer": "” bir durum değil, bu yüzden yollar şurada başlar: “"
+ },
+ {
+  "desen": "”\\ shows\\ two\\ times\\.\\ The\\ second\\ one\\ gets\\ the\\ transitions\\.\\ The\\ first\\ one\\ has\\ no\\ way\\ out\\.",
+  "yer": "” iki kez gösterilir. İkincisi geçişleri alır. Birincisinin çıkışı yoktur."
+ },
+ {
+  "desen": "”\\ —\\ check\\ the\\ roles\\ under\\ it",
+  "yer": "” — altındaki rolları denetleyin"
+ },
+ {
+  "desen": "”\\.\\ Add\\ text\\ to\\ fill\\ it\\.",
+  "yer": "”. Doldurmak için metin ekleyin."
+ },
+ {
+  "desen": "”\\.\\ Open\\ Windows\\ Settings\\ →\\ Privacy\\ \\&\\ security\\ →\\ Microphone,\\ and\\ let\\ the\\ browser\\ use\\ the\\ microphone\\.\\ Make\\ sure\\ that\\ the\\ input\\ is\\ not\\ muted,\\ or\\ select\\ a\\ different\\ input\\ above\\.",
+  "yer": "”. Windows Ayarları → Gizlilik ve güvenlik → Mikrofon'u aç ve tarayıcının mikrofonu kullanmasına izin ver. Girişin sessize alınmadığından emin ol veya yukarıdan farklı bir giriş seç."
+ },
+ {
+  "desen": "”\\.\\ Possibly\\ another\\ app\\ uses\\ it,\\ or\\ Windows\\ paused\\ it\\.",
+  "yer": "”. Muhtemelen başka bir uygulama onu kullanıyor veya Windows onu duraklattı."
+ },
+ {
+  "desen": "”:\\ change\\ the\\ numbers\\ to\\ yours",
+  "yer": "”: sayıları seninkilerle değiştir"
+ },
+ {
+  "desen": "”:\\ change\\ the\\ text\\ to\\ your\\ own\\ data,\\ then\\ Solve",
+  "yer": "”: metni kendi verilerinle değiştir, sonra Çöz"
+ },
+ {
+  "desen": "”\\?\\ Photos\\ that\\ use\\ it\\ keep\\ their\\ other\\ settings\\.",
+  "yer": "”? Onu kullanan fotoğraflar diğer ayarlarını korur."
+ },
+ {
+  "desen": "”\\?\\ This\\ removes\\ the\\ clip\\ and\\ its\\ whole\\ edit\\ history\\.",
+  "yer": "”? Bu, klibi ve tüm düzenleme geçmişini kaldırır."
  }
 ]
