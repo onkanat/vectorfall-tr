@@ -46,5 +46,77 @@
  {
   "desen": "^last (\\d+) min$",
   "yer": "son \\1 dk"
+ },
+ {
+  "desen": "#1 on the TOP500 until (\\d{4}-\\d{2})",
+  "yer": "TOP500'de \\1 tarihine kadar 1 numara"
+ },
+ {
+  "desen": "^#1 on every TOP500 list from (.+?) to (.+?)\\. (.+?) passed it in (.+?)\\. It stays on the TOP500 until (.+?)\\.$",
+  "yer": "TOP500'ün \\1–\\2 arasındaki her listesinde 1 numara. \\3 onu \\4 tarihinde geçti. \\5 tarihine kadar TOP500'de kaldı."
+ },
+ {
+  "desen": "^The forces predicted who grew better than every baseline \\(the best baseline was statistics only\\)\\. Position error: forces ([\\d.]+), nothing changes ([\\d.]+)\\. Groups: forces put ([\\d.]+)% of the whole in the wrong group; nothing changes ([\\d.]+)%\\.$",
+  "yer": "Kuvvetler, kimin daha iyi büyüdüğünü her referans çizgiden iyi tahmin etti (en iyi referans yalnız istatistikti). Konum hatası: kuvvetler \\1, hiçbir şey değişmesin \\2. Gruplar: kuvvetler bütünün %\\3'ünü yanlış gruba koydu; hiçbir şey değişmesin %\\4."
+ },
+ {
+  "desen": "^There is a (\\d+)% chance the total goes over ([\\d,]+)\\. To be (\\d+)% sure, budget ([\\d,]+) \\(\\+(\\d+)% on the sum of the likely values, ([\\d,]+)\\); for (\\d+)%, ([\\d,]+)\\. The plain sum of likely values is enough only (\\d+)% of the time\\. Most of the uncertainty comes from (.+?)\\.$",
+  "yer": "Toplamın \\2'i aşma olasılığı %\\1. %\\3 güven için \\4 ayır (olası değerler toplamına göre +%\\5, olası toplam \\6); %\\7 için \\8. Olası değerlerin düz toplamı zamanın yalnız %\\9'unda yetiyor. Belirsizliğin çoğu şuradan geliyor: \\10."
+ },
+ {
+  "desen": "\\bJanuary\\b",
+  "yer": "Ocak"
+ },
+ {
+  "desen": "\\bFebruary\\b",
+  "yer": "Şubat"
+ },
+ {
+  "desen": "\\bMarch\\b",
+  "yer": "Mart"
+ },
+ {
+  "desen": "\\bApril\\b",
+  "yer": "Nisan"
+ },
+ {
+  "desen": "\\bMay\\b",
+  "yer": "Mayıs"
+ },
+ {
+  "desen": "\\bJune\\b",
+  "yer": "Haziran"
+ },
+ {
+  "desen": "\\bJuly\\b",
+  "yer": "Temmuz"
+ },
+ {
+  "desen": "\\bAugust\\b",
+  "yer": "Ağustos"
+ },
+ {
+  "desen": "\\bSeptember\\b",
+  "yer": "Eylül"
+ },
+ {
+  "desen": "\\bOctober\\b",
+  "yer": "Ekim"
+ },
+ {
+  "desen": "\\bNovember\\b",
+  "yer": "Kasım"
+ },
+ {
+  "desen": "\\bDecember\\b",
+  "yer": "Aralık"
+ },
+ {
+  "desen": " kW each, the computer only\\.",
+  "yer": " kW, yalnız bilgisayar."
+ },
+ {
+  "desen": "^The Numerical Wind Tunnel was (.+)$",
+  "yer": "Numerical Wind Tunnel şuydu: \\1"
  }
 ]

@@ -1,4 +1,35 @@
-# Çeviri durumu — 09.12.2026 22:40 (+03)
+# Çeviri durumu — 10.12.2026 00:20 (+03)
+
+## Sonuç: 14 panelde arayüz İngilizcesi **0**
+
+Ölçüm: her panel `--dump-dom` ile alındı, metin düğümleri çıkarıldı, 2+ İngilizce işlev sözcüğü içeren satırlar sayıldı. Kalan tek İngilizce **Konsol'daki kod yorumları** (3 satır) — kod çevrilmiyor, bilinçli.
+
+| Aşama | Kalan metin |
+|---|---|
+| İlk tarama | 39 |
+| `/api/simulate` sözlüğü sonrası | 32 |
+| Sunucu sözlüğü + kurallar sonrası | 19 |
+| UI sözlüğü + şablon kuralları sonrası | 4 |
+| **Son** | **0** (kod hariç) |
+
+## Bu turda eklenenler
+
+- `TR/sunucu-sozluk.json` 118 → **151** tam eşleme · `TR/sunucu-kurallar.json` 13 → **30** kural (TOP500 "#1" cümlesi, kuvvet tahmini, bütçe sonucu, **ay adları**, "kW each…").
+- `TR/ui/parca-40.json` 10 yeni dize · `TR/ui-kurallar.json` **22 kural** (JS şablonlarında `${...}` taşıyan cümleler). `bin/ui-yamala.py` artık bu dosyayı da uygular.
+
+## Motor düzeltmeleri
+
+1. **Kurallar sırayla birikiyor** (önce ilk eşleşen dönüyordu; ay adları ikinci geçiş ister).
+2. **Sözlük birleştirme**: `ui-sozluk-birlestir.py` yalnız `parca-1..22` okuyordu → artık `parca-*.json`.
+3. **Kimlik girdileri** (`s → s`, 19 adet) "çevrildi" sayılıp metni İngilizce bırakıyordu; silindi.
+4. **Parça tuzağı**: `"of world real GDP (constant US$)"` cümle ortasına giriyordu → `"dünya reel GSYİH payı (sabit ABD$)"` + komşu şablon kuralı.
+
+## Yerel model kullanımı
+
+- `.107` (`qwen4-35b-a3b-q4km`): 16 uzun metin **7,8 s** — varsayılan çevirmen.
+- `.105` (`qwen3.8-flash-next-iq3_s`, anahtarlı): aynı 16 metin **84,4 s** — ikinci görüş; 4 cümlede daha iyi ifade seçildi ("rezervuarda", "tek çalışmada", imperatif kipler).
+
+## Eski notlar (09.12)
 
 ## Biten
 

@@ -13,7 +13,8 @@ import json, pathlib, re, sys
 
 KOK = pathlib.Path(__file__).resolve().parents[1]
 TR = KOK / "TR"
-PARTILER = [TR / "ui" / f"parca-{i}.json" for i in range(1, 23)]
+PARTILER = [p for p in sorted((TR / "ui").glob("parca-*.json"))
+            if p.name != "parca-dagilim.json"]
 
 
 def main():

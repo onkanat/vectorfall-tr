@@ -1,0 +1,12 @@
+{
+ "Near-identical photos (bursts, re-saves, crops) grouped by what they show. The biggest and sharpest is suggested as the keeper; nothing is removed until you say so.": "Neredeyse aynı fotoğraflar (seri çekim, yeniden kayıt, kırpma) gösterdiklerine göre gruplanır. En büyük ve en keskin olan tutulan olarak önerilir; sen söylemeden hiçbiri silinmez.",
+ "Click an example to see the waves it makes in the reservoir, and the snapshots the decision layer reads.": "Bir örneğe tıkla; rezervuarda oluşturduğu dalgaları ve karar katmanının okuduğu anlık görüntüleri gör.",
+ "VectorLM finds the passages that match your question (BM25), selects the best sentence and takes a short answer from it. It shows the source, so you can check the answer.": "VectorLM sorununla eşleşen pasajları bulur (BM25), en iyi cümleyi seçer ve oradan kısa bir yanıt alır. Kaynağı gösterir, böylece yanıtı denetleyebilirsin.",
+ "Continue with the LM": "Dil modeliyle sürdür",
+ "Answers come from the documents in": "Yanıtlar şu belgelerden gelir:",
+ ", with the passage and its document. Paste 12 or more words (or text in quotes) to find where a quote came from.": ", pasajı ve belgesiyle. Alıntının nereden geldiğini bulmak için 12 veya daha fazla kelime yapıştır (ya da tırnak içinde metin).",
+ "What the map shows ▾": "Harita ne gösteriyor ▾",
+ "What the map shows ▸": "Harita ne gösteriyor ▸",
+ "400 units wired at random (10% of possible links). Each snapshot = all units' average activity over a slice of the input, drawn as a 20×20 grid.": "400 birim rastgele bağlanmış (mümkün bağlantıların %10'u). Her anlık görüntü = tüm birimlerin girdinin bir dilimi üzerindeki ortalama etkinliği; 20×20 ızgara olarak çizilir.",
+ "of world real GDP (constant US$)": "dünya reel GSYİH payı (sabit ABD$)"
+}

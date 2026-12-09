@@ -16,6 +16,25 @@ KOK = pathlib.Path(__file__).resolve().parents[1]
 KAYNAK = pathlib.Path.home() / "Git" / "vectorfall" / "ui"
 HEDEF = KOK / "TR" / "ui-dist"
 SOZLUK = KOK / "TR" / "ui-sozluk.json"
+KURALLAR = KOK / "TR" / "ui-kurallar.json"
+
+
+def kurallari_yukle() -> list:
+    """Şablon metinleri için düzenli ifade kuralları: [{"desen": ..., "yer": ...}]."""
+    try:
+        return [(re.compile(k["desen"]), k["yer"]) for k in
+                json.loads(KURALLAR.read_text(encoding="utf-8"))]
+    except Exception:
+        return []
+
+
+def kural_uygula(metin: str, kurallar: list) -> tuple[str, int]:
+    n = 0
+    for desen, yer in kurallar:
+        yeni, c = desen.subn(yer, metin)
+        if c:
+            metin, n = yeni, n + c
+    return metin, n
 
 # sözlüğe hiç girmemesi gereken (kod/CSS artığı) kalıplar
 COP = re.compile(r"(monospace|=>|\.log\(|else if|return |function |\)\s*;|;\s*\()")
@@ -70,6 +89,25 @@ SABLON = [
     (r"(\$\{[^}]+\}) items", r"\1 öğe"),
     (r"· idle\b", r"· boşta"),
     (r"last (\$\{[^}]+\}) min", r"son \1 dk"),
+    (r"(\$\{[^}]*\}) effects\b", r"\1 efekt"),
+    (r"Apply (\$\{[^}]*\})", r"\1 uygula"),
+    (r"\bBatch: ", r"Toplu iş: "),
+    (r"(\d+) effects\b", r"\1 efekt"),
+    (r"whole clip · EBU R128", r"tüm klip · EBU R128"),
+    (r"selection · EBU R128", r"seçim · EBU R128"),
+    (r"\s*match loudness", r" ses düzeyini eşleştir"),
+    (r"No selection · edits apply to the whole clip", r"Seçim yok · düzenlemeler tüm klibe uygulanır"),
+    (r"to the whole clip", r"tüm klibe"),
+    (r"to the selection", r"seçime"),
+    (r"the rack to the whole clip", r"rafı tüm klibe"),
+    (r"The rack is empty\. Add effects below, or choose a preset\. Press ",
+     r"Raf boş. Aşağıdan efekt ekle ya da bir hazır ayar seç. Bas: "),
+    (r"\+ (\d+) other programs?", r"+ \1 program daha"),
+    (r"added (\d+) d ago", r"\1 gün önce eklendi"),
+    (r"(\d+) clips", r"\1 klip"),
+    (r"Ask a question about (\$\{[^}]+\}), or paste a quote to find where it came from…",
+     r"\1 hakkında soru sor ya da nereden geldiğini bulmak için bir alıntı yapıştır…"),
+    (r"Ask a question about (\$\{[^}]+\})", r"\1 hakkında soru sor"),
 ]
 
 
@@ -200,6 +238,10 @@ def main():
     if not sozluk:
         print("sözlük boş — yamalanacak dosya yok (proxy upstream'i servis eder)")
 
+    kurallar = kurallari_yukle()
+    if kurallar:
+        print(f"şablon kuralı: {len(kurallar)}")
+
     hedef_js = HEDEF / "js"
     if not kuru:
         hedef_js.mkdir(parents=True, exist_ok=True)
@@ -214,6 +256,8 @@ def main():
             atlanan = []
         else:
             yeni, n, atlanan = guvenli(metin, sozluk)
+        yeni, kn = kural_uygula(yeni, kurallar)
+        n += kn
         toplam += n
         atlanan_toplam += len(atlanan)
         if n == 0:

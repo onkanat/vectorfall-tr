@@ -163,10 +163,13 @@ class Proxy(http.server.BaseHTTPRequestHandler):
             kaynak = {"rest": "sunucu", "ui": "arayüz", "api": "API", "mcp": "MCP"}[km.group(2)]
             bas = self.baslik_ters.get(km.group(1)) or self.sunucu_tam.get(km.group(1)) or km.group(1)
             return f"{bas} ({kaynak})"
+        yeni, degisti = m, False
         for desen, yer in self.sunucu_kural:
-            yeni, n = desen.subn(yer, m)
-            if n and yeni != m:
-                return yeni
+            son, n = desen.subn(yer, yeni)
+            if n and son != yeni:
+                yeni, degisti = son, True
+        if degisti:
+            return yeni
         return None
 
     def json_gez(self, d, anahtar: str = "") -> tuple[object, int]:
@@ -188,9 +191,8 @@ class Proxy(http.server.BaseHTTPRequestHandler):
             t = self.metin_cevir(d)
             if t is not None and t != d:
                 return t, 1
-            # günlük yalnız arayüz alanlarından: kitap/albüm/cihaz adları gürültü yapmasın
-            if anahtar.lower() in {"message", "label", "status", "state", "detail", "hint", "caption"} \
-                    and ingilizce_mi(d):
+            # günlük: çevrilmemiş İngilizce metinler (kod/örnek alanları hariç)
+            if ingilizce_mi(d) and len(d) >= 12:
                 gorulmeyen_yaz(d)
             return d, 0
         return d, 0

@@ -1,0 +1,90 @@
+[
+ {
+  "desen": " units wired at random \\(\\$\\{Math\\.round\\(r\\.density \\* 100\\)\\}% of possible links\\)\\. Each snapshot = all units' average activity over a slice of the input, drawn as a \\$\\{Math\\.round\\(Math\\.sqrt\\(r\\.units\\)\\)\\}×\\$\\{Math\\.round\\(Math\\.sqrt\\(r\\.unit",
+  "yer": " birim rastgele bağlanmış (mümkün bağlantıların %${Math.round(r.density * 100)}'u). Her anlık görüntü = tüm birimlerin girdinin bir dilimi üzerindeki ortalama etkinliği, ${Math.round(Math.sqrt(r.units))}×${Math.round(Math.sqrt(r.unit"
+ },
+ {
+  "desen": " kW each, the computer only\\.",
+  "yer": " kW, yalnız bilgisayar."
+ },
+ {
+  "desen": "The Numerical Wind Tunnel was ",
+  "yer": "Numerical Wind Tunnel şuydu: "
+ },
+ {
+  "desen": "#1 on every TOP500 list from June 1993 to \\$\\{listName\\(t\\.list\\)\\}\\.",
+  "yer": "TOP500'ün Haziran 1993 – ${listName(t.list)} arasındaki her listesinde 1 numara."
+ },
+ {
+  "desen": "\\$\\{esc\\(byId\\(t\\.overtaken_by\\)\\.name\\)\\} passed it in \\$\\{listName\\(t\\.until\\)\\}\\.",
+  "yer": "${esc(byId(t.overtaken_by).name)} onu ${listName(t.until)} tarihinde geçti."
+ },
+ {
+  "desen": "\" It is still #1\\.\"",
+  "yer": "\" Hâlâ 1 numara.\""
+ },
+ {
+  "desen": "It stays on the TOP500 until \\$\\{listName\\(p\\.last_on_list\\)\\}\\.",
+  "yer": "TOP500'de ${listName(p.last_on_list)} tarihine kadar kalır."
+ },
+ {
+  "desen": "faster than the \\$\\{esc\\(q\\.name\\)\\} \\(\\$\\{q\\.year\\}\\)\\.",
+  "yer": "${esc(q.name)} makinesinden (${q.year}) hızlı."
+ },
+ {
+  "desen": "The \\$\\{esc\\(o\\.name\\)\\} passed it in \\$\\{o\\.year\\}\\.",
+  "yer": "${esc(o.name)} onu ${o.year} yılında geçti."
+ },
+ {
+  "desen": "On the first TOP500 list it is about #\\$\\{p\\.best_rank\\}\\.",
+  "yer": "İlk TOP500 listesinde yaklaşık #${p.best_rank} sırada."
+ },
+ {
+  "desen": "The question: can simple rules from the past tell which ",
+  "yer": "Soru: geçmişteki basit kurallar, hangi "
+ },
+ {
+  "desen": " will gain share \\$\\{w\\.of\\}\\?",
+  "yer": " grubunun payını artıracağını söyleyebilir mi: ${w.of}?"
+ },
+ {
+  "desen": "^of world real GDP \\(constant US\\$\\)$",
+  "yer": "dünya reel GSYİH payı (sabit ABD$)"
+ },
+ {
+  "desen": "Answer: yes\\. From \\$\\{r\\.t0\\.slice\\(0, 7\\)\\} to \\$\\{r\\.t1\\.slice\\(0, 7\\)\\} \\(years the rules did not see\\), the rules did better than “nothing changes”\\.",
+  "yer": "Yanıt: evet. ${r.t0.slice(0, 7)} – ${r.t1.slice(0, 7)} arasında (kuralların görmediği yıllarda) kurallar “hiçbir şey değişmesin” seçeneğinden daha iyi sonuç verdi."
+ },
+ {
+  "desen": "Answer: no\\. From ",
+  "yer": "Yanıt: hayır. "
+ },
+ {
+  "desen": " \\(years the rules did not see\\), the rules did worse than “nothing changes”\\.",
+  "yer": " arasında (kuralların görmediği yıllarda) kurallar “hiçbir şey değişmesin” seçeneğinden kötü sonuç verdi."
+ },
+ {
+  "desen": "Continue with the LM",
+  "yer": "Dil modeliyle sürdür"
+ },
+ {
+  "desen": "Answers come from the documents in",
+  "yer": "Yanıtlar şu belgelerden gelir:"
+ },
+ {
+  "desen": "400 units wired at random \\(10% of possible links\\)\\. Each snapshot = all units' average activity over a slice of the input, drawn as a 20×20 grid\\.",
+  "yer": "400 birim rastgele bağlanmış (mümkün bağlantıların %10'u). Her anlık görüntü = tüm birimlerin girdinin bir dilimi üzerindeki ortalama etkinliği; 20×20 ızgara olarak çizilir."
+ },
+ {
+  "desen": "The \\$\\{esc\\(short\\(m\\)\\)\\} was <b>",
+  "yer": "${esc(short(m))}, bu karttan <b>"
+ },
+ {
+  "desen": "</b> faster than <b>\\$\\{esc\\(cn\\)\\}</b>",
+  "yer": "</b> kat daha hızlı: <b>${esc(cn)}</b>"
+ },
+ {
+  "desen": "</b> faster \\(\\$\\{S\\.prec\\.toUpperCase\\(\\)\\}\\)",
+  "yer": "</b> kat daha hızlı (${S.prec.toUpperCase()})"
+ }
+]
