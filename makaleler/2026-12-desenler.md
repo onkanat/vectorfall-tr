@@ -34,7 +34,7 @@ Tek CPU modeli `life.list`: hesaplama değil, **şema okuma**. Kural: yoğun say
 
 1. **Deneyi seç.** Soldaki listeden bir benzetim; parametre paneli şemasıyla birlikte açılır.
 2. **Parametreleri ayarla.** Kaydırıcılar şemadaki aralıklara kilitli — olmayan bir değer giremezsin.
-3. **Koştur.** `Koştur` tek kare üretir; görüntü karttan doğrudan gelir.
+3. **Çalıştır.** `Çalıştır` tek kare üretir; görüntü karttan doğrudan gelir.
 4. **Karşılaştır.** İki parametre setini yan yana kaydet, aynı ızgarada farkı gör.
 5. **Döngü kur.** Animasyon için istemci tarafında adım 3'ü tekrarla (uygulama video/GIF üretmez).
 

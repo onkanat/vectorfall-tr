@@ -107,10 +107,10 @@ curl -s -X POST http://127.0.0.1:8092/v1/models/forecast.project \
 
 - **Sayı modelin varsayımlarına bağlı.** Bir milyon yol, girdiğin dağılımlar kadar iyi; "gerçek" değil "senin varsayımının sonucu".
 - **Tek cümlelik hüküm kuyruğu gizler.** %80 güven için 32 gün der ama en kötü %5'lik dilim grafikte kalır; karar verirken grafiğe bakmak gerekir.
-- **Bazı metinler hâlâ İngilizce.** 15 hazır şablonun başlıkları Türkçe; açıklama satırları ve alan etiketleri sunucudan İngilizce geliyor (sözlüğe eklenmeyi bekliyor).
+- **Şablon metinleri Türkçe.** 15 hazır şablonun başlıkları **ve** açıklama satırları sunucu sözlüğünden Türkçe geliyor. Kalan İngilizce: uygulama sayacı (`+ 2 other programs`).
 
 ## Bilinen eksikler
 
 - `sim.counts`, `sim.custom`, `sim.budget`, `sim.formula`, `sim.history`, `sim.series`, `sim.solve`, `sim.finance` tek tek koşturulmadı; varsayılan senaryolarla dört örnek (`project`, `retirement`, `queue`, `birthday`) ve bir durum makinesi ölçüldü.
-- 15 hazır şablonun açıklama metinleri Türkçeleştirilmedi — yayın öncesi kapatılacak.
+- Şablon açıklamaları tamam; kalan tek kalem uygulama sayacı (`+ 2 other programs`).
 - `forecast.project` çıktısındaki "en çok belirsizliği sürükleyen görev: Build" ifadesi varsayılan veriye ait; kendi verinle değişir.

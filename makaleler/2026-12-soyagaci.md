@@ -22,7 +22,7 @@ Hesap tek yerde: kartta. Geri kalan dördü tarihsel veri okuma, karşılaştır
 ## VectorFall içinde nasıl kullanılır
 
 1. **Geçmişi gör.** `Tarih` sekmesi 68 TOP500 listesini ve makineleri gösterir (örneğin 1993-06: CM-5/1024, 1.024 çekirdek, 59,7 GFLOP/s).
-2. **Ölç.** `LINPACK koştur` → `lineage.linpack`; kartta matris çözümü yapılır, FP32/FP64 sonuçları çıkar.
+2. **Ölç.** `LINPACK çalıştır` → `lineage.linpack`; kartta matris çözümü yapılır, FP32/FP64 sonuçları çıkar.
 3. **Karşılaştır.** `lineage.compare` sonucu, o GFLOP/s değerinin hangi tarihte kaçıncı sıraya denk geldiğini listeler.
 4. **Oku.** Başlık cümlesi tek satırda hükmü verir: "TOP500'de 1994-06 tarihine kadar 1 numara".
 5. **Durdur.** Uzun koşuyu bırakmak istersen `lineage.cancel`.
