@@ -136,6 +136,15 @@ class Proxy(http.server.BaseHTTPRequestHandler):
                 self.kaydet({"yol": dosya_yolu, "kaynak": "yama", "bayt": len(veri)})
                 return
 
+        # 1b) yamalı index.html
+        if self.command == "GET" and dosya_yolu in ("/", "/index.html"):
+            hm = DIST / "index.html"
+            if hm.exists():
+                veri = hm.read_bytes()
+                self.gonder(200, {"Content-Type": "text/html; charset=utf-8"}, veri)
+                self.kaydet({"yol": dosya_yolu, "kaynak": "html-yama", "bayt": len(veri)})
+                return
+
         durum, basliklar, veri = self.upstream(yol)
         ct = basliklar.get("Content-Type", basliklar.get("content-type", ""))
         degisti = 0

@@ -109,7 +109,7 @@ function paint(m) {
   const u = $("#mach-util"); if (!u) return;
   u.innerHTML = `${L.util_gpu ?? 0}<small>%</small>`;
   const act = m.activity || [];
-  $("#mach-state").textContent = act.length ? "● " + act.map((a) => a.label).join(" · ") : `${L.pstate || "idle"} · ${L.clock_sm || "—"} MHz · idle`;
+  $("#mach-state").textContent = act.length ? "● " + act.map((a) => a.label).join(" · ") : `${L.pstate || "boşta"} · ${L.clock_sm || "—"} MHz · boşta`;
   renderHost(m.host);
   $("#mc-stage .t").textContent = `${c.name} · ${c.smx > 1 ? "1 of " + c.smx + " SMs" : c.sm_word || "SM"} · ${c.cores_per_sm || c.cores} CUDA cores`;
   $("#mc-stage .meta").textContent = `${c.arch} · compute ${c.cc} · ${c.warp_schedulers} warp schedulers · ${c.max_threads_smx} threads resident max`;

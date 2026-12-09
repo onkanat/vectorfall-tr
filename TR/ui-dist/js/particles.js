@@ -295,7 +295,7 @@ async function action() {
   if (F.stage === "world") { stage("learn"); return; }
   if (F.busy) return;
   const w = F.world, go = $("#fx-go"), t0 = performance.now();
-  F.busy = true; go.disabled = true; prog(0, "starting");
+  F.busy = true; go.disabled = true; prog(0, "başlatılıyor");
   try {
     if (F.stage === "learn") {
       const r = await callModel("forces.learn", { world: w }, { onStep: (j) => prog(j.progress, j.message) });

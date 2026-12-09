@@ -179,13 +179,13 @@ function hash(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) 
 function colTile(c) {
   const empty = S.empty.has(c.name);
   if (c.kind === "number") {
-    if (empty || !c.count) return `<div class="dd-col empty"><div class="nm"><span title="${esc(c.name)}">${esc(c.name)}</span><span class="chip">empty</span></div><div class="hint">no values in ${fmt.n(S.meta.rows)} rows</div></div>`;
+    if (empty || !c.count) return `<div class="dd-col empty"><div class="nm"><span title="${esc(c.name)}">${esc(c.name)}</span><span class="chip">boş</span></div><div class="hint">no values in ${fmt.n(S.meta.rows)} rows</div></div>`;
     return `<div class="dd-col"><div class="nm"><span title="${esc(c.name)}">${esc(c.name)}</span><span class="dd-nmr"><span class="chip blue">number</span><button class="iconbtn dd-send" data-send="${esc(c.name)}" title="Use this column in another tool">${icon("bolt")}</button></span></div>
       <div class="dd-hist"><canvas id="dd-h-${cid(c.name)}"></canvas></div>
       <div class="kv"><span>mean</span><b>${fmt.n(c.mean, 3)}</b><span>median</span><b>${fmt.n(c.q[2], 3)}</b><span>min – max</span><b>${fmt.n(c.q[0], 2)} – ${fmt.n(c.q[4], 2)}</b><span>std sapma</span><b>${fmt.n(c.std, 3)}</b>${c.missing ? `<span>missing</span><b>${fmt.n(c.missing)}</b>` : ""}</div></div>`;
   }
   const top = (c.top || []).slice(0, 7), mx = Math.max(1, ...top.map((t) => t[1]));
-  return `<div class="dd-col ${empty ? "empty" : ""}"><div class="nm"><span title="${esc(c.name)}">${esc(c.name)}</span><span class="chip">${empty ? "empty" : "text"}</span></div>
+  return `<div class="dd-col ${empty ? "boş" : ""}"><div class="nm"><span title="${esc(c.name)}">${esc(c.name)}</span><span class="chip">${empty ? "boş" : "text"}</span></div>
     <div class="kv"><span>distinct</span><b>${fmt.n(c.distinct)}</b><span>missing</span><b>${fmt.n(c.missing || 0)}</b></div>
     <div class="dd-top">${top.map(([v, n]) => `<div class="barrow" title="${esc(v || "(blank)")}"><i style="width:${n / mx * 100}%"></i><span>${v === "" ? '<span class="dim">(blank)</span>' : esc(v)}</span><b>${fmt.big(n)}</b></div>`).join("")}</div>
     ${c.distinct > top.length ? `<div class="hint">${c.distinct === S.meta.rows || c.distinct > S.meta.rows * 0.9 ? "çoğunlukla eşsiz değerler — serbest metin ya da bir tanımlayıcı" : `+ ${fmt.n(c.distinct - top.length)} more values`}</div>` : ""}</div>`;

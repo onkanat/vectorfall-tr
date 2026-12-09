@@ -448,7 +448,7 @@ async function pasteMany(ids, what) {
   const src = S.copied.from, to = ids.filter((x) => x !== src);
   if (!to.length) { toast("Yapıştırılacak başka fotoğraf yok", "bad"); return; }
   if (!confirm(`Paste these settings to ${to.length} ${what}? Each gets a “Pasted” history step, so Undo on that photo brings back its own edit.`)) return;
-  try { await commitQ; const r = await pm("edit.paste", { source: src, photos: to }); toast(`Pasted to ${r.pasted} photos`, "good"); await reload(); } catch (e) { fail(e); }
+  try { await commitQ; const r = await pm("edit.paste", { source: src, photos: to }); toast(`Pasted to ${r.pasted} fotoğraf`, "good"); await reload(); } catch (e) { fail(e); }
 }
 function copyMenu(anchor) {
   const picks = S.photos.filter((p) => p.flag === 1).map((p) => p.id), res = (S.results || []).map((r) => r.id);
@@ -690,11 +690,11 @@ async function batch(o, what) {
 }
 async function dupes() {
   if (S.clip && S.clip.model) return dupesClip();
-  const out = $("#pl-dupe-out"); out.innerHTML = `<div class="hint">the card calculates a hash of ${S.photos.length} photos…</div>`;
+  const out = $("#pl-dupe-out"); out.innerHTML = `<div class="hint">the card calculates a hash of ${S.photos.length} fotoğraf…</div>`;
   try {
     const r = await api.post("/photos/similar", {});
     out.innerHTML = r.length ? `<div class="hint" style="margin-bottom:6px">Algısal hash: fotoğraf başına 256 bit; 0 = aynı görüntü, yaklaşık 128 = ilgisiz.</div><div class="list">${r.slice(0, 30).map((p) => `<div class="li pl-pair" data-a="${p.a}"><img src="/api/photos/${p.a}/thumb" alt=""><img src="/api/photos/${p.b}/thumb" alt=""><div class="tx"><div class="nm">${esc(p.verdict)}</div><div class="sub">${p.distance} of 256 bits differ</div></div></div>`).join("")}</div>`
-      : `<div class="hint">No duplicates or near-copies among ${S.photos.length} photos.</div>`;
+      : `<div class="hint">No duplicates or near-copies among ${S.photos.length} fotoğraf.</div>`;
     $$("#pl-dupe-out [data-a]").forEach((x) => x.onclick = () => pick(x.dataset.a));
   } catch (e) { out.innerHTML = `<div class="hint">${esc(e.message)}</div>`; }
 }
@@ -714,7 +714,7 @@ function renderGrid() {
   const list = visible();
   $("#pl-qx").hidden = !S.results;
   const m = S.results && !S.like ? S.results.filter((r) => r.match).length : 0;
-  const verdict = S.results && !S.like ? (m ? ` · <b>${S.res.matches}</b> of ${S.res.of} photos beat a caption that says nothing` : ` · <b class="pl-none">muhtemelen fotoğraflarının hiçbiri bunu göstermiyor</b> (no photo beats a caption that says nothing)`) : "";
+  const verdict = S.results && !S.like ? (m ? ` · <b>${S.res.matches}</b> of ${S.res.of} fotoğraf beat a caption that says nothing` : ` · <b class="pl-none">muhtemelen fotoğraflarının hiçbiri bunu göstermiyor</b> (no photo beats a caption that says nothing)`) : "";
   const head = S.results ? `<div class="pl-rhead"><span>${S.like ? `Most like <b>${esc((byId.get(S.like) || {}).name || "bu fotoğraf")}</b>` : `Best matches for <b>“${esc(S.q)}”</b>`}${verdict}</span><button class="btn ghost xs" id="pl-teach" title="En iyi eşleşmeleri Reservoir Lab\'de etiketli örnek olarak kullan">${icon("reservoir")} Teach…</button></div>` : "";
   const none = !list.length && S.photos.length ? `<div class="pl-rhead"><span class="dim">No photos here (${S.filter}). P picks, X rejects, 1-5 rates.</span></div>` : "";
   $("#pl-grid").innerHTML = head + none + list.map((p) => thumb(p, rmap.get(p.id))).join("");
@@ -736,7 +736,7 @@ async function teachMenu(anchor, list) {
     if (!label) return;
     try {
       const r = await api.post("/reservoir/from-photos", { ids: list.slice(0, n).map((p) => p.id), label, project: pid || null, name: pid ? null : `Photos: ${label}` });
-      toast(`${r.n} photos added as “${label}”`, "good");
+      toast(`${r.n} fotoğraf added as “${label}”`, "good");
       if (confirm("Reservoir Lab projesi şimdi açılsın mı? (Buradan daha fazla öğretmek istiyorsan önce başka bir etiket ekle.)")) go("reservoir", { p: r.id });
     } catch (e) { fail(e); }
   };
@@ -749,7 +749,7 @@ async function clipStatus() {
   if (!c) { el.innerHTML = ""; return; }
   if (!c.model) { el.innerHTML = `<span>Fotoğraflardaki içeriğe göre arama, CLIP modelini gerektirir (605 MB, bir kez).</span><button class="btn ghost xs" id="pl-getm">Modeli indir</button>`; $("#pl-getm").onclick = getModel; return; }
   const st = c.selftest ? (c.selftest.passed ? `<span class="ok" title="OpenAI's example: CLIP.png → “a diagram” ${c.selftest.probs[0]} (published ${c.selftest.reference[0]})">self-test ✓</span>` : `<span class="red">öz test başarısız</span>`) : "";
-  el.innerHTML = c.indexed < c.photos ? `<span>${c.indexed} of ${c.photos} photos searchable</span>${st}<button class="btn ghost xs" id="pl-idx">Diğerlerine bak</button>` : `<span>${c.photos} photos searchable by content</span>${st}`;
+  el.innerHTML = c.indexed < c.photos ? `<span>${c.indexed} of ${c.photos} fotoğraf searchable</span>${st}<button class="btn ghost xs" id="pl-idx">Diğerlerine bak</button>` : `<span>${c.photos} fotoğraf searchable by content</span>${st}`;
   if ($("#pl-idx")) $("#pl-idx").onclick = indexAll;
 }
 async function getModel() {
@@ -789,13 +789,13 @@ async function searchLike(pid) {
 async function dupesClip() {
   const out = $("#pl-dupe-out");
   if (S.clip.indexed < S.clip.photos) await indexAll();
-  out.innerHTML = `<div class="hint">the card compares each pair of the ${S.photos.length} photos…</div>`;
+  out.innerHTML = `<div class="hint">the card compares each pair of the ${S.photos.length} fotoğraf…</div>`;
   try {
     const r = await api.get("/photos/clip/dupes?threshold=0.93");
     out.innerHTML = r.groups.length ? `<div class="hint" style="margin-bottom:6px">${r.groups.length} group${r.groups.length > 1 ? "s" : ""} · ${r.extra} extra cop${r.extra === 1 ? "y" : "ies"}. Alike = CLIP similarity ≥ ${r.threshold}; copy = also the same picture by perceptual hash. Keeper = biggest, then sharpest.</div>` + r.groups.map((g, gi) => `<div class="pl-dg">
         <div class="pl-dgr">${g.members.map((m, k) => `<div class="pl-dm ${k === 0 ? "keep" : m.copy ? "copy" : "alike"}" data-id="${m.id}" title="${esc(m.name)} · ${m.w}×${m.h} · sharpness ${m.sharp}${k ? (m.copy ? " · a copy of the keeper" : " · looks alike but is a different photo: kept") : ""}"><img src="/api/photos/${m.id}/thumb" alt="">${k === 0 ? "<b>keep</b>" : m.copy ? "<b>copy</b>" : "<b class=\"alike\">alike</b>"}</div>`).join("")}</div>
-        <div class="pl-dgf"><span class="dim">${g.members.length} photos · ≥${Math.round(g.sim * 100)}% alike · ${g.copies ? `${g.copies} ${g.copies === 1 ? "is a copy" : "kopyalardır"}` : "no copies, only look-alikes"}</span>${g.copies ? `<button class="btn ghost xs" data-rm="${gi}">Remove ${g.copies} cop${g.copies === 1 ? "y" : "ies"}</button>` : ""}</div></div>`).join("")
-      : `<div class="hint">No near-duplicates among ${r.of} photos.</div>`;
+        <div class="pl-dgf"><span class="dim">${g.members.length} fotoğraf · ≥${Math.round(g.sim * 100)}% alike · ${g.copies ? `${g.copies} ${g.copies === 1 ? "is a copy" : "kopyalardır"}` : "no copies, only look-alikes"}</span>${g.copies ? `<button class="btn ghost xs" data-rm="${gi}">Remove ${g.copies} cop${g.copies === 1 ? "y" : "ies"}</button>` : ""}</div></div>`).join("")
+      : `<div class="hint">No near-duplicates among ${r.of} fotoğraf.</div>`;
     $$("#pl-dupe-out [data-id]").forEach((x) => x.onclick = () => pick(x.dataset.id));
     $$("#pl-dupe-out [data-rm]").forEach((b) => b.onclick = async () => {
       const g = r.groups[+b.dataset.rm], drop = g.members.slice(1).filter((m) => m.copy);

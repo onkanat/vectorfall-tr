@@ -247,5 +247,22 @@
  "seg xs": "Segmen xs",
  "so far": "şimdiye dek",
  "in xs": "xs içi",
- "ws vq": "Çalışma vq"
+ "ws vq": "Çalışma vq",
+ "Reset card": "Kartı sıfırla",
+ "Reset card: terminate everything on the GPU and restart the GPU service (about 20 s)": "Kartı sıfırla: GPU'daki her şeyi sonlandır ve GPU hizmetini yeniden başlat (yaklaşık 20 sn)",
+ "Temp": "Sıcaklık",
+ "Host CPU": "Ana makine işlemcisi",
+ "Host RAM": "Ana makine belleği",
+ "Host CPU and memory — VectorFall's share shown separately": "Ana makine işlemcisi ve belleği — VectorFall'ın payı ayrı gösterilir",
+ "What the GPU is doing": "GPU ne yapıyor",
+ "host → card": "ana makine → kart",
+ "card → host": "kart → ana makine",
+ "queue empty": "Kuyruk boş",
+ "empty": "boş",
+ "memory": "bellek",
+ "temp °C": "sıcaklık °C",
+ "GFLOP/s % peak": "GFLOP/s % tepe",
+ "idle": "boşta",
+ "starting": "başlatılıyor",
+ "starting…": "başlatılıyor…"
 }

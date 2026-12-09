@@ -897,7 +897,7 @@ async function applyChain(chain, whole) {
   work = new AbortController();
   setBusy(true, `${names}${range ? " on the selection" : ""} — on the card…`, true); S.err = "";
   try {
-    const v = await v1job("sound.chain", body, (j) => { $("#sd-busymsg").textContent = `${j.message && j.message !== "starting" ? j.message : names} · ${Math.round((j.progress || 0) * 100)}%`; }, work.signal);
+    const v = await v1job("sound.chain", body, (j) => { $("#sd-busymsg").textContent = `${j.message && j.message !== "başlatılıyor" ? j.message : names} · ${Math.round((j.progress || 0) * 100)}%`; }, work.signal);
     S.last = `${v.applied} · ${fmt.ms(v.ms)} · ${v.realtime_x}× real-time`;
     setView(v);
   } catch (e) { if (e.cancelled) { S.last = "Durduruldu: kayıt değişmedi"; status(); } else showErr(e); }
@@ -1354,7 +1354,7 @@ function findState() {
   sfl.state("train", r && !r.applied ? "done" : n ? "ready" : "todo", r && !r.applied ? `learned ${r.marks} marks` : n ? `${n} marks · ${lbl} sound${lbl > 1 ? "s" : ""}` : "mark 2-3 examples");
   const lo = r && r.lomo;
   sfl.state("evaluate", lo && lo.tested ? "done" : "off", lo && lo.tested ? `found ${lo.found} of ${lo.tested} hidden marks${lo.chance != null ? ` · chance ${lo.chance}` : ""}` : r ? "kontrol için bir sesten 2 işaretle" : "önce öğren");
-  sfl.state("infer", r ? "done" : "off", r ? `${r.events.length} events${r.applied ? " (other clip's detector)" : ""}` : "önce öğren");
+  sfl.state("infer", r ? "done" : "off", r ? `${r.events.length} olay${r.applied ? " (other clip's detector)" : ""}` : "önce öğren");
   const o = $("#sf-other");
   if (o) {
     const others = S.clips.filter((c) => c.id !== (S.model || S.cur));
@@ -1368,7 +1368,7 @@ async function findAll() {
   const id = S.cur;
   const r = await sfl.run("train", async ({ signal, progress }) => {
     const j = await api.post(`/sounds/${id}/find`, { threshold: S.thr }, { signal });
-    return watchJob({ id: j.job, state: "running" }, (x) => progress(x.progress, x.message && x.message !== "starting" ? x.message : "kart dinliyor"), { signal });
+    return watchJob({ id: j.job, state: "running" }, (x) => progress(x.progress, x.message && x.message !== "başlatılıyor" ? x.message : "kart dinliyor"), { signal });
   }, { label: "İşaretleri öğren ve dinle" });
   S.finding = false;
   if (r && S.cur === id) {
@@ -1407,7 +1407,7 @@ function renderFound() {
   const el = $("#sf-res"), r = S.found; if (!el) return;
   if (!r) { el.innerHTML = `<div class="empty">Henüz bulunamadı. 1. adımda örnekleri işaretle ve Öğren ve bul\'a bas.</div>`; return; }
   el.innerHTML = `<div class="sf-verdict"><b>${esc(r.sentence)}</b><span>${esc(r.check || "")}</span></div>
-    <div class="sf-tools"><button class="btn ghost xs" id="sf-send">${icon("bolt")} Use these…</button><span class="hint">${r.events.length} events · N steps through them · ✓ and ✗ teach the next run</span></div>
+    <div class="sf-tools"><button class="btn ghost xs" id="sf-send">${icon("bolt")} Use these…</button><span class="hint">${r.events.length} olay · N steps through them · ✓ and ✗ teach the next run</span></div>
     <div class="sf-list"><div class="sf-e sf-eh"><i></i><span></span><b>ses</b><span title="İşaretlenmemiş sesin, onunla eğitilmemiş bir algılayıcı tarafından bu kadar yüksek skor alma sıklığı">arka plan</span><span>skoru</span><span></span></div>
     ${r.events.map((e, i) => `<div class="sf-e ${e.marked ? "marked" : ""}" data-ei="${i}"><i style="background:${colorOf(e.label)}"></i><span class="mono">${fmtT(e.a, 2)}</span><b>${esc(e.label)}</b><span class="dim" title="${e.bg_rate == null ? "" : `${e.bg_hits} of ${e.bg_n} unmarked windows (scored by detectors that did not train on them) score this high`}">${e.marked ? "işaretin" : esc(rate(e))}</span><span class="mono sf-c">${Math.round(Math.min(1, e.score) * 100)}%</span>
       <span class="sf-fb">${e.marked ? "" : `<button class="iconbtn" data-yes="${i}" title="Right: add it as a mark">${I.ok}</button><button class="iconbtn" data-no="${i}" title="Wrong: add it as “not this”">${icon("x")}</button>`}</span></div>`).join("")}</div>`;
@@ -1430,7 +1430,7 @@ function feedback(e, right) {
 }
 const foundOnly = () => (S.found ? S.found.events : []);
 async function eventsTable() {
-  try { const m = await api.post(`/sounds/${S.cur}/events/table`, { events: foundOnly() }); toast(`Saved ${m.rows} events as “${m.name}”`, "good"); }
+  try { const m = await api.post(`/sounds/${S.cur}/events/table`, { events: foundOnly() }); toast(`Saved ${m.rows} olay as “${m.name}”`, "good"); }
   catch (e) { showErr(e); }
 }
 async function toReservoir() {

@@ -60,6 +60,16 @@ def duz_degistir(s: str, sozluk: dict) -> tuple[str, int]:
 # Bunlar için dosya düzeyinde kalıp kuralı: (düzenli ifade, değiştirme).
 SABLON = [
     (r"Card memory · (\$\{[^}]+\}) of (\$\{[^}]+\}) MB", r"Kart belleği · \1 / \2 MB"),
+    # sayaç şablonları: "3 photos" → "3 fotoğraf" (Türkçede çoğul eki gerekmez, §4.1.10)
+    (r"(\$\{[^}]+\}) photos", r"\1 fotoğraf"),
+    (r"(\$\{[^}]+\}) clips", r"\1 klip"),
+    (r"(\$\{[^}]+\}) tables", r"\1 tablo"),
+    (r"(\$\{[^}]+\}) projects", r"\1 proje"),
+    (r"(\$\{[^}]+\}) events", r"\1 olay"),
+    (r"(\$\{[^}]+\}) models", r"\1 model"),
+    (r"(\$\{[^}]+\}) items", r"\1 öğe"),
+    (r"· idle\b", r"· boşta"),
+    (r"last (\$\{[^}]+\}) min", r"son \1 dk"),
 ]
 
 
@@ -110,6 +120,34 @@ def uygula(s: str, sozluk: dict) -> tuple[str, int]:
             s, n = desen.subn(yer, s)
             sayac += n
     return s, sayac + sablon_n
+
+
+HTML_KAYNAK = KAYNAK / "index.html"
+HTML_HEDEF = HEDEF / "index.html"
+
+
+def html_yamala(sozluk: dict) -> tuple[int, int]:
+    """index.html metin düğümlerini ve title/alt/placeholder niteliklerini yamalar.
+
+    HTML'de kaçış yok (\\' gömmek markup'ı bozar) → düz replace.
+    class/id/style/data-* değerlerine dokunulmaz: yalnız >metin< ve title/alt/placeholder.
+    """
+    if not HTML_KAYNAK.exists():
+        return 0, 0
+    s = HTML_KAYNAK.read_text(encoding="utf-8")
+    n = 0
+    for ing, tr in sozluk.items():
+        if not ing or not tr or ing == tr or "<" in ing or ">" in ing:
+            continue
+        for kali in (">%s<", 'title="%s"', 'alt="%s"', 'placeholder="%s"'):
+            eski = kali % ing
+            if eski in s:
+                n += s.count(eski)
+                s = s.replace(eski, kali % tr)
+    s = s.replace('<html lang="en"', '<html lang="tr"', 1)
+    HTML_HEDEF.parent.mkdir(parents=True, exist_ok=True)
+    HTML_HEDEF.write_text(s, encoding="utf-8")
+    return n, len(s)
 
 
 def kontrol(metin: str) -> bool:
@@ -195,6 +233,8 @@ def main():
             print(f"bayat yama silindi: {len(bayat)} dosya")
     print(f"toplam değişen metin: {toplam}" + (f" · atlanan anahtar: {atlanan_toplam}" if atlanan_toplam else ""))
     if not kuru:
+        hn, hboy = html_yamala(sozluk)
+        print(f"index.html          {hn:7d}  {'OK' if hn else 'değişen yok'} ({hboy} bayt)")
         print(f"yamalı dosyalar: {HEDEF}")
     return 0
 

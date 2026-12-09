@@ -26,7 +26,7 @@ registerProcessor("vf-tap", VfTap);`;
 const S = {
   ctx: null, stream: null, src: null, node: null, sink: null, sr: 48000, label: "",
   floor: -70, level: -100, peak: -100, recentPeak: -100, sinceArm: 0, zeroRun: 0,
-  mode: "idle",                // idle | armed | rec | hold
+  mode: "boşta",                // idle | armed | rec | hold
   continuous: false, pre: [], cap: [], loud: 0, quiet: 0, waitStart: 0,
   cb: {}, diag: "",
 };
@@ -98,7 +98,7 @@ export const mic = {
   },
 
   close(keepCtx) {
-    S.mode = "idle"; S.cap = []; S.pre = [];
+    S.mode = "boşta"; S.cap = []; S.pre = [];
     try { if (S.node) { S.node.disconnect(); if (S.node.port) S.node.port.onmessage = null; } if (S.src) S.src.disconnect(); if (S.sink) S.sink.disconnect(); } catch (e) { /* gone */ }
     if (S.stream) S.stream.getTracks().forEach((t) => { t.onended = null; t.stop(); });
     S.stream = S.src = S.node = S.sink = null;
@@ -114,11 +114,11 @@ export const mic = {
     S.continuous = continuous; S.mode = "armed"; S.cap = []; S.loud = 0; S.quiet = 0; S.waitStart = now(); S.recentPeak = -100;
     state();
   },
-  disarm() { if (S.mode !== "hold") { S.mode = "idle"; S.cap = []; } state(); },
-  holdStart() { S.back = S.mode === "armed" || S.mode === "rec" ? "armed" : "idle"; S.cap = [...S.pre]; S.mode = "hold"; state(); },
+  disarm() { if (S.mode !== "hold") { S.mode = "boşta"; S.cap = []; } state(); },
+  holdStart() { S.back = S.mode === "armed" || S.mode === "rec" ? "armed" : "boşta"; S.cap = [...S.pre]; S.mode = "hold"; state(); },
   holdEnd() {
     if (S.mode !== "hold") return;
-    const clip = cat(S.cap); S.cap = []; S.mode = S.back || "idle"; S.waitStart = now(); state();
+    const clip = cat(S.cap); S.cap = []; S.mode = S.back || "boşta"; S.waitStart = now(); state();
     emit(clip);
   },
 };
@@ -155,13 +155,13 @@ function block(x) {
     if (L > thr) { if (++S.loud >= 2) { S.mode = "rec"; S.cap = [...S.pre]; S.quiet = 0; state(); } } else S.loud = 0;
     const waited = (now() - S.waitStart) / 1000;
     if (waited > 4 && S.zeroRun === 0 && S.recentPeak < thr) setDiag(`Loudest sound until now: ${S.recentPeak.toFixed(0)} dBFS. Recording starts at ${thr.toFixed(0)} dBFS. ${thr <= MIN_DB + 0.1 ? "That is the lowest trigger. Increase the input volume (Windows Sound settings → Input), or move nearer," : "Lower “Starts at”, or move nearer,"} or use Hold to record.`);
-    if (!S.continuous && waited > 10) { S.mode = "idle"; state(); }
+    if (!S.continuous && waited > 10) { S.mode = "boşta"; state(); }
   } else if (S.mode === "rec") {
     S.cap.push(x);
     S.quiet = L < rel ? S.quiet + dt : 0;
     if (S.quiet > 0.45 || S.cap.length * dt > 3.0) {
       const clip = cat(S.cap); S.cap = []; S.loud = 0;
-      S.mode = S.continuous ? "armed" : "idle"; S.waitStart = now(); S.recentPeak = -100;
+      S.mode = S.continuous ? "armed" : "boşta"; S.waitStart = now(); S.recentPeak = -100;
       if (S.diag.startsWith("Loudest")) S.diag = "";
       state(); emit(clip);
     }

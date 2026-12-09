@@ -16,7 +16,7 @@ export default {
   mount(el) {
     el.innerHTML = `<div class="ws side-lr lf">
       ${pane({ t: "Simulations", bcls: "flush", bid: "lf-list", foot: "&nbsp;", id: "lf-l" })}
-      <section class="pane"><div class="pane-h"><div class="t" id="lf-title">—</div><div class="meta" id="lf-state">idle</div>
+      <section class="pane"><div class="pane-h"><div class="t" id="lf-title">—</div><div class="meta" id="lf-state">boşta</div>
         <div class="tools"><button class="iconbtn" id="lf-snap" title="Bu kareyi PNG olarak kaydet">${icon("down")}</button><button class="iconbtn" id="lf-reset" title="Sıfırdan başlat">${icon("undo")}</button><button class="btn sm" id="lf-play">${icon("play")} Start</button></div></div>
         <div class="pane-b stage lf-stage" id="lf-view"></div>
         <div class="pane-f" id="lf-foot">&nbsp;</div></section>
@@ -107,7 +107,7 @@ function start() {
   const proto = location.protocol === "https:" ? "wss" : "ws";
   const sock = new WebSocket(`${proto}://${location.host}/api/sim/${cur.id}`);
   ws = sock;
-  setRunning(true, "starting…");
+  setRunning(true, "başlatılıyor…");
   idle(`<span>The card prepares ${esc(cur.name)}…</span>`, "busy");
   sock.onopen = () => sock.send(JSON.stringify({ params, iters: +$("#lf-iters").value }));
   sock.onmessage = (e) => {
@@ -143,7 +143,7 @@ function setRunning(on, label) {
   const b = $("#lf-play"); if (!b) return;
   b.innerHTML = on ? `${icon("stop")} Stop` : `${icon("play")} Start`;
   b.classList.toggle("ghost", on);
-  $("#lf-state").textContent = label || (on ? "running" : (frames ? "paused" : "idle"));
+  $("#lf-state").textContent = label || (on ? "running" : (frames ? "paused" : "boşta"));
   $("#lf-state").classList.toggle("live", on);
 }
 

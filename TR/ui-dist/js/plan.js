@@ -190,7 +190,7 @@ function openLesson(id) { ST.tab = "guide"; save(); renderLeft(); G.show(id); }
 let costT = 0, costSeq = 0;
 function lintCosts() {
   const el = $("#pk-costs"), text = (ST.inputs.route || {}).costs || ""; if (!el) return;
-  if (!text.trim()) { el.innerHTML = `<div class="pn-lint"><div class="pn-lh">${icon("eye")}<b class="dim">empty</b><span>yukarıdaki duraklar maliyeti belirler (kuş uçuşu mesafe)</span></div></div>`; return; }
+  if (!text.trim()) { el.innerHTML = `<div class="pn-lint"><div class="pn-lh">${icon("eye")}<b class="dim">boş</b><span>yukarıdaki duraklar maliyeti belirler (kuş uçuşu mesafe)</span></div></div>`; return; }
   clearTimeout(costT);
   costT = setTimeout(async () => {
     const seq = ++costSeq;

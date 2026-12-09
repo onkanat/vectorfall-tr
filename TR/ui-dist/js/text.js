@@ -214,7 +214,7 @@ async function runJob(p, label) {
 }
 function jobBar(label) {
   const t = document.createElement("div"); t.className = "toast"; t.style.minWidth = "320px";
-  t.innerHTML = `<div style="font-weight:700;margin-bottom:6px">${esc(label)}</div><div style="height:4px;background:rgba(255,255,255,.12);border-radius:3px"><i style="display:block;height:100%;width:4%;background:var(--rosso-hi);border-radius:3px;transition:width .4s"></i></div><div class="dim mono" style="font-size:11px;margin-top:5px">starting…</div>`;
+  t.innerHTML = `<div style="font-weight:700;margin-bottom:6px">${esc(label)}</div><div style="height:4px;background:rgba(255,255,255,.12);border-radius:3px"><i style="display:block;height:100%;width:4%;background:var(--rosso-hi);border-radius:3px;transition:width .4s"></i></div><div class="dim mono" style="font-size:11px;margin-top:5px">başlatılıyor…</div>`;
   document.body.appendChild(t);
   return { update: (m, p) => { t.querySelector("i").style.width = Math.max(4, (p || 0) * 100) + "%"; t.querySelector(".mono").textContent = m || ""; }, done: () => t.remove() };
 }

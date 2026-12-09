@@ -88,7 +88,7 @@ function renderCard() {
       <select class="sel" id="lin-size" title="Problem size"><option value="auto">tam boy</option><option value="quick">hızlı test</option></select>
       ${busy ? `<button class="btn ghost sm" id="lin-stop">${icon("stop")} Stop</button>` : ""}
     </div>
-    <div class="lin-prog ${busy ? "" : "off"}"><div class="hgb"><i id="lin-pbar" style="width:0"></i></div><span id="lin-pmsg">${busy ? "starting" : ""}</span></div>
+    <div class="lin-prog ${busy ? "" : "off"}"><div class="hgb"><i id="lin-pbar" style="width:0"></i></div><span id="lin-pmsg">${busy ? "başlatılıyor" : ""}</span></div>
     <div class="lin-verdict">${verdict()}</div>`;
   $("#lin-go").onclick = run;
   if ($("#lin-stop")) $("#lin-stop").onclick = () => api.post("/lineage/cancel").catch(() => {});

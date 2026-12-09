@@ -41,7 +41,7 @@ async function call(name, params = {}) {
 // a job with a progress line and a Stop button inside `host`
 async function job(name, params, host, label) {
   const ctl = new AbortController();
-  host.innerHTML = `<div class="tl-job"><div class="tl-job-t">${esc(label)}</div><div class="tl-bar"><i></i></div><div class="tl-job-m mono">starting…</div><button class="btn ghost xs" data-stop>Durdur</button></div>`;
+  host.innerHTML = `<div class="tl-job"><div class="tl-job-t">${esc(label)}</div><div class="tl-bar"><i></i></div><div class="tl-job-m mono">başlatılıyor…</div><button class="btn ghost xs" data-stop>Durdur</button></div>`;
   host.querySelector("[data-stop]").onclick = () => ctl.abort();
   const r = await fetch("/v1/models/" + encodeURIComponent(name) + "?async=1", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(params) });
   const j = await r.json().catch(() => ({}));

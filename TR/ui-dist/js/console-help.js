@@ -173,7 +173,7 @@ print(cp.random.random(3, dtype=cp.float32).dtype, "<- what you usually want her
     ],
   },
   {
-    id: "memory", title: "1 GB: bellek ve batch'ler", sum: "ne kadar boş olduğu, bellek havuzu ve parçalar hâlinde çalışma",
+    id: "bellek", title: "1 GB: bellek ve batch'ler", sum: "ne kadar boş olduğu, bellek havuzu ve parçalar hâlinde çalışma",
     body: [
       `<p>Kartın 1&nbsp;GB belleği vardır. Ekran ve VectorFall\'in kendisi de bu belleği kullanır. Bir float32 4 bayttır, yüzden 100 milyonu 400&nbsp;MB doldurur.
        CuPy boş belleği hızlı yeniden kullanım için bir <b>havuzda</b> tutar. <code>free_all_blocks()</code> belleği karta geri verir.</p>`,
@@ -391,7 +391,7 @@ print(x)` }] },
     { id: "py-underscore", t: "1_000_000", keys: ["_"], body: [`<p>Sayılardaki alt çizgiler yalnız okumayı kolaylaştırır: <code>1_000_000 == 1000000</code> (Python 3.6+).</p>`] },
   ] },
   { t: "Arrays", kids: [
-    { id: "ar-create", t: "Dizi oluştur", sig: "zeros · ones · full · empty · arange · linspace · mgrid · eye · array", keys: ["zeros", "ones", "full", "empty", "arange", "linspace", "mgrid", "eye", "array"], body: [
+    { id: "ar-create", t: "Dizi oluştur", sig: "zeros · ones · full · empty · arange · linspace · mgrid · eye · array", keys: ["zeros", "ones", "full", "boş", "arange", "linspace", "mgrid", "eye", "array"], body: [
       `<p>Bunların tümü diziyi doğrudan kartta oluşturur. 64 bit gerekmedikçe <code>dtype=cp.float32</code> ver.</p>`,
       { code: C`import cupy as cp
 print(cp.zeros((2, 3), cp.float32))

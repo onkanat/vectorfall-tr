@@ -45,7 +45,7 @@ export default {
         <a class="happ" href="#${id}"><div class="ic">${icon(AICON[id])}</div><div class="tx"><div class="nm">${esc(nm)}</div><div class="tg">${esc(tg)}</div></div>
           <div class="st" data-st="${id}">—</div></a>`).join("")}</div>` })}
     </div>`;
-    $("#home-leg").innerHTML = [["#ff2a1a", "GPU"], ["#3fa9f5", "memory"], ["#ffd300", "temp °C"], ["#2fd38a", "GFLOP/s % peak"]]
+    $("#home-leg").innerHTML = [["#ff2a1a", "GPU"], ["#3fa9f5", "bellek"], ["#ffd300", "sıcaklık °C"], ["#2fd38a", "GFLOP/s % tepe"]]
       .map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join("");
     $$("#home-solve [data-p]").forEach((b) => { b.onclick = (e) => { if (e.target.closest("[data-try]")) return; const p = PROBLEMS[+b.dataset.p]; go(p.go[0], p.go[1]); };
       b.onkeydown = (e) => { if (e.key === "Enter") b.click(); }; });
@@ -82,7 +82,7 @@ function renderFeed() {
   const w = machine.last && machine.last.worker;
   const idle = !(w && w.busy) ? `<div class="fr idle"><span class="ft">şimdi</span><span class="fx">kart boşta. Günlük, her uygulamadan her hesabı burada gösterir.</span></div>` : "";
   el.innerHTML = `<div class="feed">${idle}${feed.map((f) => `<div class="fr ${f.kind}"><span class="ft">${f.t}</span><span class="fx">${esc(f.text)}${f.n > 1 ? ` <span class="dim">×${f.n}</span>` : ""}</span></div>`).join("")}</div>`;
-  const m = $("#home-act .meta"); if (m) m.textContent = `${feed.length} events`;
+  const m = $("#home-act .meta"); if (m) m.textContent = `${feed.length} olay`;
 }
 
 function paint(m) {
@@ -105,9 +105,9 @@ function paint(m) {
   const g = (k, label, val, sub, pct, cls, series, color) => `<section class="pane hgc ${cls}"><div class="hgl">${label}</div><div class="hgv">${val}</div>
     <canvas class="spark" data-k="${k}" data-c="${color}"></canvas><div class="hgb"><i style="width:${Math.max(0, Math.min(100, pct || 0))}%"></i></div><div class="hgs">${esc(sub || "")}</div></section>`;
   $("#home-gauges").innerHTML =
-    g("util", "GPU kullanımı", `${L.util_gpu ?? 0}<small>%</small>`, w.busy ? "● " + (w.current || "computing") : `${L.pstate || ""} · idle`, L.util_gpu, "", 0, "#ff2a1a") +
+    g("util", "GPU kullanımı", `${L.util_gpu ?? 0}<small>%</small>`, w.busy ? "● " + (w.current || "computing") : `${L.pstate || ""} · boşta`, L.util_gpu, "", 0, "#ff2a1a") +
     g("mem", "Bellek", `${fmt.n(L.mem_used)}<small> / ${fmt.n(L.mem_total)} MB</small>`, `${fmt.n(L.mem_free)} MB free${c.mem_type ? ` · ${c.mem_type} ${c.mem_bus_bits}-bit` : ""}`, memPct, "blue", 0, "#3fa9f5") +
-    g("gf", "Compute", meas.gflops != null && gfFresh ? `${fmt.n(meas.gflops, 1)}<small> GFLOP/s</small>` : `<small class="dim">idle</small>`, `peak ${c.fp32_gflops} FP32 · ${c.fp64_gflops} FP64`, gfFresh ? meas.gflops / c.fp32_gflops * 100 : 0, "green", 0, "#2fd38a") +
+    g("gf", "Compute", meas.gflops != null && gfFresh ? `${fmt.n(meas.gflops, 1)}<small> GFLOP/s</small>` : `<small class="dim">boşta</small>`, `peak ${c.fp32_gflops} FP32 · ${c.fp64_gflops} FP64`, gfFresh ? meas.gflops / c.fp32_gflops * 100 : 0, "green", 0, "#2fd38a") +
     g("temp", "Sıcaklık", `${L.temp ?? "—"}<small>°C</small>`, `fan ${L.fan ?? "—"}% · ${L.pstate || ""}`, (L.temp || 0) / 95 * 100, "heat", 0, "#ffd300") +
     `<section class="pane hgc blue"><div class="hgl">PCIe veriyolu</div><div class="hgv">${meas.pcie_h2d_gbs != null ? `${meas.pcie_h2d_gbs}<small> GB/s ↓</small>` : `gen ${L.pcie_gen ?? "—"}`}</div>
       <div class="hgk"><span>karta</span><b>${meas.pcie_h2d_gbs ?? "—"} GB/s</b><span>karttan</span><b>${meas.pcie_d2h_gbs ?? "—"} GB/s</b><span>link</span><b>gen ${L.pcie_gen}/${L.pcie_gen_max} ×${L.pcie_width}</b></div></section>` +
@@ -117,7 +117,7 @@ function paint(m) {
   $$("#home-cores i").forEach((e, i) => e.classList.toggle("on", w.busy ? ((i * 37 + p * 11) % nc) < lit : i < lit));
   $$("#home-gauges canvas.spark").forEach((cv) => spark(cv, cv.dataset.k, cv.dataset.c, cv.dataset.k === "temp" ? [30, 95] : [0, 100]));
   const f = $("#home-tel-f");
-  if (f) f.innerHTML = `<span>GPU <b>${L.util_gpu ?? 0}%</b></span><span>mem <b>${Math.round(memPct)}%</b></span><span>temp <b>${L.temp ?? "—"}°C</b></span><span>SM <b>${L.clock_sm ?? "—"} MHz</b></span><span>mem clk <b>${L.clock_mem ?? "—"} MHz</b></span><span class="timing" style="margin-left:auto">${w.queued ? w.queued + " queued" : "queue empty"}</span>`;
+  if (f) f.innerHTML = `<span>GPU <b>${L.util_gpu ?? 0}%</b></span><span>mem <b>${Math.round(memPct)}%</b></span><span>temp <b>${L.temp ?? "—"}°C</b></span><span>SM <b>${L.clock_sm ?? "—"} MHz</b></span><span>mem clk <b>${L.clock_mem ?? "—"} MHz</b></span><span class="timing" style="margin-left:auto">${w.queued ? w.queued + " queued" : "Kuyruk boş"}</span>`;
   trace();
   renderResident(m);
 }
@@ -181,7 +181,7 @@ function renderResident(m) {
   <div class="list">${procs || '<div class="li"><div class="sub">otanak yok</div></div>'}</div>
   <div class="grp">Bu kartta ölçüldü</div>
   <div class="kv hkv"><span>son çekirdek</span><b>${esc(meas.kernel || "—")}</b>
-    <span>host → card</span><b>${meas.pcie_h2d_gbs ?? "—"} GB/s</b><span>card → host</span><b>${meas.pcie_d2h_gbs ?? "—"} GB/s</b>
+    <span>ana makine → kart</span><b>${meas.pcie_h2d_gbs ?? "—"} GB/s</b><span>kart → ana makine</span><b>${meas.pcie_d2h_gbs ?? "—"} GB/s</b>
     <span>bellek taraması</span><b>${meas.bandwidth_gbs != null ? meas.bandwidth_gbs + " GB/s" : "tezgâhı çalıştır"}</b>
     <span>FP32 peak ≈</span><b>${fmt.n(m.card.cray.fp32_in_cray1s)} Cray-1s</b><span>FP64 peak ≈</span><b>${esc(String(m.card.cray.fp64_vs_c90).replace("~= ", ""))}</b></div>`;
 }
@@ -201,12 +201,12 @@ async function loadCounts() {
   const [corpus, photos, sounds, tables, files, projects] = await Promise.all(["/text/active", "/photos", "/sounds", "/tables", "/console/files", "/reservoir/projects"].map((p) => api.get(p).catch(() => null)));
   counts = { corpus, photos: n(photos), sounds: n(sounds), tables: n(tables), files: n(files) };
   set("text", corpus && corpus.loaded ? `${fmt.big(corpus.words)} words` : "korpus yok");
-  set("photo", counts.photos ? `${counts.photos} photos` : "empty");
-  set("sound", counts.sounds ? `${counts.sounds} clips` : "empty");
-  set("data", counts.tables ? `${counts.tables} tables` : "empty");
+  set("photo", counts.photos ? `${counts.photos} fotoğraf` : "boş");
+  set("sound", counts.sounds ? `${counts.sounds} klip` : "boş");
+  set("data", counts.tables ? `${counts.tables} tablo` : "boş");
   set("simulate", "7 engines");
   set("plan", "3 problems");
-  set("reservoir", projects && projects.length ? `${projects.length} projects` : "empty");
+  set("reservoir", projects && projects.length ? `${projects.length} proje` : "boş");
   set("particles", "3 worlds");
   set("fractal", "4 sets");
   set("life", "7 sims");

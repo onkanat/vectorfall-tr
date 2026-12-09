@@ -183,13 +183,13 @@ async function pollMachine() {
     const ext = all.filter((a) => a.src === "external");
     const act = all.filter((a) => a.src !== "external").concat(u >= 10 ? ext : []);
     const first = act[0];
-    jp.classList.toggle("idle", !first && u < 10);
+    jp.classList.toggle("boşta", !first && u < 10);
     jp.classList.toggle("ext", !!first && first.src === "external");
     const W = m.worker || {}, stuck = !!W.overdue;
     jp.classList.toggle("stuck", stuck);
     $("#gpu-reset").classList.toggle("hot", stuck);
     const starting = W.ready === false, waitq = W.waiting || [];
-    jp.classList.toggle("idle", !first && u < 10 && !starting);
+    jp.classList.toggle("boşta", !first && u < 10 && !starting);
     $("#jp-t").textContent = starting ? (W.current || "kart başlatılıyor") : first ? (stuck && first.src === "worker" ? "stuck: " + first.label : first.src === "external" ? "other program: " + first.label : first.label) : (u >= 10 ? "GPU meşgul" : "GPU boşta");
     $("#jp-el").textContent = (starting || (first && first.src === "worker")) && W.elapsed != null ? clock(W.elapsed) : "";
     $("#jp-more").textContent = waitq.length ? `${waitq.length} waiting` : act.length > 1 ? `+${act.length - 1}` : (!first && ext.length ? `+ ${ext.length} other program${ext.length > 1 ? "s" : ""}` : "");
@@ -233,7 +233,7 @@ export function fillCard(c, root = document) {
     el.innerHTML = `<table class="tbl hg-t"><tr><td>card</td><td>${esc(c.name)}</td></tr>
       <tr><td>architecture</td><td>${esc(c.arch)}, compute capability ${esc(c.cc)}</td></tr>
       <tr><td>cores</td><td>${fmt.n(c.cores)} CUDA cores on ${c.smx} multiprocessors (${esc(c.sm_word || "SM")})</td></tr>
-      <tr><td>memory</td><td>${fmt.n(c.mem_mb / 1024, 1)} GB ${esc(c.mem_type || "")}${c.mem_bandwidth_gbs ? `, about ${fmt.n(c.mem_bandwidth_gbs)} GB/s` : ""}</td></tr>
+      <tr><td>bellek</td><td>${fmt.n(c.mem_mb / 1024, 1)} GB ${esc(c.mem_type || "")}${c.mem_bandwidth_gbs ? `, about ${fmt.n(c.mem_bandwidth_gbs)} GB/s` : ""}</td></tr>
       <tr><td>float32</td><td>about ${fmt.n(c.fp32_gflops)} GFLOP/s peak. float64 is ${fp || "a fraction"} of that on paper.</td></tr>
       <tr><td>watchdog</td><td>${c.watchdog ? "Kart bir ekranı sürdüğü için bir çekirdek yalnızca yaklaşık 2 s çalışabilir." : "Ekran yok: uzun çekirdeklere izin verilir."}</td></tr></table>`;
   });

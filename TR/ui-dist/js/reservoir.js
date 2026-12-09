@@ -77,7 +77,7 @@ async function refresh(openId) {
       <div class="sub">${p.kind === "series" ? "forecast" : `${p.n} examples · ${p.classes.length} labels`}${p.trained ? " · " + esc(p.trained) : ""}</div></div>
       <button class="iconbtn xdel" data-del="${p.id}" title="Projeyi sil">${icon("trash")}</button></div>`).join("")}</div>`
     : `<div class="empty">Henüz proje yok.<br>Aşağıdan birini başlat ya da gerçek bir demo veri kümesi yükle.</div>`;
-  $("#rv-l-f").innerHTML = `<span>${projects.length} projects</span><span>~/data/reservoir</span>`;
+  $("#rv-l-f").innerHTML = `<span>${projects.length} proje</span><span>~/data/reservoir</span>`;
   $$("#rv-list [data-p]").forEach((b) => b.onclick = (e) => { if (!e.target.closest("[data-del]")) open(b.dataset.p); });
   $$("#rv-list [data-del]").forEach((b) => b.onclick = async (e) => {
     e.stopPropagation();
@@ -404,7 +404,7 @@ function wireMic() {
   $("#rv-dev").onchange = async (e) => {
     const was = mic.mode;
     mic.prepare();
-    try { await mic.open({ deviceId: e.target.value }); fillDevices(); if (live && was !== "idle") mic.arm({ continuous: true }); } catch (err) { /* reported */ }
+    try { await mic.open({ deviceId: e.target.value }); fillDevices(); if (live && was !== "boşta") mic.arm({ continuous: true }); } catch (err) { /* reported */ }
   };
   $("#rv-micon").onclick = async () => { if (mic.isOpen) { stopMic(); return; } mic.prepare(); try { await openMic(); } catch (e) { /* reported */ } };
   $("#rv-rec").onclick = async () => {
