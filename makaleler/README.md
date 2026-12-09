@@ -17,7 +17,7 @@ Sıra, okuma sırasıdır. "Durum" sütunu: **hazır** = kapı geçti, yayına a
 | 9 | Desenler (Benzetim) | `life` | 8 | 7 / 1 / 0 | eksik var | `2026-12-benzetim.md` |
 | 10 | VectorLM | `vlm` | 9 | 0 / 7 / 2 | eksik var | `2026-12-vectorlm.md` |
 | 11 | Makine | `machine` | 7 | 2 / 5 / 0 | eksik var | `2026-12-makine.md` |
-| 12 | Console | `console` | 6 | 2 / 4 / 0 | yazılacak | — |
+| 12 | Konsol | `console` | 6 | 2 / 4 / 0 | eksik var | `2026-12-konsol.md` |
 | 13 | Lineage | `lineage` | 5 | 1 / 4 / 0 | yazılacak | — |
 
 Toplam: **14 uygulama · 252 model** (uygulaması olmayan `forecast`, `models`, `home` model taşımıyor).
