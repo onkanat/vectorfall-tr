@@ -14,7 +14,7 @@ Sıra, okuma sırasıdır. "Durum" sütunu: **hazır** = kapı geçti, yayına a
 | 6 | Fotoğraf Lab | `photo` | 26 | 9 / 17 / 0 | eksik var | `2026-12-fotograf-lab.md` |
 | 7 | Rezervuar Lab | `reservoir` | 18 | 4 / 10 / 4 | eksik var | `2026-12-rezervuar-lab.md` |
 | 8 | Fractal Lab | `fractal` | 20 | 7 / 13 / 0 | eksik var | `2026-12-fractal-lab.md` |
-| 9 | Life | `life` | 8 | 7 / 1 / 0 | yazılacak | — |
+| 9 | Benzetim | `life` | 8 | 7 / 1 / 0 | eksik var | `2026-12-benzetim.md` |
 | 10 | Vision (VLM) | `vlm` | 9 | 0 / 7 / 2 | yazılacak | — |
 | 11 | Makine | `machine` | 7 | 2 / 5 / 0 | yazılacak | — |
 | 12 | Console | `console` | 6 | 2 / 4 / 0 | yazılacak | — |
