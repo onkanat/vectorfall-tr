@@ -16,7 +16,7 @@ Sıra, okuma sırasıdır. "Durum" sütunu: **hazır** = kapı geçti, yayına a
 | 8 | Fractal Lab | `fractal` | 20 | 7 / 13 / 0 | eksik var | `2026-12-fractal-lab.md` |
 | 9 | Desenler (Benzetim) | `life` | 8 | 7 / 1 / 0 | eksik var | `2026-12-benzetim.md` |
 | 10 | VectorLM | `vlm` | 9 | 0 / 7 / 2 | eksik var | `2026-12-vectorlm.md` |
-| 11 | Makine | `machine` | 7 | 2 / 5 / 0 | yazılacak | — |
+| 11 | Makine | `machine` | 7 | 2 / 5 / 0 | eksik var | `2026-12-makine.md` |
 | 12 | Console | `console` | 6 | 2 / 4 / 0 | yazılacak | — |
 | 13 | Lineage | `lineage` | 5 | 1 / 4 / 0 | yazılacak | — |
 
