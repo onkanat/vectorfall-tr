@@ -150,5 +150,9 @@
  {
   "desen": "add to the rack",
   "yer": "rafa ekle"
+ },
+ {
+  "desen": "Run Monte Carlo",
+  "yer": "Monte Carlo'yu koştur"
  }
 ]
