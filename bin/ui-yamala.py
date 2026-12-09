@@ -36,6 +36,46 @@ def kural_uygula(metin: str, kurallar: list) -> tuple[str, int]:
             metin, n = yeni, n + c
     return metin, n
 
+
+# --- kod koruması -----------------------------------------------------------
+# KURAL: uygulama kodu ve ÇALIŞTIRILABİLİR örnek kod (Python/CUDA) çevrilmez.
+# Sözlük/kural bir örnek kod bloğunun içine düşerse burada upstream'den geri konur.
+ONCE_KOD = re.compile(r"^\s*(#|import |from |print\(|for |while |if |def |return |with |class |np\.|cp\.|vf\.)", re.M)
+IC_KOD = re.compile(r"print\(|\bnp\.|\bcp\.|\bvf\.|\bdtype|=\s*\"\"\"|=\s*\[|""")
+
+
+TPL = re.compile(r"`((?:\\.|[^`\\])*)`", re.S)
+
+
+def kod_mu(blok: str) -> bool:
+    """Saf kod bloğu mu (HTML yok, kod izi var)?"""
+    if "<" in blok:
+        return False
+    return bool(IC_KOD.search(blok))
+
+
+def satir_kod_mu(s: str) -> bool:
+    return bool(ONCE_KOD.match(s)) or "print(" in s
+
+
+def kod_koru(orijinal: str, yeni: str) -> tuple[str, int]:
+    """Yamalı metindeki örnek-kod parçalarını upstream hâline döndürür."""
+    duz = 0
+    ao = TPL.findall(orijinal)
+    ay = TPL.findall(yeni)
+    if len(ao) == len(ay):
+        for a, b in zip(ao, ay):
+            if a == b:
+                continue
+            if kod_mu(a):
+                yeni = yeni.replace(b, a, 1); duz += 1
+            elif "<" in a:                      # HTML yardım bloğu: yalnız kod satırlarını geri koy
+                al, bl = a.splitlines(), b.splitlines()
+                for i, sat in enumerate(al):
+                    if i < len(bl) and sat != bl[i] and satir_kod_mu(sat):
+                        yeni = yeni.replace(bl[i], sat, 1); duz += 1
+    return yeni, duz
+
 # sözlüğe hiç girmemesi gereken (kod/CSS artığı) kalıplar
 COP = re.compile(r"(monospace|=>|\.log\(|else if|return |function |\)\s*;|;\s*\()")
 UZUN_ESIK = 40  # bu uzunluktaki anahtarlar cümle ortasında durur → düz metin değişimi
@@ -258,6 +298,9 @@ def main():
             yeni, n, atlanan = guvenli(metin, sozluk)
         yeni, kn = kural_uygula(yeni, kurallar)
         n += kn
+        yeni, kd = kod_koru(metin, yeni)   # örnek kod upstream'den geri konur
+        if kd:
+            print(f"  kod korundu: {p.name} · {kd} blok/satır")
         toplam += n
         atlanan_toplam += len(atlanan)
         # n == 0 olsa da dosya yazılır: eksik dosya proxy'de upstream'e düşer ve o modül
