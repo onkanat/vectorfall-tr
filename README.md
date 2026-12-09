@@ -92,9 +92,17 @@ upstream repository).
 
 ## Credits
 
-Upstream: [ahtx/vectorfall](https://github.com/ahtx/vectorfall) by Amir Husain. Term glossary, method
-notes and the acceptance table are in [`TR/SOZLUK.md`](TR/SOZLUK.md), [`TR/KABUL.md`](TR/KABUL.md) and
-[`TR/P4-KULLANIM.md`](TR/P4-KULLANIM.md).
+VectorFall is written and published by **Amir Husain** — [amirhusain.com](https://amirhusain.com/) ·
+[about](https://amirhusain.com/about/) · the product page
+[VectorFall 0.1 — Personal Supercomputing](https://amirhusain.com/software/vectorfall/) and its
+[notes](https://amirhusain.com/software/vectorfall/notes/) · his books, *The Sentient Machine*,
+*Generative AI for Leaders* and six more, on [books-by-amir](https://amirhusain.com/books-by-amir/) ·
+the code at [github.com/ahtx/vectorfall](https://github.com/ahtx/vectorfall) ·
+[github.com/ahtx](https://github.com/ahtx) · other work and biography on
+[Wikipedia](https://en.wikipedia.org/wiki/Amir_Husain).
+
+Term glossary, method notes and the acceptance table are in [`TR/SOZLUK.md`](TR/SOZLUK.md),
+[`TR/KABUL.md`](TR/KABUL.md) and [`TR/P4-KULLANIM.md`](TR/P4-KULLANIM.md).
 
 ---
 
