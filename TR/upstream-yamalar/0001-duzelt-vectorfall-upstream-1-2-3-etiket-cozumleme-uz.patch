@@ -1,0 +1,320 @@
+From 7fbddae0e116869a33e24a4015bbd307f8f5d579 Mon Sep 17 00:00:00 2001
+From: onkanat <47117474+onkanat@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 02:15:20 +0300
+Subject: [PATCH 1/2] duzelt(vectorfall): upstream #1 #2 #3 - etiket cozumleme,
+ uzun model imzasi, kaynak hatasi
+
+#1 graph.edge.add: etiket verildiginde var olan dugum cozulur (app.graph.resolve_ref);
+   ayni etiket iki turde varsa id istenir, yeni dugum yalniz bilinmeyen etikette acilir.
+#2 forces.futures_check: imza (job, world) - registry uzun modeli fn(job, **params) cagiriyor;
+   world ilk parametre olunca her cagri 'got multiple values for argument world' ile 500 veriyordu.
+#3 marketdata: bos/JSON olmayan indirme SourceDown (ValueError -> 400 bad_input) firlatir,
+   kaynagi adiyla soyler; json.loads(None) traceback'i kalkti.
+
+test: tests/test_issues.py (7) + tests/test_graph.py (6) -> 13 gecti; test_api_contract 17, test_jobs 2.
+---
+ app/graph.py         |  30 +++++++++++++
+ app/marketdata.py    |  31 +++++++++++--
+ app/models/forces.py |   5 ++-
+ app/models/vlm.py    |   6 +--
+ tests/test_graph.py  |  27 ++++++++++++
+ tests/test_issues.py | 101 +++++++++++++++++++++++++++++++++++++++++++
+ 6 files changed, 192 insertions(+), 8 deletions(-)
+ create mode 100644 tests/test_issues.py
+
+diff --git a/app/graph.py b/app/graph.py
+index 55ba163..f40ae9f 100644
+--- a/app/graph.py
++++ b/app/graph.py
+@@ -34,6 +34,10 @@ class GraphBackend:
+     def get_node(self, nid):
+         raise NotImplementedError
+ 
++    def find_node(self, label):
++        """Every node whose label matches exactly (case-insensitive, any kind), oldest first."""
++        raise NotImplementedError
++
+     def add_edge(self, src, dst, rel, props=None, source=""):
+         """Create an edge between two existing node ids (a duplicate src/rel/dst returns the existing edge)."""
+         raise NotImplementedError
+@@ -62,6 +66,26 @@ class GraphBackend:
+         raise NotImplementedError
+ 
+ 
++def resolve_ref(b, ref):
++    """Id or label → node id.
++
++    A label resolves against the nodes that already exist: exactly one node with that label
++    (any kind) is the one the caller means — the edge hangs off it instead of off a fresh,
++    kind-less duplicate. Only an unknown label creates a node. Two nodes sharing a label in
++    different kinds are ambiguous, so the caller is asked for the id rather than a coin flip.
++    """
++    s = str(ref).strip()
++    if s.isdigit() and b.get_node(int(s)):
++        return int(s)
++    hits = b.find_node(s)
++    if len(hits) == 1:
++        return hits[0]["id"]
++    if len(hits) > 1:
++        raise ValueError("the label {!r} matches {} nodes (ids {}); pass the id you mean".format(
++            s, len(hits), ", ".join(str(n["id"]) for n in hits[:8])))
++    return b.add_node(s)["id"]
++
++
+ class SQLiteBackend(GraphBackend):
+     name = "sqlite"
+ 
+@@ -112,6 +136,12 @@ class SQLiteBackend(GraphBackend):
+             r = self.db.execute("SELECT * FROM nodes WHERE id = ?", (int(nid),)).fetchone()
+         return self._node(r) if r else None
+ 
++    def find_node(self, label):
++        with self.lock:
++            rows = self.db.execute("SELECT * FROM nodes WHERE label = ? COLLATE NOCASE ORDER BY id",
++                                   ((label or "").strip(),)).fetchall()
++        return [self._node(r) for r in rows]
++
+     def add_edge(self, src, dst, rel, props=None, source=""):
+         rel = (rel or "").strip()
+         if not rel:
+diff --git a/app/marketdata.py b/app/marketdata.py
+index 9c9fa95..9871ee6 100644
+--- a/app/marketdata.py
++++ b/app/marketdata.py
+@@ -44,6 +44,29 @@ def _get(url, ua=UA_WEB, tries=3):
+     return None
+ 
+ 
++class SourceDown(ValueError):
++    """An upstream source returned nothing or something that is not JSON.
++
++    ValueError, so the API answers 400 bad_input with this message instead of a 500
++    traceback: the caller has to know which download failed, not that json choked.
++    """
++
++
++def _text(b, what):
++    if not b:
++        raise SourceDown("the download of {} returned nothing — check this machine's network and try again".format(what))
++    return b.decode("utf-8", "replace")
++
++
++def _json(b, what):
++    if not b:
++        raise SourceDown("the download of {} returned nothing — check this machine's network and try again".format(what))
++    try:
++        return json.loads(b)
++    except ValueError as e:
++        raise SourceDown("{} did not return JSON ({}): {}".format(what, e, b[:120]))
++
++
+ def _cache(name, fetch, refresh=False):
+     p = os.path.join(ROOT, "raw", name)
+     if not refresh and os.path.exists(p):
+@@ -76,7 +99,8 @@ def _plain(s):
+ 
+ 
+ def constituents(refresh=False):
+-    w = _cache("sp500.wiki", lambda: _get("https://en.wikipedia.org/w/index.php?title=List_of_S%26P_500_companies&action=raw"), refresh).decode()
++    w = _text(_cache("sp500.wiki", lambda: _get("https://en.wikipedia.org/w/index.php?title=List_of_S%26P_500_companies&action=raw"), refresh),
++              "the S&P 500 list on Wikipedia")
+     t = w[w.index('id="constituents"'):]
+     t = t[:t.index("\n|}")]
+     out = []
+@@ -90,7 +114,8 @@ def constituents(refresh=False):
+ 
+ 
+ def changes(refresh=False):
+-    w = _cache("hist.wiki", lambda: _get("https://en.wikipedia.org/w/index.php?title=Historical_components_of_the_S%26P_500&action=raw"), refresh).decode()
++    w = _text(_cache("hist.wiki", lambda: _get("https://en.wikipedia.org/w/index.php?title=Historical_components_of_the_S%26P_500&action=raw"), refresh),
++              "the S&P 500 change history on Wikipedia")
+     t = w[w.index('id="changes"'):]
+     t = t[:t.index("\n|}")]
+     out = []
+@@ -138,7 +163,7 @@ def membership(cons, chg, dates):
+ # ---------------------------------------------------------------- SEC
+ def ticker_ciks(refresh=False):
+     b = _cache("company_tickers.json", lambda: _get("https://www.sec.gov/files/company_tickers.json", UA_SEC), refresh)
+-    return {v["ticker"].upper().replace("-", "."): int(v["cik_str"]) for v in json.loads(b).values()}
++    return {v["ticker"].upper().replace("-", "."): int(v["cik_str"]) for v in _json(b, "the SEC ticker list").values()}
+ 
+ 
+ _NAMES = {}
+diff --git a/app/models/forces.py b/app/models/forces.py
+index 0822300..047b28a 100644
+--- a/app/models/forces.py
++++ b/app/models/forces.py
+@@ -69,7 +69,10 @@ def futures(world, id, horizon, own, vol, persist, drift, window, calibrated, pa
+        "Run the futures method from many past starting points on every body, score it for each blend of own history "
+        "(CRPS, 80% band coverage) against no change, and save the best blend and the band widening.",
+        fields=[WORLD], device="cpu", mutating=True, long=True, timeout=1800)
+-def futures_check(world, job=None):
++def futures_check(job, world):
++    # Long models are called as fn(job, **params) — job must be the first parameter.
++    # When `world` came first, the request's world keyword collided with the job argument
++    # and every call died with "got multiple values for argument 'world'".
+     from .. import futures as FU
+     return FU.backtest(world, job=job)
+ 
+diff --git a/app/models/vlm.py b/app/models/vlm.py
+index 7e5c6ef..f4815c6 100644
+--- a/app/models/vlm.py
++++ b/app/models/vlm.py
+@@ -125,7 +125,5 @@ def _obj(v):
+ 
+ 
+ def _nid(b, ref):
+-    s = str(ref).strip()
+-    if s.isdigit() and b.get_node(int(s)):
+-        return int(s)
+-    return b.add_node(s)["id"]
++    """Id or label → node id (the rule lives in app.graph.resolve_ref, so it is testable without a GPU)."""
++    return G.resolve_ref(b, ref)
+diff --git a/tests/test_graph.py b/tests/test_graph.py
+index 74abc80..c7adca6 100644
+--- a/tests/test_graph.py
++++ b/tests/test_graph.py
+@@ -43,6 +43,33 @@ class GraphStoreTest(unittest.TestCase):
+             self.b.add_node("  ")
+         self.assertEqual(self.b.list_nodes("100%_")["nodes"], [])         # LIKE wildcards are literal
+ 
++    def test_label_resolves_to_the_existing_node(self):
++        """graph.edge.add given labels must hang off the existing nodes, not new kind-less twins."""
++        a = self.b.add_node("alpha", "note")
++        beta = self.b.add_node("beta", "note")
++        src, dst = G.resolve_ref(self.b, "alpha"), G.resolve_ref(self.b, "beta")
++        self.assertEqual((src, dst), (a["id"], beta["id"]))
++        self.assertEqual(self.b.stats()["nodes"], 2)                        # nothing was duplicated
++        self.b.add_edge(src, dst, "links")
++        s = self.b.stats()
++        self.assertEqual((s["nodes"], s["edges"], s["kinds"]), (2, 1, {"note": 2}))
++        dugum = self.b.get_node(a["id"])
++        self.assertIsNotNone(dugum)
++        self.assertEqual(dugum["kind"], "note")                            # the original node carries the edge
++        self.assertEqual(G.resolve_ref(self.b, "ALPHA"), a["id"])          # case-insensitive, like add_node
++
++    def test_ambiguous_label_asks_for_the_id(self):
++        self.b.add_node("same", "person")
++        self.b.add_node("same", "company")
++        with self.assertRaises(ValueError) as e:
++            G.resolve_ref(self.b, "same")
++        self.assertIn("pass the id", str(e.exception))
++
++    def test_unknown_label_still_creates_a_node(self):
++        nid = G.resolve_ref(self.b, "brand new")
++        self.assertTrue(self.b.get_node(nid))
++        self.assertEqual(self.b.stats()["nodes"], 1)
++
+     def test_backend_is_pluggable(self):
+         class Fake(G.GraphBackend):
+             def stats(self):
+diff --git a/tests/test_issues.py b/tests/test_issues.py
+new file mode 100644
+index 0000000..84cfb0b
+--- /dev/null
++++ b/tests/test_issues.py
+@@ -0,0 +1,101 @@
++"""Regression tests for the three upstream issues (github.com/ahtx/vectorfall #1, #2, #3).
++
++Each test pins the *rule*, not the incident: a label that exists is reused, a long model's
++first parameter is the job, and a source that returns nothing becomes a plain 400 instead of
++a traceback. CPU only — no cupy, no torch.
++"""
++import ast
++import pathlib
++import unittest
++
++from app import graph as G
++from app import marketdata as MD
++
++KOK = pathlib.Path(__file__).resolve().parents[1] / "app" / "models"
++
++
++def _long_models():
++    """(file, function, first parameter) for every model registered with long=True."""
++    out = []
++    for p in sorted(KOK.glob("*.py")):
++        for node in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
++            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
++                continue
++            for d in node.decorator_list:
++                if not isinstance(d, ast.Call):
++                    continue
++                if any(kw.arg == "long" and getattr(kw.value, "value", False) is True for kw in d.keywords):
++                    first = node.args.args[0].arg if node.args.args else ""
++                    out.append((p.name, node.name, first, node.lineno))
++    return out
++
++
++class LongModelSignatureTest(unittest.TestCase):
++    def test_every_long_model_takes_the_job_first(self):
++        """Issue #2: registry.call/start do fn(job, **params); a model whose first parameter is
++        one of its own fields dies with "got multiple values for argument '<field>'"."""
++        bad = [(f, n, a, ln) for f, n, a, ln in _long_models() if a != "job"]
++        self.assertEqual(bad, [], "long models must be def f(job, ...): {}".format(bad))
++        self.assertIn("futures_check", [n for _f, n, _a, _ln in _long_models()])
++
++
++class SourceDownTest(unittest.TestCase):
++    def test_empty_download_is_a_plain_error(self):
++        """Issue #3: json.loads(None) turned a dead download into a 500 traceback."""
++        with self.assertRaises(MD.SourceDown) as e:
++            MD._json(None, "the S&P 500 list on Wikipedia")
++        self.assertIn("returned nothing", str(e.exception))
++        self.assertIn("S&P 500", str(e.exception))
++        self.assertIsInstance(e.exception, ValueError)                     # → 400 bad_input, not 500
++
++    def test_non_json_download_names_the_source(self):
++        with self.assertRaises(MD.SourceDown) as e:
++            MD._json(b"<html>rate limited</html>", "the SEC ticker list")
++        self.assertIn("did not return JSON", str(e.exception))
++
++    def test_text_download(self):
++        self.assertEqual(MD._text(b"abc", "x"), "abc")
++        with self.assertRaises(MD.SourceDown):
++            MD._text(None, "the S&P 500 change history on Wikipedia")
++
++
++class RefreshPathTest(unittest.TestCase):
++    """particles.refresh --source sp500 walks Wikipedia → SEC → Yahoo; the first dead download
++    must stop the run with a named error, not with json.loads(None)."""
++
++    def setUp(self):
++        import tempfile
++        self.tmp = tempfile.TemporaryDirectory()
++        self.eski = MD.ROOT
++        MD.ROOT = self.tmp.name
++        self._get = MD._get
++
++    def tearDown(self):
++        MD.ROOT = self.eski
++        MD._get = self._get
++        self.tmp.cleanup()
++
++    def test_dead_wikipedia_download_stops_with_a_name(self):
++        MD._get = lambda *a, **k: None                                      # the network answers nothing
++        with self.assertRaises(MD.SourceDown) as e:
++            MD.constituents(refresh=True)
++        self.assertIn("Wikipedia", str(e.exception))
++        self.assertIn("returned nothing", str(e.exception))
++
++    def test_dead_sec_download_stops_with_a_name(self):
++        MD._get = lambda *a, **k: None
++        with self.assertRaises(MD.SourceDown) as e:
++            MD.ticker_ciks(refresh=True)
++        self.assertIn("SEC", str(e.exception))
++
++
++class LabelResolutionTest(unittest.TestCase):
++    def test_rules_are_shared_with_the_model_layer(self):
++        """Issue #1: app.models.vlm._nid must delegate to app.graph.resolve_ref (one rule, one test)."""
++        kaynak = (KOK / "vlm.py").read_text(encoding="utf-8")
++        self.assertIn("G.resolve_ref(b, ref)", kaynak)
++        self.assertIn("creates a node", G.resolve_ref.__doc__ or "")      # the creating rule is documented
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.54.0 (Apple Git-157)
+
