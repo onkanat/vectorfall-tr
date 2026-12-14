@@ -71,6 +71,10 @@ python3 ~/.hermes/skills/software-development/arayuz-ve-belge-lokalizasyonu/scri
 
 Kurallar proxy açılışında okunur: kural ekledikten sonra **proxy yeniden başlatılmazsa** eski liste servis edilir ve "kural işlemedi" diye yanlış teşhis çıkar.
 
+**Kalıcı düzen (14.12.2026 · kullanıcı kararı):** iki adres yan yana kalır — `8092` tünel (İngilizce asıl), `8093` Türkçe proxy. Tek adres geçişi (`bin/8092-tek-gecis.sh`) **rafa kalktı**: "ağır bir yükü yok". `8093` artık `~/.hermes/scripts/vf-tunel.sh` cron'uyla **gözetleniyor** (10 dk'da bir; düşerse kendisi açar — 14.12'de ölçüldü: proxy öldürüldü → betik 200'e döndürdü, ikinci koşu kopya açmadı).
+
+*Ölçüm notu (karar değişmedi, kayıt için):* 13.12 23:00'te geçişi düşüren iki kapı maddesi bugünkü dist'te sağlanıyor — `index.html` `lang="tr"`, künye **262/266** Türkçe karakterli (`8093/v1/models`); o geceki "HAYIR/0-266" bayat durumdan okunmuş.
+
 ## 8. Yerel uçlar (bulut tokenı harcanmaz)
 
 | uç | model | anahtar | ölçülen hız |
